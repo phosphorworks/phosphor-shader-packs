@@ -14,6 +14,6 @@
 set(PHOSPHOR_SHADER_PACKS_TEST_DEPS phosphor-engine-libs)
 
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "db0398b906436de893e356fb213805eb55e68937")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "https://github.com/phosphor-works/phosphor-engine-libs/archive/db0398b906436de893e356fb213805eb55e68937.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "https://github.com/phosphorworks/phosphor-engine-libs/archive/db0398b906436de893e356fb213805eb55e68937.tar.gz")
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-db0398b906436de893e356fb213805eb55e68937.tar.gz")
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "292e66f034d3146db36f062414eb3a867e81bbfd147f81e3b14debd1211fde42")
