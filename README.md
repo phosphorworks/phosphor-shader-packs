@@ -6,7 +6,7 @@
 This repository holds the shader packs and the animation curves that the Phosphor apps share. Surface packs decorate
 windows, panels and popups. Animation packs draw window and desktop transitions. Overlay packs draw the zone
 overlays. Pointer packs draw pointer trails, halos and click ripples. The curves give the easing of each motion.
-[PlasmaZones](https://github.com/phosphor-works/PlasmaZones) and [Lambent](https://github.com/phosphor-works/Lambent)
+[PlasmaZones](https://github.com/phosphorworks/PlasmaZones) and [Lambent](https://github.com/phosphorworks/Lambent)
 draw them.
 
 ## Contents
@@ -23,9 +23,9 @@ draw them.
 | `cmake/PhosphorShaderPacks.cmake` | The CMake helper for an app |
 | `scripts/check.py` | The pack check |
 
-The metadata schemas are in [phosphor-libs](https://github.com/phosphor-works/phosphor-libs) (`data/schemas/`). The
+The metadata schemas are in [phosphor-libs](https://github.com/phosphorworks/phosphor-libs) (`data/schemas/`). The
 renderers are `libs/phosphor-surface`, `libs/phosphor-animation` and `libs/phosphor-pointer` there, and
-`libs/phosphor-zone-rendering` in [phosphor-engine-libs](https://github.com/phosphor-works/phosphor-engine-libs).
+`libs/phosphor-zone-rendering` in [phosphor-engine-libs](https://github.com/phosphorworks/phosphor-engine-libs).
 
 ## Use
 
@@ -67,7 +67,7 @@ its family under `~/.local/share/phosphor-works/` shows in each app that draws t
 
 `python3 scripts/check.py` checks the metadata, the shader files, the includes and the license headers of each pack,
 and the name of each curve. CI also runs `reuse lint`, and `phosphor-pack-validate` from
-[phosphor-engine-libs](https://github.com/phosphor-works/phosphor-engine-libs), which compiles each stage of each pack
+[phosphor-engine-libs](https://github.com/phosphorworks/phosphor-engine-libs), which compiles each stage of each pack
 and checks its parameters. `cmake/PhosphorShaderPacksDependencies.cmake` pins the phosphor-engine-libs commit that CI
 builds the checker from.
 

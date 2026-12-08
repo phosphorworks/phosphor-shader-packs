@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container:
-      image: ghcr.io/phosphor-works/ci-arch:latest
+      image: ghcr.io/phosphorworks/ci-arch:latest
     steps:
       # The image has no git, and actions/checkout needs it for a real clone.
       - name: Bootstrap git
