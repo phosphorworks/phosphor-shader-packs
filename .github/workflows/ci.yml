@@ -62,8 +62,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pin() { sed -n "s/^set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_$1 \"\(.*\)\")$/\1/p" cmake/PhosphorShaderPacksDependencies.cmake; }
-          url=$(pin URL)
+          pins=cmake/PhosphorShaderPacksDependencies.cmake
+          pin() { sed -n "s/^set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_$1 \"\(.*\)\")$/\1/p" "$pins"; }
+          # The pin names its archive under the default of PHOSPHOR_FORGE.
+          forge=$(sed -n 's/^    set(PHOSPHOR_FORGE "\(.*\)")$/\1/p' "$pins")
+          url=$(pin URL); url=${url/'${PHOSPHOR_FORGE}'/$forge}
           sha=$(pin SHA256)
           curl -sSfL --retry 3 -o "$RUNNER_TEMP/engine.tar.gz" "$url"
           echo "$sha  $RUNNER_TEMP/engine.tar.gz" | sha256sum -c -
