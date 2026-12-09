@@ -9,11 +9,20 @@
 # Bumping the pin: change its VERSION, URL, FILE and SHA256 together, with the
 # hash taken from a download you checked.
 
+# The address that serves the phosphor-works repositories. Each pin of one of
+# them names its archive under this address. -DPHOSPHOR_FORGE=<url> fetches
+# from another address that serves the same archives, such as the
+# organization under a new name. The pin files of the pinned libraries read
+# the same variable. workspace/tools/sync writes the default.
+if(NOT PHOSPHOR_FORGE)
+    set(PHOSPHOR_FORGE "https://github.com/phosphorworks")
+endif()
+
 # Every pin here is for the checks only. workspace/tools/sync reads this list,
 # so that it does not hold an app's phosphor-engine-libs pin to this one.
 set(PHOSPHOR_SHADER_PACKS_TEST_DEPS phosphor-engine-libs)
 
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "952a29a521f7f08c3be11a65d6ed2337f289e733")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "https://github.com/phosphorworks/phosphor-engine-libs/archive/952a29a521f7f08c3be11a65d6ed2337f289e733.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/952a29a521f7f08c3be11a65d6ed2337f289e733.tar.gz")
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-952a29a521f7f08c3be11a65d6ed2337f289e733.tar.gz")
 set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "41b2a7146416625a9e748469db8cf62c4f2e72e04af01885643409b52aadfecb")
