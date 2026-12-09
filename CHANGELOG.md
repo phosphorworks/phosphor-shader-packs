@@ -17,7 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   leg. It is a `float` at offset 664 of the UBO, in the pad after `iIsReversed`. A pack that offsets a hash by it gets
   a new pattern on each play and a stable pattern during the play. A leg that continues the visible motion of the
   leg before it, such as a retarget, keeps that leg's value. A host that does not set the value gives 0.
-  ([workspace#115](https://git.phosphor-works.org/phosphor-works/workspace/issues/115))
+  ([workspace#115](https://git.phosphor-works.org/phosphor-works-archive/workspace/issues/115))
 - The pointer uniform contract gives each press and each release a seed: a random value in [0, 1) in
   `uPointerFlags.z` (the last press) and `uPointerFlags.w` (the last release), read through `pointerPressSeed()` and
   `pointerReleaseSeed()`. The host draws it once for each event, by the rule of `iLegSeed`. Burst and Sparks offset
@@ -61,15 +61,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - WindTrail fades its ribbon out when the pointer slows down to a stop. Before, the ribbon went out in one frame,
   because the hand slows down below the activation speed before it stops. The new `pointerHeldActivationGate()` of
   the pointer library keeps the activation gate open while the trail still has a sample that the pointer laid down
-  above the activation speed. ([PlasmaZones#1445](https://git.phosphor-works.org/phosphor-works/PlasmaZones/issues/1445))
+  above the activation speed. ([PlasmaZones#1445](https://git.phosphor-works.org/phosphor-works-archive/PlasmaZones/issues/1445))
 - Arc, Charge, Comet, Echo, Filament, Phosphor Trail, Prism and Sparks use the same held gate. With an activation
   speed above 0, their trail ages out after a slow stop. Before, it went out in one frame. The `activationSpeed`
   description of each one says that a stroke must reach the speed before the pack draws.
-  ([PlasmaZones#1445](https://git.phosphor-works.org/phosphor-works/PlasmaZones/issues/1445))
+  ([PlasmaZones#1445](https://git.phosphor-works.org/phosphor-works-archive/PlasmaZones/issues/1445))
 
 ## [0.1.0] - 2026-11-26
 
 The first release. It holds the surface shader packs that the suite ships, in `packs/`. The tag `v0.1.0` is commit `572e2240`, which PlasmaZones and Lambent pin.
 
-[Unreleased]: https://git.phosphor-works.org/phosphor-works/phosphor-shader-packs/compare/v0.1.0...HEAD
+[Unreleased]: https://git.phosphor-works.org/phosphor-works-archive/phosphor-shader-packs/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/phosphorworks/phosphor-shader-packs/releases/tag/v0.1.0
