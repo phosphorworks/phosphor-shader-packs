@@ -13,7 +13,7 @@
 # so that it does not hold an app's phosphor-engine-libs pin to this one.
 set(PHOSPHOR_SHADER_PACKS_TEST_DEPS phosphor-engine-libs)
 
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "db0398b906436de893e356fb213805eb55e68937")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "https://github.com/phosphorworks/phosphor-engine-libs/archive/db0398b906436de893e356fb213805eb55e68937.tar.gz")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-db0398b906436de893e356fb213805eb55e68937.tar.gz")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "292e66f034d3146db36f062414eb3a867e81bbfd147f81e3b14debd1211fde42")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "952a29a521f7f08c3be11a65d6ed2337f289e733")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "https://github.com/phosphorworks/phosphor-engine-libs/archive/952a29a521f7f08c3be11a65d6ed2337f289e733.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-952a29a521f7f08c3be11a65d6ed2337f289e733.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "41b2a7146416625a9e748469db8cf62c4f2e72e04af01885643409b52aadfecb")
