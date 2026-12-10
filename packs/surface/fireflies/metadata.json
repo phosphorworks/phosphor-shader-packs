@@ -48,14 +48,14 @@
         },
         {
             "id": "colorA",
-            "name": "First colour",
+            "name": "First color",
             "type": "color",
             "default": "#ffffd08a",
             "description": "Warm spark color"
         },
         {
             "id": "colorB",
-            "name": "Second colour",
+            "name": "Second color",
             "type": "color",
             "default": "#ff8adcff",
             "description": "Cool spark color"

@@ -53,14 +53,14 @@
         },
         {
             "id": "colorA",
-            "name": "First colour",
+            "name": "First color",
             "type": "color",
             "default": "#ff3daee9",
             "description": "Gradient start color"
         },
         {
             "id": "colorB",
-            "name": "Second colour",
+            "name": "Second color",
             "type": "color",
             "default": "#ff9b59b6",
             "description": "Gradient end color"

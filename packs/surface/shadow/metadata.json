@@ -63,7 +63,7 @@
         },
         {
             "id": "shadowColor",
-            "name": "Shadow colour",
+            "name": "Shadow color",
             "type": "color",
             "default": "#99000000",
             "description": "Color of the shadow"

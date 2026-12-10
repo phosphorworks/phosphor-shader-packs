@@ -58,7 +58,7 @@
         },
         {
             "id": "color",
-            "name": "Colour",
+            "name": "Color",
             "type": "color",
             "default": "#ffffffff",
             "description": "Color of the head and tail"

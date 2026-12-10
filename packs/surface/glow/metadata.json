@@ -59,7 +59,7 @@
         },
         {
             "id": "useWindowAccent",
-            "name": "Use window identity colour",
+            "name": "Use window identity color",
             "type": "bool",
             "default": false,
             "description": "Use the identity color of the window when it has one"

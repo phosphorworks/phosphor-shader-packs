@@ -45,14 +45,14 @@
         },
         {
             "id": "color",
-            "name": "Fresh colour",
+            "name": "Fresh color",
             "type": "color",
             "default": "#ff22d3ee",
             "description": "Color of the fresh glow"
         },
         {
             "id": "colorFaded",
-            "name": "Faded colour",
+            "name": "Faded color",
             "type": "color",
             "default": "#ffa855f7",
             "description": "Color of the glow as it fades"

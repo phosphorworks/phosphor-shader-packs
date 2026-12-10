@@ -49,7 +49,7 @@
         },
         {
             "id": "colorCycle",
-            "name": "Colour cycle",
+            "name": "Color cycle",
             "type": "float",
             "default": 10.0,
             "min": 0.0,

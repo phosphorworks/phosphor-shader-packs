@@ -67,7 +67,7 @@
         },
         {
             "id": "color",
-            "name": "Colour",
+            "name": "Color",
             "type": "color",
             "default": "#ff3b82f6",
             "description": "Color of the glow"

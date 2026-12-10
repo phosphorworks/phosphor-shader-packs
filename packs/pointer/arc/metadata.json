@@ -76,7 +76,7 @@
         },
         {
             "id": "color",
-            "name": "Arc colour",
+            "name": "Arc color",
             "type": "color",
             "default": "#ff22d3ee",
             "description": "Color of the glow around each arc"

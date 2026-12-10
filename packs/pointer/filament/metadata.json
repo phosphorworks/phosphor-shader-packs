@@ -25,7 +25,7 @@
           "description": "Strength of the glow around the stroke" },
         { "id": "reach", "name": "Reach", "type": "float", "default": 96.0, "min": 16.0, "max": 256.0,
           "description": "How far the glow reaches from the path, in px" },
-        { "id": "colorCycle", "name": "Colour cycle", "type": "float", "default": 12.0, "min": 0.0, "max": 60.0,
+        { "id": "colorCycle", "name": "Color cycle", "type": "float", "default": 12.0, "min": 0.0, "max": 60.0,
           "description": "Seconds for one pass through the spectrum, where 0 keeps one color" },
         { "id": "activationSpeed", "name": "Activation speed", "type": "float", "default": 0.0, "min": 0.0, "max": 2000.0,
           "description": "Pointer speed needed to draw, in px per second, where 0 always draws" },
