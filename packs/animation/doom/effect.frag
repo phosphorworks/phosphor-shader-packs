@@ -5,7 +5,7 @@
 // downward at a noise-randomized speed; cell size grows with
 // progress; columns separate into chaotic streaks before sliding
 // off the bottom. Native port of the BMW close-direction
-// behaviour against our `iTime`/`uTexture0` contract.
+// behavior against our `iTime`/`uTexture0` contract.
 //
 // ## iTime convention
 //
@@ -53,7 +53,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Pixel cell size grows with progress. ceil ensures whole-pixel
     // cells; at progress=0 this is `ceil(0+1) = 1` so pixelation is a
-    // no-op — sampleUV sits at the per-pixel grid centre and the
+    // no-op — sampleUV sits at the per-pixel grid center and the
     // sampler returns the exact source texel.
     float pixelSize = max(1.0, ceil(p_maxPixelSize * progress + 1.0));
     // Floor iResolution so an early-frame surface that hasn't reported
@@ -65,7 +65,7 @@ vec4 pTransition(vec2 uv, float t)
     vec2 flooredResolution = resolutionSafe();
     vec2 pixelGrid  = vec2(pixelSize) / flooredResolution;
 
-    // Snap to cell centre.
+    // Snap to cell center.
     vec2 cellUV = uv - mod(uv, pixelGrid) + pixelGrid * 0.5;
 
     // Per-column noise via 4-octave fractal. `cellUV.x * hScale`

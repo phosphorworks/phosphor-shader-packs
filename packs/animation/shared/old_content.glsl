@@ -42,7 +42,7 @@ uniform sampler2D uOldWindow;
 // outgoing tab), and multiplying it by the arriving window's opacity dimmed
 // the wrong side whenever a SetOpacity rule distinguished the two tabs. For
 // every self-cross-fade includer the C++ pushes the same value into both
-// uniforms, so their behaviour is bit-identical to when oldColor read
+// uniforms, so their behavior is bit-identical to when oldColor read
 // iWindowOpacity directly.
 #ifdef PHOSPHOR_KWIN
 uniform float iOldWindowOpacity;

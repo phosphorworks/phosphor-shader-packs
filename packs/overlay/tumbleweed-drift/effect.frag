@@ -87,7 +87,7 @@ vec2 windField(vec2 p, float t) {
     // Epsilon-nudged: curl is a central difference over 2*eps with eps=0.01, so
     // it is unbounded relative to bias's fixed length of 1.5 and an exact
     // cancellation is representable. normalize(vec2(0)) is undefined and the
-    // NaN would travel out through windIntensity into the fragment colour.
+    // NaN would travel out through windIntensity into the fragment color.
     // Same guard this pack already uses at the trailUV normalize below.
     return normalize(curl + bias + vec2(1e-4)) * (length(curl) * 0.5 + 0.5);
 }

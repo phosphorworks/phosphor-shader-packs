@@ -78,7 +78,7 @@ float response(vec2 px, vec2 origin, float since, float duration, float hold, fl
     float rest = start * clamp(p_rest, 0.0, 1.0);
     float d = mix(start, rest, ease);
     // Capped at the corner's distance from the press point: the arms run from
-    // the corner back toward it, and a longer arm would cross the centre and
+    // the corner back toward it, and a longer arm would cross the center and
     // meet its opposite. The metadata description tells the user so.
     float arm = min(spread * clamp(p_arm, 0.0, 1.0), d * kArmMax);
 

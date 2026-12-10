@@ -41,7 +41,7 @@ vec4 pTransition(vec2 uv, float t)
     // visibility hasn't reached this cell's noise threshold) down to 0
     // (cell fully revealed). The output uses `(1 - gate)` so the cell
     // alpha runs the visible direction: 0 → hidden, 1 → at full
-    // surface alpha. Multiplying both colour and alpha keeps the
+    // surface alpha. Multiplying both color and alpha keeps the
     // pre-multiplied-alpha invariant the daemon's blend pipeline
     // expects.
     vec4 sampled = surfaceColor(uv);

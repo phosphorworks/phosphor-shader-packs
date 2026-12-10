@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Comet pointer shader — one bright head on the newest trail sample and a
-// tapered single-colour tail along the smoothed curve through the trail, with hashed grain
+// tapered single-color tail along the smoothed curve through the trail, with hashed grain
 // twinkling through the tail. Coverage is the max over segments. The head
 // itself fades with idle time so the whole comet is gone within the
 // metadata's trailSeconds even while the pointer rests.
@@ -38,7 +38,7 @@ vec4 pPointer(vec2 uv) {
     // rate lands just inside the window, and a tail still fading at the edge
     // would leave its last sliver frozen at 20 Hz and below.
     float tailSeconds = clamp(p_lifetime, 0.05, 0.9 * kTrailSeconds);
-    // The smoothing kernel clamps its neighbours into the run it is told about,
+    // The smoothing kernel clamps its neighbors into the run it is told about,
     // so it has to be told the LIVE run rather than the whole ring (the rule
     // pointer_lib states on pointerSmoothedAt, and what ink and sparks do).
     // With the raw count the far end of the last drawn segment blends toward a

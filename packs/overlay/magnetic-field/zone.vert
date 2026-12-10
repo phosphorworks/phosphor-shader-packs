@@ -35,7 +35,7 @@ void main() {
     
     // Mouse position in normalized coordinates. iMouse.zw is fragCoord space,
     // and texCoord is the other orientation (texCoord.y == 1.0 - iMouse.w at
-    // the same point), so normalising the vertex through vFragCoord instead of
+    // the same point), so normalizing the vertex through vFragCoord instead of
     // texCoord is what keeps both stages agreeing. Reading texCoord here made
     // every mouse-driven vertex effect track the cursor mirrored about the
     // horizontal midline while this pack's own fragment stage did not.

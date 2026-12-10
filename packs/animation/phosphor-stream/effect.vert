@@ -59,8 +59,8 @@ void main() {
 #endif
 
     // Travel direction in screen space (y-down), from the leg's RIGID
-    // translation rather than its centre delta — an anchored stretch moves
-    // the centre by half the size change while the window itself stays put,
+    // translation rather than its center delta — an anchored stretch moves
+    // the center by half the size change while the window itself stays put,
     // and reading that as travel pours a window that never went anywhere.
     // legDirection falls back to the growth axis, then to downward.
     vec2 dir = legDirection(iFromRect, iToRect);

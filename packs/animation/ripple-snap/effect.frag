@@ -40,7 +40,7 @@ vec4 pTransition(vec2 uv, float t) {
     // point, before
     // the ripple phase), then apply the ripple shade. The scalar multiply
     // scales alpha too, so on premultiplied
-    // colour the wave troughs are deliberately a coverage fade (the
+    // color the wave troughs are deliberately a coverage fade (the
     // backdrop ghosts through slightly) rather than a pigment darken —
     // and it keeps the rgb <= a premultiplied invariant intact.
     return mix(oldC, newC, fade) * shade * mask;

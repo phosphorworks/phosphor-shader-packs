@@ -103,7 +103,7 @@ vec2 motePath(float h1, float h2, float h3, float t, float reachPx,
     // sqrt(0.9^2 + 0.405^2) is about 0.99 of it.
     // Bounded by scaling the AMPLITUDE, not by clamping the result: a clamp
     // flat-topped the sine into a plateau, so past about half the mote range the
-    // sway visibly stalled at its extremes instead of simply travelling less far.
+    // sway visibly stalled at its extremes instead of simply traveling less far.
     // |wander| <= 0.8, so 0.5625 * reachPx caps the excursion at the same 0.45 the
     // clamp did. Only reachable in the regime that was out of bounds anyway.
     float sway = min(swayAmp, 0.5625 * reachPx) * wander;
@@ -147,7 +147,7 @@ vec3 microDust(vec2 px, float t, float amount, float reachPx, out float dustA) {
     // outward, scrolled by the mote clock so the specks drift away from the frame
     // at every edge, corners included.
     //
-    // s IS AN ANGLE ABOUT THE FRAME CENTRE, not the nearest-point sum it used to
+    // s IS AN ANGLE ABOUT THE FRAME CENTER, not the nearest-point sum it used to
     // be. That sum was `clamp(px, ...)` projected as bp.x + bp.y, and it broke at
     // the corners in two ways at once. For a fragment diagonally past a corner
     // BOTH clamp components saturate, so the sum is a single constant over the
@@ -167,7 +167,7 @@ vec3 microDust(vec2 px, float t, float amount, float reachPx, out float dustA) {
     //
     // Only on a square frame. framePerimeter divides through the half-extents,
     // mapping the rect onto a square, so every side spans a quarter turn and takes
-    // loopCells/4 cells however long it is — its own doc says it equalises the count
+    // loopCells/4 cells however long it is — its own doc says it equalizes the count
     // per side and not the size. The along-edge cell is therefore proportional to
     // that side's length, about 20.8 px on the long edges of a 1600x400 frame
     // against 5.2 on the short, while the radial cell stays cellPx. For random dust
@@ -323,7 +323,7 @@ vec4 pSurface(vec2 uv) {
     alpha += dustA;
 
     // CANVAS-EDGE FEATHER, the same one haloFalloff gives glow and shadow and the
-    // fireflies sibling carries inline. A mote centre travels to 0.9 of the reach and its
+    // fireflies sibling carries inline. A mote center travels to 0.9 of the reach and its
     // gaussian body reaches further still (sizeI goes to moteSize * 2.38, and a tail tap
     // 2.35x that again), so on a host granting only the margin this pack asks for the
     // swarm was cut off in a hard rectangle at the canvas boundary. The micro-dust half

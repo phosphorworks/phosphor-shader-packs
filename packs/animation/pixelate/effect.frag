@@ -26,7 +26,7 @@
 #include <noise.glsl>
 
 // `p_maxBlockSize` is generated from metadata.json (the customParams[0].x
-// sub-slot) by the harness. It is interpreted in NORMALISED UV units
+// sub-slot) by the harness. It is interpreted in NORMALIZED UV units
 // (0..1 across the surface). 0.1 ≈ a 10×10 block grid at peak pixelation.
 
 vec4 pTransition(vec2 uv, float t)
@@ -48,12 +48,12 @@ vec4 pTransition(vec2 uv, float t)
     // pixel size when the surface is wider than tall.
     blockPx = max(blockPx, 1.0 / max(min(iResolution.x, iResolution.y), 1.0));
 
-    // Snap to cell centre so adjacent pixels in the same cell read the
+    // Snap to cell center so adjacent pixels in the same cell read the
     // same texel — this is what produces the pixelation visual.
     vec2 cell = (floor(uv / blockPx) + 0.5) * blockPx;
 
     // boundaryMask (see noise.glsl) crops the right/bottom-edge cell
-    // whose centre can exceed 1.0 by up to half a cell. Without it,
+    // whose center can exceed 1.0 by up to half a cell. Without it,
     // uTexture0's clamp-to-edge sampler returns the last-column /
     // last-row texel for that cell, smearing the window's edge alpha
     // (rounded corners, drop shadows) into a ~½-cell-wide band past
@@ -62,7 +62,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // The captured surface already encodes its own alpha; the parent-
     // chain scene-graph opacity is applied at blend time, so the
-    // shader emits the sampled colour directly without a manual
+    // shader emits the sampled color directly without a manual
     // visibility multiply.
     return sampled;
 }

@@ -31,7 +31,7 @@ vec4 pTransition(vec2 uv, float t) {
     // The capture carries real alpha (strip_transition.glsl): the gaps
     // between columns are transparent, and the entry point composites this
     // result over the below-strip content with ONE alpha. Red and blue come
-    // from taps whose coverage differs from the centre's, so alpha is the
+    // from taps whose coverage differs from the center's, so alpha is the
     // union of the three taps and each channel is compensated by the
     // backdrop times its own coverage deficit: after the entry point's
     // composite, out = rgb + below * (1 - a), every channel equals
@@ -39,7 +39,7 @@ vec4 pTransition(vec2 uv, float t) {
     // channel's own tap over the backdrop. A column edge fringes over the
     // wallpaper in the gap, and the wallpaper shows through the column where
     // a channel has moved away, which is what chromatic aberration at a
-    // window edge looks like. Taking alpha from the centre alone would paint
+    // window edge looks like. Taking alpha from the center alone would paint
     // an opaque dark band into the gap beside every column instead. Since
     // a >= tap.a, 0 <= rgb <= a holds. No clamp on rgb, so HDR captures keep
     // their headroom. On the UBO branch below is unfed zero, so the

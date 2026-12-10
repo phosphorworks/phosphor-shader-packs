@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Aura Glow — window crops into a colour-shifting glowing orb that
+// Aura Glow — window crops into a color-shifting glowing orb that
 // fades. A `|x|^p + |y|^p` super-ellipse gradient (with `p`
 // growing from 2 to 100 with progress) blends from a square-shaped
 // crop to a circular crop; a hue-cycling rim sits on top, with a
@@ -24,7 +24,7 @@
 // easeOutSine, easeOutCubic, plus a `pow(progress, 5)` shape on
 // the gradient exponent) that are signature to the Aura-Glow
 // pacing — they're not animation-profile choices. Users wanting
-// BMW-exact behaviour should pair this with a Linear profile.
+// BMW-exact behavior should pair this with a Linear profile.
 
 #include <noise.glsl>
 // simplex2D + hash22 (MIT-licensed Inigo Quilez ports) and hash12 come from
@@ -37,7 +37,7 @@ float easeInSine(float t)  { return 1.0 - cos(t * 1.5707963267948966); }
 float easeOutSine(float t) { return sin(t * 1.5707963267948966); }
 
 // HSV-rotate `color` by `hueOffset` (in [0,1]). Implemented in HSV
-// space because the colour cycle is generated as RGB cosines and we
+// space because the color cycle is generated as RGB cosines and we
 // want to slide the whole rainbow palette along a single hue
 // parameter without changing saturation / value.
 vec3 offsetHue(vec3 color, float hueOffset)
@@ -77,7 +77,7 @@ vec3 offsetHue(vec3 color, float hueOffset)
 
 // Straight-alpha "over" composite, for pre-multiplied input/output
 // where this layer (`over`) wants to be added on top of `under`
-// without losing colour saturation. Denominator clamp guards the
+// without losing color saturation. Denominator clamp guards the
 // near-empty case `under.a ≈ 0 && over.a ≈ 1e-7` where the early
 // `both-zero` check passes but the divide still produces huge RGB.
 vec4 alphaOver(vec4 under, vec4 over)
@@ -101,7 +101,7 @@ vec4 blurredInputColor(vec2 uv, float radius, float samples)
     if (radius < 0.5) {
         // boundaryMask (see noise.glsl) crops the sample to transparent
         // outside [0, 1] — at the "gone" state windowUV is scaled by 1.1
-        // around the centre so the corners drift ~5% past the anchor,
+        // around the center so the corners drift ~5% past the anchor,
         // and uTexture0's clamp-to-edge sampler would otherwise smear
         // the edge texel into a halo around the shrinking-orb silhouette.
         return surfaceColor(uv) * boundaryMask(uv);
@@ -197,7 +197,7 @@ vec4 pTransition(vec2 uv, float t)
     // (window-content shaped, not square mask).
     glowMask *= windowCol.a;
 
-    // Hue-cycling glow colour. cos(uv.xyx + offset) gives RGB
+    // Hue-cycling glow color. cos(uv.xyx + offset) gives RGB
     // dancing around 0 with phase offsets (0, 2, 4) producing a
     // rainbow cycle. `progress * p_glowSpeed` ramps the cycle as
     // visibility grows — show accelerates, hide decelerates.

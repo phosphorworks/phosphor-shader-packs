@@ -102,7 +102,7 @@ float arcDistance(vec2 p, vec2 a, vec2 b, vec2 seed, float amp) {
 }
 
 // Shade one arc at distance `dist` from it: a hot white core inside a
-// coloured halo, weighted by `strength`, accumulated premultiplied into
+// colored halo, weighted by `strength`, accumulated premultiplied into
 // rgb / alpha. Shared by the trail arcs and the click fan so the two cannot
 // drift apart in look.
 void arcShade(float dist, float strength, float core, float glow, inout vec3 rgb, inout float alpha) {

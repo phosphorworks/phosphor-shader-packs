@@ -8,7 +8,7 @@
 // cyan→rose sweep wraps seamlessly with no hue seam, and a soft white
 // gleam orbits the band like light catching the frame. The window-side
 // leg of the official Phosphor set (phosphor-flux / phosphor-bloom /
-// desktop-phosphor). The perimeter coordinate is the frame-normalised
+// desktop-phosphor). The perimeter coordinate is the frame-normalized
 // angle (uniform speed per side on non-square windows, same approximation
 // as the marching-ants pack). Dims when the surface is unfocused.
 //
@@ -44,7 +44,7 @@ vec4 pSurface(vec2 uv) {
     float tri = 1.0 - abs(2.0 * g - 1.0);
     vec3 col = fluxGradient(tri);
 
-    // ── Orbiting gleam: one bright point travelling the band on its own
+    // ── Orbiting gleam: one bright point traveling the band on its own
     // clock, a tight falloff along the perimeter coordinate (the same
     // wrap-around distance the circuit pack's pulses use).
     float gp = fract(u - iTime * p_gleamSpeed);

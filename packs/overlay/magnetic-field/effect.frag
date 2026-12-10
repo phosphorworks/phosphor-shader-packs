@@ -355,7 +355,7 @@ vec4 renderMagneticZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderCo
         float gridLine = smoothstep(0.48, 0.5, max(grid.x, grid.y)) * 0.05;
         // max(), not a bare subtraction: mouseDist is a screen-space UV distance
         // reaching ~1.41 at opposite corners, so (1.0 - mouseDist) went negative
-        // over the far third of the screen and SUBTRACTED the grid colour there.
+        // over the far third of the screen and SUBTRACTED the grid color there.
         fx += fieldColor * gridLine * max(1.0 - mouseDist, 0.0) * fieldDensity;
 
         // Strain lines - show direction of pull
@@ -443,7 +443,7 @@ vec4 renderMagneticZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderCo
         float vig = 1.0 - length(globalUV - 0.5) * (0.4 - vDistortAmount * 0.1);
 
         result.rgb = bg + fx * vig;
-        // Light identity tint from the zone's configured fill colour, at the
+        // Light identity tint from the zone's configured fill color, at the
         // sibling packs' weight. Without it this pack discarded the setting.
         result.rgb = zoneTint(result.rgb, fillColor, 0.35);
         // fillOpacity alone, matching the rest of the catalog. The distortion addend was
@@ -465,7 +465,7 @@ vec4 renderMagneticZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderCo
         float flow = sin(atan(p.y, p.x) * 8.0 + t * 4.0 + vMouseInfluence * 10.0) * 0.5 + 0.5;
 
         vec3 borderClr = mix(fieldColor, highlightColor, flow * 0.5 + vMouseInfluence * 0.3);
-        // Fold in the zone's configured border colour, as the sibling packs do.
+        // Fold in the zone's configured border color, as the sibling packs do.
         borderClr = mix(borderClr, borderColor.rgb, 0.3);
         borderClr *= 0.8 + 0.2 * flow + vDistortAmount * 0.5;
         // Corona discharge bleeds into border during treble

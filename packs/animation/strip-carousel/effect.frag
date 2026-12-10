@@ -28,10 +28,10 @@ vec4 pTransition(vec2 uv, float t) {
     if (abs(tilt) < 1.0e-4 || m < 1.0e-3) {
         return getStripColor(uv);
     }
-    // Perspective-ish remap around the WORK AREA's centre, not the output's:
-    // under a side panel the two differ, and pivoting on the output centre
-    // would tilt the drum about a point the columns are not centred on. sx is
-    // the signed distance from that centre in output uv, so the remap stays
+    // Perspective-ish remap around the WORK AREA's center, not the output's:
+    // under a side panel the two differ, and pivoting on the output center
+    // would tilt the drum about a point the columns are not centered on. sx is
+    // the signed distance from that center in output uv, so the remap stays
     // in the space getStripColor samples.
     float centreX = 0.5;
     float centreY = 0.5;
@@ -52,7 +52,7 @@ vec4 pTransition(vec2 uv, float t) {
 
     float sx = along - centreAlong;
     float depth = 1.0 + tilt * sx * 2.0;
-    // Sampling FURTHER from the centre means the content reads as compressed,
+    // Sampling FURTHER from the center means the content reads as compressed,
     // so the receding side (tilt * sx > 0) squeezes ALONG the strip. The
     // across taper only ever swells the NEAR side: letting the receding side
     // sample outward too would run the sample off the far edges of the capture
@@ -66,7 +66,7 @@ vec4 pTransition(vec2 uv, float t) {
     // Depth cue: the compressed side falls into shade, scaled with the same
     // mask and tilt so it vanishes at settle. p_shading is clamped because a
     // hand-edited profile could otherwise drive it negative and blow the
-    // colour past white, or past 1 and drive it negative.
+    // color past white, or past 1 and drive it negative.
     float shade = 1.0 - clamp(p_shading, 0.0, 1.0) * 0.35 * clamp(tilt * sx * 6.0, 0.0, 1.0) * m;
     // Off the drum: on the receding side the warp legitimately asks for
     // content past the screen edge, which the clamped capture would answer

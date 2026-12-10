@@ -8,10 +8,10 @@
 //
 // An orthographic squash rather than a perspective rotation. A true 3D turn
 // wants the near edge to grow while the far edge shrinks, and the extra
-// foreshortening reads as depth that the flat window quad cannot honour —
+// foreshortening reads as depth that the flat window quad cannot honor —
 // there is no scene here for the card to have depth IN. The squash keeps the
 // silhouette exactly on the column's rect at every frame, which matters more
-// on a strip where the neighbouring columns are right there to compare against.
+// on a strip where the neighboring columns are right there to compare against.
 //
 // Geometry and texture coordinates coincide, so the samplers take uv directly.
 
@@ -44,7 +44,7 @@ vec4 pTransition(vec2 uv, float t) {
     // discards all of it — the floor buys numerical safety, not a visible frame.
     float k = max(open, 1.0e-3);
 
-    // Expand about the centre by the inverse of the card's width: a fragment
+    // Expand about the center by the inverse of the card's width: a fragment
     // near the middle of the narrowed card reads from the far edge of the
     // source, which is what compresses the image into the remaining strip.
     vec2 axis = (p_vertical > 0.5) ? vec2(1.0, k) : vec2(k, 1.0);
@@ -56,7 +56,7 @@ vec4 pTransition(vec2 uv, float t) {
     vec4 face = (p < 0.5) ? oldColor(cardUv) : surfaceColor(cardUv);
 
     // A card turning away from the light loses it. Deepest at the edge-on
-    // frame and gone at both ends, so the tab settles at its true colours.
+    // frame and gone at both ends, so the tab settles at its true colors.
     //
     // The shade multiplies the WHOLE premultiplied vec4 — a coverage fade,
     // not a pigment darkening. That is the deliberate family idiom for

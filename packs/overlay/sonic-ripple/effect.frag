@@ -79,7 +79,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
 
     // Zone geometry — KEEP for cutout, border, edge effects
     vec2 rectPos  = zoneRectPos(rect);
-    // Floored: a legitimately tiny normalised rect can flush to ~0 in float,
+    // Floored: a legitimately tiny normalized rect can flush to ~0 in float,
     // and this feeds divisions that would hand smoothstep a NaN edge.
     vec2 rectSize = max(zoneRectSize(rect), vec2(1.0));
     vec2 center   = zoneShape.center;  // already computed by zoneSdf()
@@ -228,9 +228,9 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
         // ── Compose interior ────────────────────────────────
 
         // Nebula as the base layer
-        // Light identity tint from the zone's configured fill colour, at the
+        // Light identity tint from the zone's configured fill color, at the
         // sibling packs' weight. This pack used to discard both of its per-zone
-        // colour parameters.
+        // color parameters.
         result.rgb = zoneTint(nebColor * nebBright, fillColor, 0.35);
 
         // Add spectrum rings on top
@@ -384,8 +384,8 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
 
         // Audio-reactive border: highlighted pulses hard, dormant is static
         float borderEnergy = 1.0 + energy * mix(0.2, 1.0, vitality) + idlePulse * 0.3;
-        // Folds in the zone's configured border colour, with the pack's own
-        // primary as the fallback for an unset colour.
+        // Folds in the zone's configured border color, with the pack's own
+        // primary as the fallback for an unset color.
         vec3 coreColor = mix(primary, colorWithFallback(borderColor.rgb, primary), 0.3)
                        * glowIntensity * borderEnergy;
 

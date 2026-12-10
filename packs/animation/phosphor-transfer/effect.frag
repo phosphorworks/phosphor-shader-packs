@@ -8,13 +8,13 @@
 // luminous dust that re-forms as the other picture. The reading we are after is
 // ONE body of glowing material being re-shaped into different content, which is
 // why the embers are thickest exactly at the frontier (where the handover is
-// happening) and why they can take part of their colour from the tab they broke
+// happening) and why they can take part of their color from the tab they broke
 // off (see p_carry) rather than always being pure gradient.
 //
 // Why a frontier at all, when nothing moves in a tab swap? Because the two
 // endpoints are two unrelated pictures at the same rect, and a whole-surface
 // dissolve gives the dust nowhere to come FROM. Localising the breakup to a
-// travelling band gives the sparks an origin and a destination, so the pass
+// traveling band gives the sparks an origin and a destination, so the pass
 // reads as a transfer instead of a fade with particles sprinkled on top. The
 // climb direction matches phosphor-condense so the set stays coherent.
 //
@@ -53,7 +53,7 @@
 
 // Four-stop brand gradient, t in [0, 1]: cyan → blue → purple → rose. Same
 // helper phosphor-condense and phosphor-gate carry, including the non-black
-// fallback — a colour parameter that never resolved reads back as vec4(0), and
+// fallback — a color parameter that never resolved reads back as vec4(0), and
 // without the length() test the whole ember layer would silently render black.
 vec3 fluxGradient(float t) {
     vec3 cyan   = length(p_colorCyan.rgb)   > 0.01 ? p_colorCyan.rgb   : vec3(0.133, 0.827, 0.933);
@@ -128,7 +128,7 @@ vec4 pTransition(vec2 uv, float t)
     vec4 newC = surfaceColor(uv);
     vec4 base = mix(oldC, newC, handed);
 
-    // Gaussian centred on the frontier, in the same units as `soft`. Everything
+    // Gaussian centered on the frontier, in the same units as `soft`. Everything
     // that only happens during the handover (the breakup dim, the rim, the
     // ember locality) is weighted by this, so the pack costs nothing visually
     // in the regions that have already been decided.
@@ -228,9 +228,9 @@ vec4 pTransition(vec2 uv, float t)
 
         vec3 emberCol = fluxGradient(clamp(altitude * 0.85 + seed * 0.15, 0.0, 1.0));
 
-        // ── Colour carry. Tinting the spark by the outgoing tab's own colour
+        // ── Color carry. Tinting the spark by the outgoing tab's own color
         // is what sells "the same material re-formed" over "particles drawn on
-        // top of a fade". Divide out the premultiply first, then normalise by
+        // top of a fade". Divide out the premultiply first, then normalize by
         // the largest channel so we take the HUE and not the brightness: a dark
         // terminal tab would otherwise contribute a near-black multiplier and
         // erase its own embers. The 0.15 floor is what makes that safe, and it

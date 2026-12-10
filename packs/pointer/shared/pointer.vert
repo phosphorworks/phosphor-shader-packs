@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Shared fullscreen-quad vertex stage for the POINTER shader family, modelled
+// Shared fullscreen-quad vertex stage for the POINTER shader family, modeled
 // on packs/surface/shared/surface.vert. It ships alongside the include and
 // resolves from the preview / kwin-effect include paths, so a pack needs no
 // vertex shader of its own.
 //
-// DIRECT-TO-SCENE, like surface.vert. Qt-RHI does not normalise the NDC Y of
+// DIRECT-TO-SCENE, like surface.vert. Qt-RHI does not normalize the NDC Y of
 // geometry the shader emits, so this stage MUST multiply by qt_Matrix: it is
 // identity on Y-down backends (Vulkan) and a Y-flip on Y-up-in-NDC backends
 // (OpenGL), keeping the quad upright on both. (qt_Matrix lives in the preview

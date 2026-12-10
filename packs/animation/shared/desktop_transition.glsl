@@ -7,7 +7,7 @@
 // captures the two endpoints into uFromDesktop / uToDesktop, then draws a
 // full-screen quad running the pack's pTransition over progress bound as iTime.
 // getFromColor / getToColor sample at a full-screen uv in [0,1]; orientation is
-// normalised by the capture + quad on the effect side, so shaders sample uv
+// normalized by the capture + quad on the effect side, so shaders sample uv
 // directly (the GL-Transitions convention) and port unchanged.
 //
 // What the endpoints mean, and which way iTime runs, depends on the event:
@@ -100,7 +100,7 @@ uniform vec4 iSwitchDelta;
 // supplied no usable delta. +x is right, +y is down, matching the top-down uv
 // space pTransition receives. Only .zw is consumed here; the .xy cell delta
 // is contract surface for packs that scale travel by the switch DISTANCE
-// (e.g. a two-desktop jump travelling twice as far) — no bundled pack reads
+// (e.g. a two-desktop jump traveling twice as far) — no bundled pack reads
 // it yet.
 vec2 switchDirection(vec2 fallback) {
     return dot(iSwitchDelta.zw, iSwitchDelta.zw) > 1.0e-6 ? iSwitchDelta.zw : fallback;

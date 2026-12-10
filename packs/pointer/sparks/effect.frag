@@ -9,17 +9,17 @@
 // around: the sampler refreshes slot 0 IN PLACE for up to a whole interval so
 // the head stays exactly on the pointer, so its position is the one key in
 // the ring that moves. Seeding the head off it re-rolled every spark on it
-// once per device pixel travelled. The head is therefore seeded from the
+// once per device pixel traveled. The head is therefore seeded from the
 // anchored sample behind it (see the note at the seed), which keeps its
 // sparks stable while the cluster still rides the live pointer position. Each spark follows a ballistic arc under
-// `gravity`, shrinks and fades over `life`, and shifts colour from colorA to
+// `gravity`, shrinks and fades over `life`, and shifts color from colorA to
 // colorB. Coverage is accumulated additively then clamped. Everything is
 // gone once a sample's age passes `life`, which stays within the metadata's
 // trailSeconds.
 //
 // A press throws an extra ring of sparks from the press point, `clickBurst`
 // of them, seeded from the press position so they hold their directions
-// while they fly. They use the same `life`, `gravity` and colours as the
+// while they fly. They use the same `life`, `gravity` and colors as the
 // path sparks, so the burst is the pack doing more of its own thing rather
 // than a new shape, and it is gone on the same schedule. The burst sits
 // outside the speed gate, so a click still answers when the pointer is
@@ -31,7 +31,7 @@
 // the same filtered figure and smooths identically. The
 // per-sample speed still decides how MANY sparks a sample sheds, since that
 // is a property of the path at that point. Both default to 0, which is the
-// no-threshold, raw-path behaviour the pack shipped with.
+// no-threshold, raw-path behavior the pack shipped with.
 
 #include <pointer_noise.glsl>
 
@@ -64,7 +64,7 @@ vec4 sparkAt(vec2 rel, vec3 h, float angle, float speed, float age, float life, 
     return vec4(mix(p_colorA.rgb, p_colorB.rgb, lifeT) * a, a);
 }
 
-// How far a spark launched `age` seconds ago can have travelled: launch
+// How far a spark launched `age` seconds ago can have traveled: launch
 // plus the fall, plus the three radii a spark's compact window extends to.
 // Evaluated PER SAMPLE from its own age for the reject box, since a young
 // sample's sparks are still close to it and only the oldest reach the
@@ -115,7 +115,7 @@ vec4 pPointer(vec2 uv) {
     // metadata trailSeconds the samples behind the run are outside the
     // damage rect, where the smoothing kernel would otherwise pull a launch
     // point toward them. The live count is the window pointerSmoothedAt
-    // clamps its neighbours into.
+    // clamps its neighbors into.
     int live = pointerLiveCount(count, lifetime);
 
     // One gate for the path sparks, from the filtered speed: the raw
@@ -154,7 +154,7 @@ vec4 pPointer(vec2 uv) {
         // own position, because its position is the one thing in the ring
         // that moves: the sampler refreshes slot 0 in place for up to a whole
         // interval so the head stays exactly on the pointer, and seeding off
-        // that re-rolled every spark on it once per device pixel travelled —
+        // that re-rolled every spark on it once per device pixel traveled —
         // tens of times per interval at speed. Slot 1 is anchored and does
         // not move, so the head's sparks keep their launch direction while
         // the cluster still rides the live pointer position through `s.xy`.

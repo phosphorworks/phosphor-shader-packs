@@ -9,7 +9,7 @@
 // LAG IS THE CHARACTER. Two things lag, and both come out of the trail
 // history rather than any stored state:
 //
-//   • The orbit centre is the pointer position `lag` seconds ago, read out of
+//   • The orbit center is the pointer position `lag` seconds ago, read out of
 //     the trail by interpolating between the two samples that straddle that
 //     age. Standing still that is the cursor itself; moving fast the ring
 //     hangs behind the cursor as if dragged.
@@ -18,7 +18,7 @@
 //     swells and draws back in smoothly instead of snapping.
 //
 // Each dot is a round gaussian point, optionally stretched along its own
-// direction of travel (its orbital tangent plus the centre's motion) into a
+// direction of travel (its orbital tangent plus the center's motion) into a
 // short smear at speed.
 //
 // A press makes the ring scatter outward and spring back: a damped
@@ -45,7 +45,7 @@ const float kFullSpeed = 220.0;
 // out to its old radius instead of growing it from rest.
 const float kSpeedWindowSeconds = 0.6;
 
-// The orbit centre: the pointer position `lag` seconds ago, interpolated
+// The orbit center: the pointer position `lag` seconds ago, interpolated
 // between the trail samples on either side of that age. Falls back to the
 // oldest sample when the trail does not reach that far back yet, so the lag
 // is clamped to the history available. Stops at the first sample past the
@@ -89,7 +89,7 @@ vec2 orbitCentre(int count, float lag) {
 // speed-0 rest samples every interval, which decay the mean on their own,
 // and the envelope agrees with that on both runtimes.
 //
-// A PARK inside the window is a gap between two neighbouring samples (on
+// A PARK inside the window is a gap between two neighboring samples (on
 // the compositor a resting pointer sends nothing, so the gap is the rest
 // itself). The first move after it appends a fresh head at age 0, which
 // alone would snap the envelope back to 1 while the window still holds the
@@ -153,7 +153,7 @@ vec4 pPointer(vec2 uv) {
     float reachPx = pointerReach();
 
     vec2 centre = orbitCentre(count, max(p_lag, 0.0));
-    // Nothing is painted further than the reach from the centre, so a
+    // Nothing is painted further than the reach from the center, so a
     // fragment outside that box is done before the speed walk and the six
     // dots' trigonometry. The damage rect spans the whole live trail (up to
     // two seconds of path), which for a fast sweep is most of the screen.
@@ -179,7 +179,7 @@ vec4 pPointer(vec2 uv) {
     // smear, and the smear is monotone in speed and always fits. When a
     // legal pair of settings (Dot size up to 10 against an Orbit radius from
     // 8) leaves no room for both, the DOT is shrunk to fit rather than the
-    // ring being collapsed onto the centre or the extent being let hang
+    // ring being collapsed onto the center or the extent being let hang
     // outside the rect; the dot's stretched extent may take at most 60
     // percent of the reach, so the ring always keeps a budget to orbit on.
     //
@@ -237,7 +237,7 @@ vec4 pPointer(vec2 uv) {
         vec2 rel = px - pos;
 
         // Travel direction: the orbital tangent plus the pointer's own
-        // motion. The drift is the CURRENT velocity while the centre lags,
+        // motion. The drift is the CURRENT velocity while the center lags,
         // so through a turn the dots smear toward where the pointer is
         // going rather than where the ring is; read as anticipation, and
         // kept because deriving the lagged velocity would cost another walk.
@@ -273,17 +273,17 @@ vec4 pPointer(vec2 uv) {
         }
         // Ping-pong, not a straight ramp: the dots sit on a closed circle, so
         // a ramp that ends on colorB puts the last dot right beside the first,
-        // and the seam between the two colours lands there. Walking back down
-        // the ramp keeps neighbours close in colour all the way round. The
-        // half-turn phase puts dot 0 at colorA, which is what "First colour"
+        // and the seam between the two colors lands there. Walking back down
+        // the ramp keeps neighbors close in color all the way round. The
+        // half-turn phase puts dot 0 at colorA, which is what "First color"
         // promises.
-        // Normalised over the half-turn rather than the whole ring, so the
+        // Normalized over the half-turn rather than the whole ring, so the
         // dot furthest round from the first one lands exactly on colorB.
         // Dividing by `dots` reached t = 1 only when j/dots fell on 0.5,
         // which happens at even counts alone: at the shipped default of 3 the
-        // ramp stopped at 0.667, so the "Last colour" the user picked was
+        // ramp stopped at 0.667, so the "Last color" the user picked was
         // never actually shown. A single dot stays on colorA, which is what
-        // "First colour" promises and leaves no remaining dots to shade.
+        // "First color" promises and leaves no remaining dots to shade.
         float apex = max(floor(float(dots) * 0.5), 1.0);
         float t = 1.0 - abs(float(j) - apex) / apex;
         vec3 c = mix(p_colorA.rgb, p_colorB.rgb, t);

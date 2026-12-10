@@ -5,7 +5,7 @@
 // phosphor-ignite and phosphor-vortex share, turned into an iris that opens
 // between two windows rather than out of nothing.
 //
-// A ring of plasma opens from the centre of the column. Inside it the incoming
+// A ring of plasma opens from the center of the column. Inside it the incoming
 // tab has already formed; outside it the outgoing tab is still there but drains
 // toward the dark navy silhouette (the phosphor-gate / phosphor-peek de-energize
 // treatment) as the ring closes on it. The ring is the bright event: a
@@ -25,7 +25,7 @@
 // between two opaque premultiplied sources and coverage is preserved by
 // construction at every p. There is never a frame where the wallpaper could
 // show through the column, and consequently no tint fill is needed to hide one.
-// The silhouette is a colour treatment of content that is still there, NOT a
+// The silhouette is a color treatment of content that is still there, NOT a
 // stand-in for content that is missing.
 //
 // uOldWindow holds the OUTGOING tab, not this window's own earlier content.
@@ -83,7 +83,7 @@ vec4 pTransition(vec2 uv, float t) {
     vec2 res = max(iResolution, vec2(1.0));
     float aspect = res.x / res.y;
 
-    // ── Aspect-corrected radial coordinate: rr is 0 at the column's centre
+    // ── Aspect-corrected radial coordinate: rr is 0 at the column's center
     // and 1 at its corners, so the iris stays circular on any column shape
     // and still finishes at the corners rather than long after them. ──
     vec2 pos = (uv - 0.5) * vec2(aspect, 1.0);
@@ -100,7 +100,7 @@ vec4 pTransition(vec2 uv, float t) {
     // that push the boundary outward in petals and so reach ahead of the ring
     // into the region that has not changed yet. Both distortions are bounded,
     // which is what lets the slack below guarantee clean endpoints. ──
-    // Normalised by the 4-octave fbm ceiling (0.9375) before centring, the
+    // Normalized by the 4-octave fbm ceiling (0.9375) before centring, the
     // same correction phosphor-gate applies to its 3-octave call: centring
     // the raw sum on 0.5 leaves a small permanent negative bias in the
     // wobble, and the two packs should not disagree about a documented

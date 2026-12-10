@@ -176,8 +176,8 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
             nebBright *= 1.0 - smoothstep(0.0, 1.3, r) * 0.25;
 
             result.rgb = nebColor * nebBright;
-            // Light identity tint from the zone's configured fill colour, the
-            // same weight the sibling packs use. Without it the per-zone colour
+            // Light identity tint from the zone's configured fill color, the
+            // same weight the sibling packs use. Without it the per-zone color
             // a user sets in appearance settings does nothing at all in this
             // pack, which reads as the setting being broken rather than as a
             // pack that owns its palette.
@@ -327,7 +327,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
 
             // Audio-reactive border energy
             float borderEnergy = 1.0 + energy * mix(0.2, 1.0, vitality) + idlePulse * 0.3;
-            // Folds in the zone's configured border colour at the sibling
+            // Folds in the zone's configured border color at the sibling
             // packs' weight, so the setting is not inert here.
             vec3 coreColor = mix(primary, colorWithFallback(borderColor.rgb, primary), 0.3) * mix(0.6, 1.8, vitality) * borderEnergy;
 

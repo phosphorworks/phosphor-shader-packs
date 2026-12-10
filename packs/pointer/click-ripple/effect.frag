@@ -3,7 +3,7 @@
 //
 // Click Ripple pointer shader — an expanding ring from the last press point
 // and a thinner one from the last release, each easing out and fading over
-// `duration`. Coloured per button. Layer "above": the host hides the cursor
+// `duration`. Colored per button. Layer "above": the host hides the cursor
 // and paints the sprite after this, so the rings read on top of it. Both
 // rings are gone by `duration`, which stays within trailSeconds.
 

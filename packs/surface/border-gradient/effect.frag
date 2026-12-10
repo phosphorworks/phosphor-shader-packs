@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Gradient border surface shader — the Border pack's rounded-rect clip +
-// border band, with the band coloured by a STILL linear two-colour
+// border band, with the band colored by a STILL linear two-color
 // gradient across the frame at a configurable angle. The static sibling
 // of the sweep pack: same band geometry, no time dependency, so the
 // compositor never has to repaint the window for it. Dims when the
@@ -22,11 +22,11 @@ vec4 pSurface(vec2 uv) {
     float bottomRadius = surfaceBottomRadius(p_cornerRadius, p_roundBottomCorners);
     BorderBand bb = standardBorderBandSplit(p, p_borderWidth, p_cornerRadius, bottomRadius, p_edgeSoftness);
 
-    // Frame-normalised position projected onto the gradient direction, so the
+    // Frame-normalized position projected onto the gradient direction, so the
     // blend does not stretch with the window's aspect.
     //
     // It spans corner to corner at 0 and 90 degrees ONLY. On a diagonal the
-    // frame-normalised corners project to +/-0.707, so t runs -0.207..1.207
+    // frame-normalized corners project to +/-0.707, so t runs -0.207..1.207
     // and the smoothstep clips both ends: the ramp saturates about 71% of the
     // way to each corner and the outer stretch is flat colorA or colorB. That
     // is why it reads as working at the axis-aligned angles people try first.

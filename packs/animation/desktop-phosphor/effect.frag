@@ -18,7 +18,7 @@
 // endpoint's activation, and that same activation clock starts the cell's
 // reveal flood. So the circuit visibly carries the switch.
 //
-// Colour is a real tunable here: the p_color* slots resolve to the
+// Color is a real tunable here: the p_color* slots resolve to the
 // customColors pool, which the desktop-transition pass binds at parity with
 // the per-window and surface shader contracts (see DesktopTransitionManager).
 #include <desktop_transition.glsl>
@@ -123,13 +123,13 @@ vec4 pTransition(vec2 uv, float t) {
     const float floodSpeed = 6.0;
 
     // m: signed distance of the furthest-advanced reveal front past this
-    // fragment, maximized over the 3x3 node neighbourhood. Positive =
+    // fragment, maximized over the 3x3 node neighborhood. Positive =
     // incoming desktop has reached this pixel.
     float m = -1.0e3;
     vec3 circuit = vec3(0.0);
 
-    // 3x3 neighbourhood: each visited cell contributes its node, its reveal
-    // flood, and its edges toward the right and downward neighbours, so
+    // 3x3 neighborhood: each visited cell contributes its node, its reveal
+    // flood, and its edges toward the right and downward neighbors, so
     // every edge is drawn exactly once and any fragment near a node, edge,
     // or front is covered.
     for (int dy = -1; dy <= 1; dy++) {
@@ -156,7 +156,7 @@ vec4 pTransition(vec2 uv, float t) {
             vec3 nodeCol = fluxGradient(clamp(aA * 1.6 - 0.1, 0.0, 1.0));
             circuit += nodeCol * node * (2.2 * flare + 0.5 * hold);
 
-            // ── Edges to the right / downward neighbours, sparsely gated so
+            // ── Edges to the right / downward neighbors, sparsely gated so
             // the mesh reads as circuitry, not a grid. ──
             for (int e = 0; e < 2; e++) {
                 vec2 cB = cA + (e == 0 ? vec2(1.0, 0.0) : vec2(0.0, 1.0));
@@ -187,7 +187,7 @@ vec4 pTransition(vec2 uv, float t) {
                 vec3 edgeCol = fluxGradient(clamp(a0 * 1.6 - 0.1 + gate * 0.2, 0.0, 1.0));
                 circuit += edgeCol * line * 0.35 * lit;
 
-                // ── Travelling pulse with a short fading tail. The pulse
+                // ── Traveling pulse with a short fading tail. The pulse
                 // fades out over a short window after landing instead of
                 // cutting — a step() kill at arrival would drop the full
                 // gaussian brightness in one frame. ──
@@ -242,7 +242,7 @@ vec4 pTransition(vec2 uv, float t) {
     // off and replaces the screen, so alpha is a constant 1. No upper clamp:
     // crossFade is convex over the two captures, the settle dimmer is
     // multiplicative in [0.25, 1], and the rim + circuit terms only add
-    // non-negative colour — clamping would crush HDR capture values the
+    // non-negative color — clamping would crush HDR capture values the
     // blend never created (the crush phosphor-peek's tail comment warns
     // about).
     return vec4(col, 1.0);

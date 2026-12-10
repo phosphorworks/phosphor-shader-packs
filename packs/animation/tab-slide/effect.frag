@@ -52,7 +52,7 @@ vec4 pTransition(vec2 uv, float t) {
     // equivalent that heals it. Collapsing to the larger-magnitude component
     // keeps both sliders meaningful — dirY beats dirX when it is the stronger
     // wish — while making the broken configurations unreachable. The all-zero
-    // guard keeps a pack whose sliders are both centred from cutting instead
+    // guard keeps a pack whose sliders are both centered from cutting instead
     // of sliding.
     vec2 s;
     if (abs(p_dirY) > abs(p_dirX)) {
@@ -74,7 +74,7 @@ vec4 pTransition(vec2 uv, float t) {
     // side its own boundaryMask and asserted the pair summed to one at the
     // seam; it summed to TWO — boundaryMask is 1.0 everywhere inside [0,1]
     // and feathers only OUTSIDE it, so along the seam both sides sat at full
-    // weight and a band about 0.005 uv wide travelled the column at doubled
+    // weight and a band about 0.005 uv wide traveled the column at doubled
     // alpha (negative destination term under premultiplied blending).
     // Complementary weights cannot over-cover, whatever the masks do.
     //

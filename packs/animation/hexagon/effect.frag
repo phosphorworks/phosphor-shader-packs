@@ -4,7 +4,7 @@
 // Hexagon — Tron-style hex-tile dissolve. The window is rendered
 // through a procedural hex grid; in the first half of the leg
 // glowing edge lines fade in, in the second half each hex tile
-// shrinks toward its centre and disappears. Visually inspired by
+// shrinks toward its center and disappears. Visually inspired by
 // Burn-My-Windows (hexagon.frag, Simon Schneegans), written
 // natively against our `iTime`/`uTexture0`.
 //
@@ -20,7 +20,7 @@
 // • glowProgress: 0→1 over first half (progress 0..0.5) — glow
 //   lines bloom in.
 // • tileProgress: 0→1 over second half (progress 0.5..1) — tiles
-//   shrink toward their centre.
+//   shrink toward their center.
 //
 // On show with progress 1→0: tiles grow first (out of nothing),
 // then glow lines fade away as the window settles.
@@ -30,7 +30,7 @@
 // Glow and line layers are composited on top of the (already
 // pre-multiplied) window sample. `additiveBlending=true` adds
 // them as light emission; false uses an "over" blend that mixes
-// toward the line/glow colour. Both glow.a and line.a are
+// toward the line/glow color. Both glow.a and line.a are
 // multiplied by the window's local alpha so the lines don't
 // extend past the original window silhouette.
 
@@ -39,9 +39,9 @@
 // hash22 + simplex2D hosted in shared/noise.glsl.
 
 // Procedural hex grid — same formulation as BMW. Returns:
-//   .xy: cell-relative coords (0,0 at centre, ~1 at upper edge)
-//   .z:  distance to closest edge (1 at cell centre, 0 at edge)
-//   .w:  squared distance to closest cell centre (for glow shaping)
+//   .xy: cell-relative coords (0,0 at center, ~1 at upper edge)
+//   .z:  distance to closest edge (1 at cell center, 0 at edge)
+//   .w:  squared distance to closest cell center (for glow shaping)
 vec4 getHexagons(vec2 p) {
     float edgeLength = sqrt(4.0 / 3.0);
     vec2 scale = vec2(3.0 * edgeLength, 2.0);
@@ -89,7 +89,7 @@ vec4 pTransition(vec2 uv, float t)
     // means we're inside the un-shrunk core of this cell.
     if (tileProgress < hex.z) {
         // Lookup offset toward the cell edge — sampling further from
-        // the cell centre as tileProgress grows. The (1-tileProgress)
+        // the cell center as tileProgress grows. The (1-tileProgress)
         // divisor makes the offset diverge as the tile shrinks to
         // nothing, so the lookup eventually goes off the texture.
         // boundaryMask (see noise.glsl) crops the off-texture lookup
@@ -104,7 +104,7 @@ vec4 pTransition(vec2 uv, float t)
         vec4 line = p_lineColor;
 
         // Glow shaping: stack of pow-curves on hex.w (squared
-        // distance to cell centre) gives a tight bright core with
+        // distance to cell center) gives a tight bright core with
         // soft falloff. The constants come from BMW; tweaking them
         // changes the glow distribution. Clamp to [0,1] so the
         // unbounded shaping (peaks at ~15.5) doesn't blow out the

@@ -50,7 +50,7 @@ void main() {
     float foldDepth = p_depth;
     float valleyShade = p_shade;
 
-    // Card uv normalised to top-down on either KWin offscreen quad.
+    // Card uv normalized to top-down on either KWin offscreen quad.
 #ifdef PHOSPHOR_KWIN
     vec2 cuv = animationScreenUv(texCoord);
 #else
@@ -86,10 +86,10 @@ void main() {
     float f = sin(PI * ec);
 
     // Orthonormal travel/perp basis in (approx) card space, taken from the
-    // leg's RIGID translation rather than its centre delta. A window pinned
-    // at one edge and grown moves its centre by half the size change while
-    // standing still, so the centre delta would lay the creases across an
-    // axis the window never travelled along; legDirection falls back to the
+    // leg's RIGID translation rather than its center delta. A window pinned
+    // at one edge and grown moves its center by half the size change while
+    // standing still, so the center delta would lay the creases across an
+    // axis the window never traveled along; legDirection falls back to the
     // growth axis, which is the one that actually changed. The accordion
     // itself is NOT damped for a resize the way the staggered packs are:
     // the rect below interpolates rigidly and the fold envelope is zero at

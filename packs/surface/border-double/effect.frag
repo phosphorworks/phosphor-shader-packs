@@ -3,7 +3,7 @@
 //
 // Double border surface shader — the Border pack's rounded-rect clip with
 // TWO concentric border lines separated by a clear gap, each line with
-// its own width and colour. One SDF over the outer rounded rect drives
+// its own width and color. One SDF over the outer rounded rect drives
 // both bands and the content clip: the outer line occupies the first
 // band inward, the gap shows whatever is behind the surface, and the
 // inner line frames the content. Static, so the compositor never has to
@@ -69,7 +69,7 @@ vec4 pSurface(vec2 uv) {
     // guard. Without these two tests: at wOuter 0 the outer term becomes
     // smoothstep(-aa, +aa, d) and insideMask its exact complement, so their product
     // peaks at 0.25 on the frame edge and paints a band about two feathers wide at a
-    // quarter of the colour's alpha. At wInner 0 the two inner smoothsteps collapse
+    // quarter of the color's alpha. At wInner 0 the two inner smoothsteps collapse
     // onto identical edges and (1 - S) * S peaks at the same 0.25, one gap in. The
     // user turns a line off and still sees it. Same defect, same remedy, as the six
     // controls standardBorderBandSplit covers.

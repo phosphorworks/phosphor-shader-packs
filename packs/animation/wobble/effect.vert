@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Wobbly-move vertex shader — thin consumer of the generic soft-body
-// control lattice. All the physics (neighbour-coupled springs, the grip
+// control lattice. All the physics (neighbor-coupled springs, the grip
 // constraint, the settle) runs host-side and arrives as iMoveMesh: a 4x4
 // grid of node deflections in logical px. This stage does only what KWin's
 // wobbly effect does at render time — a bicubic Bezier patch over the 4x4
 // control points — so the coarse simulated lattice becomes a smooth,
 // continuously-curving deformation across the fine render mesh. Because
-// the lattice is neighbour-coupled, a pull at the grabbed node propagates
+// the lattice is neighbor-coupled, a pull at the grabbed node propagates
 // through the whole sheet as a wave: the entire window participates and
 // wobbles like cloth, no rigid tail. p_strength scales the deflection;
 // p_maxBend caps a violent fling.

@@ -39,8 +39,8 @@ vec4 pSurface(vec2 uv) {
     }
 
     float t = clamp((local.x - left) / span, 0.0, 1.0);
-    // A triangular centre weight reproduces the native accent → text → accent
-    // gradient while leaving unfocused rails a single accent colour.
+    // A triangular center weight reproduces the native accent → text → accent
+    // gradient while leaving unfocused rails a single accent color.
     float centreWeight = 1.0 - abs(2.0 * t - 1.0);
     float focus = clamp(uSurfaceFocused, 0.0, 1.0);
     vec4 edgeColor = mix(p_inactiveColor, p_activeColor, focus);

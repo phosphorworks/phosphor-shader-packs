@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Drop-shadow surface shader — the glow pack's analytic rounded-rect SDF
-// falloff, recast as a proper window shadow: dark instead of coloured,
+// falloff, recast as a proper window shadow: dark instead of colored,
 // displaced by a configurable offset so it reads as light coming from
 // above, and only mildly focus-dimmed (a real shadow does not vanish when
 // the window loses focus, it just softens). The content passes through
@@ -10,7 +10,7 @@
 // whose own body is translucent, in the band within two reaches inside the frame.
 //
 // ONE of this pack's declared parameters is consumed HOST-SIDE and is never
-// read here: p_useThemeTint replaces the shadow colour with the theme colour
+// read here: p_useThemeTint replaces the shadow color with the theme color
 // before the shader runs, in SurfaceThemeResolve. So a reader looking for it
 // below will not find it, and that is not an omission.
 //
@@ -56,7 +56,7 @@ vec4 pSurface(vec2 uv) {
     float body = haloFalloff(fs.d, reach, realPx, base.a, p_shadowStrength, 0.65, cornerPx, bottomPx);
 
     // Premultiplied over: the dark veil fills the margin under its own
-    // alpha; with the default black colour the rgb term contributes nothing
+    // alpha; with the default black color the rgb term contributes nothing
     // and the shadow reads as pure darkening of whatever is behind.
     float sa = clamp(body * p_shadowColor.a, 0.0, 1.0);
     return marginComposite(base, p_shadowColor.rgb, sa);

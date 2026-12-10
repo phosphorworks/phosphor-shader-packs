@@ -27,7 +27,7 @@ vec4 pTransition(vec2 uv, float t) {
         return getStripColor(uv);
     }
     // Quadratic profile ACROSS the strip's travel axis, inside the work area:
-    // zero at the across-centre, full at the two edges either side of it.
+    // zero at the across-center, full at the two edges either side of it.
     // Content on a lagging row has not caught up with the middle yet, so it is
     // sampled from where it still is: behind, along the travel direction.
     //

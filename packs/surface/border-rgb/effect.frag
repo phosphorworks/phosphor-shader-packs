@@ -4,7 +4,7 @@
 // RGB cycle border surface shader — the Border pack's rounded-rect clip +
 // border band, with the band painted as a hue wheel wrapped around the
 // frame and rotated over time. The perimeter coordinate is the
-// frame-normalised angle (same approximation as the marching-ants pack).
+// frame-normalized angle (same approximation as the marching-ants pack).
 // cycleSpeed 0 freezes the wheel into a still rainbow ring. Dims when the
 // surface is unfocused, matching the family's focus cue.
 //

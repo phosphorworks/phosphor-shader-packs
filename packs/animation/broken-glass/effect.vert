@@ -32,7 +32,7 @@ uniform mat4 modelViewProjectionMatrix;
 
 void main() {
 #ifdef PHOSPHOR_KWIN
-    // Normalise KWin's version-dependent texcoords to the Y-down screen
+    // Normalize KWin's version-dependent texcoords to the Y-down screen
     // UV the shader contract specifies on both runtimes.
     vTexCoord = animationScreenUv(texCoord);
     gl_Position = modelViewProjectionMatrix * vec4(position, 0.0, 1.0);

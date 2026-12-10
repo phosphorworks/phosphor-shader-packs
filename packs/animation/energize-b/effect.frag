@@ -22,7 +22,7 @@
 //     bottom→top on hide. Either reading is a valid sci-fi
 //     transporter visual ("beam descends to deliver matter" /
 //     "beam ascends, pulling matter up").
-//   • The shower envelope is a Gaussian centred at iTime=0.18,
+//   • The shower envelope is a Gaussian centered at iTime=0.18,
 //     so it's brief and fires early on show / late on hide.
 //   • Streaks and atom sparkles are gated by a sin-shaped energy
 //     envelope peaking at iTime=0.5 — symmetric in both directions.
@@ -30,10 +30,10 @@
 // ## Compositing
 //
 // `uTexture0` carries premultiplied alpha. We tint the window
-// toward the beam colour as it fades (stronger than Energize A —
+// toward the beam color as it fades (stronger than Energize A —
 // 0.5 base mix vs A's 0.25 — to read as "matter is becoming
 // energy"), then add three additive emission layers: shower band,
-// streaks, atoms. All layers are tinted with the beam colour.
+// streaks, atoms. All layers are tinted with the beam color.
 
 #include <noise.glsl>
 
@@ -82,7 +82,7 @@ vec4 pTransition(vec2 uv, float t)
     float edgeFade = smoothstep(0.0, 0.025, edgeT.x) *
                      smoothstep(0.0, 0.025, edgeT.y);
 
-    // Shower band: a horizontal wave whose vertical centre travels
+    // Shower band: a horizontal wave whose vertical center travels
     // through the window over the shower lifetime. The band's Y
     // position is monotone in iTime, so on show it descends and on
     // hide it ascends — both read as a transporter beam.
@@ -169,11 +169,11 @@ vec4 pTransition(vec2 uv, float t)
     // ----- Composite ------------------------------------------------------
 
     // Window: pre-multiplied texture, faded by alpha envelope, tinted
-    // toward the beam colour while mid-fade. Stronger tint than
+    // toward the beam color while mid-fade. Stronger tint than
     // Energize A — at full window alpha tint is 0; at zero alpha
     // tint is 0.5 (matter "becomes energy"). Tint is computed on
-    // pre-multiplied colour so transparent regions don't acquire a
-    // colour halo.
+    // pre-multiplied color so transparent regions don't acquire a
+    // color halo.
     vec4 sampled = surfaceColor(uv);
     float tint = 0.5 * (1.0 - windowAlpha);
     sampled.rgb = mix(sampled.rgb, effectColor * sampled.a, tint);

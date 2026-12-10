@@ -5,7 +5,7 @@
 // the window in the padded outer margin (this pack declares
 // `paddingParam: flyRange`, so the host inflates the capture canvas the
 // same way it does for the glow pack). Each spark gets hash-derived orbit
-// speed, direction, radial breathing, blink rhythm and colour mix, so the
+// speed, direction, radial breathing, blink rhythm and color mix, so the
 // swarm reads organic without any per-frame state. Sparks composite
 // BEHIND the window (over transparency only), so they duck under the
 // frame edge instead of crossing the content. Dims when unfocused.
@@ -54,7 +54,7 @@ vec4 pSurface(vec2 uv) {
         //
         // OFFSET FROM THE RECT BOUNDARY, not from an inscribed ellipse. This was
         // `vec2(cos(ang) * (halfSz.x + off), sin(ang) * (halfSz.y + off))`, an
-        // ellipse with semi-axes (hx + off, hy + off) about the frame centre. An
+        // ellipse with semi-axes (hx + off, hy + off) about the frame center. An
         // ellipse like that only escapes the rectangle where one of its terms
         // exceeds the matching half-extent, which near the diagonals needs off to
         // be about 0.41 of the half-extent. `off` is a fraction of flyRange and the
@@ -97,7 +97,7 @@ vec4 pSurface(vec2 uv) {
         alpha += body * blink * col.a;
     }
     // CANVAS-EDGE FEATHER, the same one haloFalloff gives glow and shadow. A
-    // spark centre sits up to 0.85 of the reach beyond the frame edge and its
+    // spark center sits up to 0.85 of the reach beyond the frame edge and its
     // gaussian body extends further still, so on a host that grants less margin
     // than the reach the swarm was cut off in a hard rectangle at the capture
     // boundary. That is precisely the failure the glow pack's header says the
@@ -109,7 +109,7 @@ vec4 pSurface(vec2 uv) {
     alpha *= edgeFade;
 
     // BOTH sides of the premultiplied pair. glow and alpha are accumulated as a
-    // matched pair above and every colour channel is at most 1, so glow <= alpha
+    // matched pair above and every color channel is at most 1, so glow <= alpha
     // holds through the loop; clamping alpha alone breaks it at the first spark
     // overlap that pushes the sum past 1, leaving rgb > a. Same fault and same
     // cure as the phosphor-motes sibling.

@@ -16,7 +16,7 @@ vec4 pTransition(vec2 uv, float t) {
     // cancel a nudge into NaN — same guard idiom as phosphor-peek).
     vec2 raw = (p_followSwitch > 0.5) ? switchDirection(cfg) : cfg;
     vec2 dir = dot(raw, raw) > 1.0e-6 ? normalize(raw) : vec2(1.0, 0.0);
-    // Project onto the sweep direction, normalised by the direction's L1 extent
+    // Project onto the sweep direction, normalized by the direction's L1 extent
     // so proj spans exactly [0,1] corner-to-corner for ANY direction. A plain
     // dot()+0.5 overshoots [0,1] on diagonals (a unit diagonal reaches ±0.707),
     // so the padded sweep would leave a corner sliver unwiped at t=0/t=1. ext is

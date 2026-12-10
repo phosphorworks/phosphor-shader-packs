@@ -5,12 +5,12 @@
 // aesthetic (data/overlays/aretha-shell, data/animations/aretha-materialize).
 // The outgoing desktop flips to the incoming one hexagon by hexagon along a
 // diagonal data sweep: ahead of the sweep each hex cell still shows the
-// outgoing desktop, behind it the incoming one, and on the materialising front
+// outgoing desktop, behind it the incoming one, and on the materializing front
 // the cells stutter with chromatic-aberration glitch behind a glowing cyan hex
 // edge, with a pink corruption flash on high-hash cells. `t` is forward switch
 // progress in [0,1].
 //
-// Colour is a real tunable here: `p_colorEdge` / `p_colorGlitch` resolve to the
+// Color is a real tunable here: `p_colorEdge` / `p_colorGlitch` resolve to the
 // customColors pool, which the desktop-transition pass now binds at parity with
 // the per-window and surface shader contracts (see DesktopTransitionManager).
 #include <desktop_transition.glsl>
@@ -30,7 +30,7 @@ vec4 pTransition(vec2 uv, float t) {
     float d        = hexDist(hex);
     // Hash the cell's own center. A floor() of the center over the row pitch
     // collapses each base-lattice hex and its offset-lattice diagonal
-    // neighbour onto one id, so adjacent pairs would pop and stutter in
+    // neighbor onto one id, so adjacent pairs would pop and stutter in
     // lockstep; the raw center is unique per hex.
     vec2  cellId   = scaled - hex;
     float cellRand = hash12(cellId + iLegSeed * 1000.0);
@@ -49,7 +49,7 @@ vec4 pTransition(vec2 uv, float t) {
     // reveal: 0 = still outgoing desktop .. 1 = incoming desktop.
     float reveal = smoothstep(threshold - band, threshold + band, p);
 
-    // Proximity to the materialising front (1 = on the leading edge).
+    // Proximity to the materializing front (1 = on the leading edge).
     float edge = clamp(1.0 - abs((p - threshold) / band), 0.0, 1.0);
 
     float glitchAmt = clamp(p_glitch, 0.0, 1.0);
@@ -80,7 +80,7 @@ vec4 pTransition(vec2 uv, float t) {
 
     // Aretha hex-circuit leading edge: cyan hexagon outlines glow on cells at
     // the front, with a pink corruption flash on high-hash cells. Fall back to
-    // the theme palette when a colour slot is unset (transparent black).
+    // the theme palette when a color slot is unset (transparent black).
     vec3 cyan = length(p_colorEdge.rgb) > 0.01 ? p_colorEdge.rgb : vec3(0.333, 0.667, 1.000);
     vec3 pink = length(p_colorGlitch.rgb) > 0.01 ? p_colorGlitch.rgb : vec3(1.000, 0.333, 0.498);
     float hexLine   = smoothstep(0.46, 0.5, d);          // hexagon outline
@@ -92,7 +92,7 @@ vec4 pTransition(vec2 uv, float t) {
     // off and replaces the screen, so alpha is a constant 1. No upper clamp:
     // the reveal blend is convex over the two captures, the scanline term is
     // multiplicative in (0, 1], and the edge glow only adds non-negative
-    // colour — clamping would crush HDR capture values the blend never
+    // color — clamping would crush HDR capture values the blend never
     // created (the crush phosphor-peek's tail comment warns about).
     return vec4(col, 1.0);
 }

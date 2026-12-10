@@ -4,7 +4,7 @@
 // Marching-ants border surface shader — the Border pack's rounded-rect
 // clip + border band, with the band split into dashes that march around
 // the perimeter (the classic selection marquee). The perimeter coordinate
-// is the fragment's angle around the frame centre normalised by the
+// is the fragment's angle around the frame center normalized by the
 // frame's half extents, which keeps dash spacing roughly uniform per side
 // on non-square windows (exact arc-length parameterisation of a rounded
 // rect is not worth the shader cost for a decorative band). Dashes dim
@@ -28,10 +28,10 @@ vec4 pSurface(vec2 uv) {
     float bottomRadius = surfaceBottomRadius(p_cornerRadius, p_roundBottomCorners);
     BorderBand bb = standardBorderBandSplit(p, p_borderWidth, p_cornerRadius, bottomRadius, p_edgeSoftness);
 
-    // Perimeter coordinate: the angle normalised by the half extents. That
-    // normalisation is what STRETCHES the top and bottom dashes on a wide
+    // Perimeter coordinate: the angle normalized by the half extents. That
+    // normalization is what STRETCHES the top and bottom dashes on a wide
     // frame rather than what prevents it — on 16:9 they run about 1.8x the
-    // length of the side dashes, and dropping the normalisation would bring
+    // length of the side dashes, and dropping the normalization would bring
     // the four sides within about 16% of each other. Kept because the dash
     // COUNT per side is what the parameter is tuned against. Marching offset
     // in whole perimeter revolutions per second, like the sweep pack.

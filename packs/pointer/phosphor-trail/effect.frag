@@ -9,8 +9,8 @@
 //
 // BRIGHTNESS PROFILE. Three terms, not two. `core` is the plateau that
 // carries the constant-width silhouette and the alpha. `hot` is a narrow
-// gaussian at its centre and is the only thing that whitens, so the filament
-// goes white while the core's own edge stays fully coloured. It is the only
+// gaussian at its center and is the only thing that whitens, so the filament
+// goes white while the core's own edge stays fully colored. It is the only
 // thing that whitens the RESTING stroke; the click flare whitens too, on top
 // of it. `halo` is the
 // bloom, two gaussians sharing one peak (a tight lobe at half the width plus
@@ -19,9 +19,9 @@
 // an ageing stroke turns from filament into bare glow without ever changing
 // width.
 //
-// Colour is read over TIME, not across the width. At any instant the whole
-// tube is essentially one colour taken from the brand spectrum, and that
-// colour walks along the spectrum once every `colorCycle` seconds. A very
+// Color is read over TIME, not across the width. At any instant the whole
+// tube is essentially one color taken from the brand spectrum, and that
+// color walks along the spectrum once every `colorCycle` seconds. A very
 // small offset is added along the length of the stroke so the tube has some
 // depth, small enough that it never separates into bands.
 //
@@ -37,7 +37,7 @@
 // so this pack and every other speed-gated pack gate on the same filtered
 // figure -- naming them here only rots as packs land -- and every path pack traces
 // the same curve. Both default to 0, which is the no-threshold, raw-path
-// behaviour.
+// behavior.
 
 const float kFlareSeconds = 0.4;
 // The metadata trailSeconds. `lifetime` is this pack's trailWindowParam, so the
@@ -67,10 +67,10 @@ vec4 pPointer(vec2 uv) {
     }
     float halfWidth = 0.5 * max(p_width, 0.5) * scale;
     float sigma = halfWidth * 2.2 + 1.5 * scale;
-    // The hot centre of the core. Narrow enough that the core's own edge stays
-    // fully coloured, which is what reads as a filament of light inside a
-    // coloured tube rather than a flat white ribbon with a coloured rim.
-    // Floored so a 1 px stroke still has a centre to whiten.
+    // The hot center of the core. Narrow enough that the core's own edge stays
+    // fully colored, which is what reads as a filament of light inside a
+    // colored tube rather than a flat white ribbon with a colored rim.
+    // Floored so a 1 px stroke still has a center to whiten.
     float hotSigma = max(halfWidth * 0.42, 0.6 * scale);
     // The bloom is two lobes sharing one peak, not one gaussian. A single
     // gaussian at `sigma` spends most of its energy in the wide skirt and the
@@ -105,7 +105,7 @@ vec4 pPointer(vec2 uv) {
     // edge for the whole fade rather than crisping up as it dies.
     // Never wider than the half-width it feathers: past that the smoothstep's
     // inner edge goes negative and the core stops reaching full alpha even at
-    // the centre of the stroke, so the thinnest settings come out washed out
+    // the center of the stroke, so the thinnest settings come out washed out
     // rather than thin. Only binds below about two logical px of width.
     float feather = min(0.75 + 1.6 * smoothstep(0.0, 1200.0 * scale, pointerFilteredSpeed()), halfWidth);
 
@@ -121,7 +121,7 @@ vec4 pPointer(vec2 uv) {
         flare = exp(-(dp * dp) / (2.0 * band * band)) * decay * p_clickFlare;
     }
 
-    // Colour walk. A cycle of 0 holds the tube on one colour forever.
+    // Color walk. A cycle of 0 holds the tube on one color forever.
     //
     // Ping-pong rather than wrap: the brand gradient runs cyan to rose with no
     // return leg, so a plain fract() would take the whole tube from rose back
@@ -130,7 +130,7 @@ vec4 pPointer(vec2 uv) {
     // period twice the setting.
     //
     // The walk rate is nudged onto a divisor of the iTime wrap
-    // (pointerWrapSafeRate) so the colour does not jump when iTime wraps in
+    // (pointerWrapSafeRate) so the color does not jump when iTime wraps in
     // the preview. On the compositor iTime restarts at 0 for every burst of
     // pointer activity instead, so the quarter-cycle offset starts each burst
     // in the middle of the ramp (blue to purple) rather than always at the
@@ -181,7 +181,7 @@ vec4 pPointer(vec2 uv) {
             // and a point segment at age zero would hold a full-brightness
             // dot at the rest point where the compositor lets it age out.
             // Tested on the raw samples, since the smoothing kernel pulls the
-            // pair's endpoints apart toward the neighbour beyond.
+            // pair's endpoints apart toward the neighbor beyond.
             pointerCurveAdvance(i + 3, live, p_smoothing);
             continue;
         }
@@ -205,7 +205,7 @@ vec4 pPointer(vec2 uv) {
                    + 0.38 * exp(-(d * d) / (2.0 * sigma * sigma)))
                   * fade * 0.45 * max(p_glow, 0.0);
         // Tracked against a running best of the same quantity `cover` is taken
-        // from below. This is a clarity change, not a behaviour one: a max of
+        // from below. This is a clarity change, not a behavior one: a max of
         // pairwise maxima equals the max of the separate maxima, so the old
         // `max(c, h) > max(core, halo)` test fired on exactly these segments.
         // The argmax form says what is meant, and costs one register.
@@ -240,8 +240,8 @@ vec4 pPointer(vec2 uv) {
     // The whitening is driven by the HOT term, not by the core's coverage.
     // Coverage is a plateau across the whole core width, so driving it from
     // there washed the entire core to the same pale tint and flattened it.
-    // Taken from the narrow gaussian instead, only the centre line goes white
-    // and the colour is still full strength at the core's edge.
+    // Taken from the narrow gaussian instead, only the center line goes white
+    // and the color is still full strength at the core's edge.
     float whiten = hot * 0.85;
     rgb = mix(rgb, vec3(1.0), clamp(whiten + 0.6 * flare, 0.0, 1.0));
 

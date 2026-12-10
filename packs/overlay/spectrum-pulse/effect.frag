@@ -279,7 +279,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
         float travelPulse = pow(0.5 + 0.5 * sin(travelPhase * TAU * 3.0), 4.0);
 
         float borderBright = intensity * (flowPulse + plasma + travelPulse * 0.25);
-        // Folds in the zone's configured border colour so the setting is not
+        // Folds in the zone's configured border color so the setting is not
         // inert here. fillColor is already consumed above; borderColor was the
         // only half of the pair this pack discarded.
         vec3 coreColor = mix(activeColor, colorWithFallback(borderColor.rgb, activeColor), 0.3) * borderBright;

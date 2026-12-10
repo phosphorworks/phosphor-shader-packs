@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // WindTrail pointer shader — a continuous curved ribbon whose width and
-// lifetime both answer to how fast the pointer is travelling. Original GLSL.
-// This reimplements the behaviour of the wesleyyach/windtrail KWin effect,
+// lifetime both answer to how fast the pointer is traveling. Original GLSL.
+// This reimplements the behavior of the wesleyyach/windtrail KWin effect,
 // which is C++ and builds its ribbon from quads, so there is no shader to
 // port. What is reproduced here is that effect's SHAPE, taken from its
 // rendering code rather than from its description:
@@ -28,14 +28,14 @@
 //     off, upstream's stop fade.
 //
 // Smoothing goes through the shared pointerSmoothedAt(). Upstream uses Chaikin
-// corner cutting; a weighted neighbour blend is one pass of the same idea, and
+// corner cutting; a weighted neighbor blend is one pass of the same idea, and
 // the shared helper is mandatory so two packs in a chain cannot trace
 // different curves from the same pointer.
 //
 // Coverage is the max over segments so a folded path does not stack.
 
 // Speed at which the ribbon reaches full width, in logical px/s (scaled at
-// use). The sqrt response is normalised against this so `thickness` means
+// use). The sqrt response is normalized against this so `thickness` means
 // the same width on any machine.
 const float kFullWidthSpeed = 900.0;
 
@@ -132,7 +132,7 @@ vec4 pPointer(vec2 uv) {
             // and drawing those would keep the rest point lit there when the
             // compositor, which gets no event from a resting pointer, lets it
             // age out. Tested on the raw samples, since the smoothing kernel
-            // pulls the pair's endpoints apart toward the neighbour beyond.
+            // pulls the pair's endpoints apart toward the neighbor beyond.
             pointerCurveAdvance(i + 3, live, p_smoothing);
             continue;
         }
@@ -140,7 +140,7 @@ vec4 pPointer(vec2 uv) {
         float d = pointerCurveDistanceFrom(px, c0, c1, c2, c3, t);
         pointerCurveAdvance(i + 3, live, p_smoothing);
 
-        // Per-sample speed, normalised and square-rooted. This one stays raw
+        // Per-sample speed, normalized and square-rooted. This one stays raw
         // because it describes how fast the pointer was AT this point of the
         // path, which is a property of the path and not of the frame clock.
         float segSpeed = mix(a.w, b.w, t);

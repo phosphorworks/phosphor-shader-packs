@@ -163,7 +163,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 params, vec4 fillColor, vec4 bor
             sceneRgb = mix(vec3(lum), sceneRgb, 0.45);
             sceneRgb *= 0.4;
         }
-        // Fold in the zone's own fill colour as a light identity tint, the same
+        // Fold in the zone's own fill color as a light identity tint, the same
         // shape every other pack uses. zoneTint() returns sceneRgb untouched
         // when the fill is fully transparent.
         result.rgb = zoneTint(sceneRgb, fillColor, 0.35);
@@ -291,7 +291,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 params, vec4 fillColor, vec4 bor
         // Slow 0.5Hz color sweep — must use timeSin() (wrap would snap).
         // When no audio, idleSpeed scales the sweep rate.
         float sweepRate = 0.5 * (hasAudio ? 1.0 : idleSpeed);
-        // The zone's own border colour folds in HERE, at the border stroke and at
+        // The zone's own border color folds in HERE, at the border stroke and at
         // the sibling packs' weight of 0.3 — not into `accent`, which is a
         // scene-wide palette variable feeding the silhouettes, haze, label halo
         // and outer glow. buffer.frag renders that scene full-screen with no

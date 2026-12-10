@@ -11,7 +11,7 @@
 //
 // `simplex2D` is the standard 2D simplex-noise variant used across the
 // suite. It returns a value in roughly [0, 1] (the 0.5 + 0.5 * ... shift
-// at the end normalises the [-1, 1] simplex output). `simplex2DFractal`
+// at the end normalizes the [-1, 1] simplex output). `simplex2DFractal`
 // is a 4-octave fBm wrapper using the canonical rotation matrix
 // mat2(1.6, 1.2, -1.2, 1.6) per octave.
 //
@@ -168,7 +168,7 @@ float fbm(vec2 p, int octaves, float lacunarity) {
 // band placed JUST OUTSIDE the [0, 1] boundary. uTexture0's
 // clamp-to-edge sampler would otherwise smear transparent
 // window-edge pixels (alpha = 0 from rounded corners / drop
-// shadows) into the rendered output, producing a grey-transparent
+// shadows) into the rendered output, producing a gray-transparent
 // border around the warped silhouette.
 //
 // Bands sit OUTSIDE [0, 1] so identity sampling (sample_uv ∈
@@ -184,7 +184,7 @@ float boundaryMask(vec2 uv) {
 
 // Pixel-accurate variant of boundaryMask for rigid-translation shaders
 // (bounce, fly-in). Returns 1.0 inside the [0, 1] anchor and antialiases
-// each edge across a band ONE device pixel wide, centred on the edge.
+// each edge across a band ONE device pixel wide, centered on the edge.
 //
 // boundaryMask places its fixed 0.005-of-UV feather band ENTIRELY
 // outside [0, 1]. When the sampled texture has real content past its
@@ -193,7 +193,7 @@ float boundaryMask(vec2 uv) {
 // daemon captures the anchor into an exactly anchor-sized,
 // clamp-to-edge texture: there is nothing past the border, so the band
 // multiplies a fading alpha onto the clamped OPAQUE edge texel and
-// paints a visible halo of edge colour — the "grey border" around a
+// paints a visible halo of edge color — the "gray border" around a
 // translating OSD. Worse, the band is 0.005 of the anchor, so it widens
 // with the surface (5 px on a 1000 px card).
 //
@@ -220,8 +220,8 @@ float boundaryMaskAA(vec2 uv, vec2 pad) {
 
 // Pointy-top hex-grid helpers shared by the Aretha packs (aretha-materialize
 // and desktop-aretha), ported from data/overlays/aretha-shell. `hexDist`
-// returns 0 at a cell centre rising to ~0.5 at the edge; `hexLocal` returns
-// the offset from the nearest hex-cell centre for a point in hex-grid space.
+// returns 0 at a cell center rising to ~0.5 at the edge; `hexLocal` returns
+// the offset from the nearest hex-cell center for a point in hex-grid space.
 // Distinct from the hexagon / honeycomb packs, which use different hex
 // formulations and keep their own math.
 float hexDist(vec2 p) {

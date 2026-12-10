@@ -32,7 +32,7 @@
 // The canvas runs at half resolution (metadata bufferScale 0.5): it stores a
 // soft glow that this pass samples with linear filtering, so a full-size
 // RGBA8 decay pass over the whole output every live frame bought nothing
-// visible. Both stages address it with normalised uv, and iResolution is
+// visible. Both stages address it with normalized uv, and iResolution is
 // the output size in the buffer pass too, so the stamp lands where the
 // pointer is at either scale; the smallest brush (4 logical px radius) is
 // still two texels of radius there.

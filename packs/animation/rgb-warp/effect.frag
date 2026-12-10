@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // RGB Warp — vertical chromatic-aberration ripple. The window
-// content lifts off the top of the surface, with each colour
-// channel travelling at a slightly different speed so a rainbow
+// content lifts off the top of the surface, with each color
+// channel traveling at a slightly different speed so a rainbow
 // trail follows the lift. Visually inspired by Burn-My-Windows
 // (rgbwarp.frag, Justin Garza + Simon Schneegans), written
 // natively against our `iTime`/`uTexture0` contract.
@@ -20,7 +20,7 @@
 // A vertical wave sweeps top→bottom over a fraction `waveTime` of
 // the timeline (`waveTime = mix(0.1, 0.9, minSpeed)`). Pixels
 // above the wavefront receive a non-zero offset; the offset is
-// normalised so the maximum y-shift at full progress is one
+// normalized so the maximum y-shift at full progress is one
 // surface height. Per-channel multipliers `(speed - minSpeed + 1)`
 // give the slowest channel a multiplier of 1.0 and faster channels
 // progressively higher multipliers, so faster channels appear to
@@ -28,7 +28,7 @@
 //
 // ## Sampling and brightness
 //
-// Each colour channel is sampled at a different y-offset; output
+// Each color channel is sampled at a different y-offset; output
 // is recombined per-channel. A `FadeInOut` brightness pulse peaks
 // at progress=0.5 (mid-leg). An edge fade keeps the rising-content
 // reading clean at the surface boundary.
@@ -54,7 +54,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // The wave sweeps faster when minSpeed is small (wave finishes
     // earlier in the timeline). minSpeed clamped above 0 AND below the
-    // value that drives waveTime ≥ 1.0, so the offset normalisation
+    // value that drives waveTime ≥ 1.0, so the offset normalization
     // below has a structurally safe denominator without depending on
     // its own per-divide floor to cancel out a brittle (1/wt - 1) ≈ 0
     // edge case. With minSpeed ≤ 1.0, `mix(0.1, 0.9, minSpeed)` ≤ 0.9,
@@ -77,7 +77,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Vertical offset. `max(waveProgress - uv.y, 0)` is non-zero only
     // where the wave has crossed the current y. The two-step
-    // normalisation gives an offset that ramps from 0 to (1-waveTime)
+    // normalization gives an offset that ramps from 0 to (1-waveTime)
     // as progress goes from 0 to 1 — at progress=1 the offset is
     // ~(1-waveTime), enough to lift content off the top edge by
     // about one window-minus-waveTime height.

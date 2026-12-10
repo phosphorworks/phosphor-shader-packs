@@ -68,7 +68,7 @@
 // because the hand is still moving and genuinely still charging.
 //
 // THE ONE STEP THAT REMAINS, and why. Resuming from a stop takes `spent` back
-// to 0 in a frame, so the stroke re-energises at once instead of building.
+// to 0 in a frame, so the stroke re-energizes at once instead of building.
 // The bank behind it is genuinely stale: the ring does NOT drain while the
 // pointer is parked, because on the compositor notePointer() is driven by
 // mouseChanged and a still pointer sends nothing at all, so the fast samples
@@ -188,7 +188,7 @@ vec4 pPointer(vec2 uv) {
     // and it dies out as it reaches the tail.
     float pulseGain = pulsePos >= 0.0 ? max(p_discharge, 0.0) * charge * (1.0 - pulsePos) : 0.0;
     // Width of the band in the age coordinate. Wide enough to read as a
-    // travelling swell rather than a hairline at any lifetime.
+    // traveling swell rather than a hairline at any lifetime.
     const float kBand = 0.13;
 
     // A discharged stroke is a quiet one, and it stays quiet: see WHAT IS
@@ -211,7 +211,7 @@ vec4 pPointer(vec2 uv) {
     // edge for the whole fade rather than crisping up as it dies.
     // Never wider than the half-width it feathers: past that the smoothstep's
     // inner edge goes negative and the core stops reaching full alpha even at
-    // the centre of the stroke, so the thinnest settings come out washed out
+    // the center of the stroke, so the thinnest settings come out washed out
     // rather than thin. Only binds below about two logical px of width.
     float feather = min(0.75 + 1.6 * smoothstep(0.0, 1200.0 * scale, pointerFilteredSpeed()), halfWidth);
     float hotSigma = max(halfWidth * 0.4, 0.6 * scale);
@@ -295,9 +295,9 @@ vec4 pPointer(vec2 uv) {
         return vec4(0.0);
     }
 
-    // Colour climbs the spectrum with the charge the stroke is still holding,
+    // Color climbs the spectrum with the charge the stroke is still holding,
     // with a small drift along the length so a long stroke is not one flat
-    // colour. Clamped, never wrapped: the brand ramp has no return leg and a
+    // color. Clamped, never wrapped: the brand ramp has no return leg and a
     // wrap puts rose against cyan.
     vec3 rgb = phosphorGradient(clamp(held * 0.82 + 0.12 * bestAge, 0.0, 1.0));
     float burst = pulse * pulseGain;

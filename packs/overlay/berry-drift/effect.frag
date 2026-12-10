@@ -203,7 +203,7 @@ vec4 renderBerryZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor
         // Mids-driven color warmth: applied per-blob below
         float midsWarmth = midsAmt * 0.12;
 
-        // driftSpeed scales the orbit frequency the blob centres advance at.
+        // driftSpeed scales the orbit frequency the blob centers advance at.
         // It used to reach blobCenter as `iTime * driftSpeed` through a `time`
         // parameter that function never read, while the orbit ran off a
         // hard-coded 1.0, so the Drift Speed setting did nothing at all.
@@ -366,10 +366,10 @@ vec4 renderBerryZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor
 
         // Dormant desaturation
         result.rgb = vitalityDesaturate(result.rgb, vitality);
-        // Light identity tint from the zone's configured fill colour, at the
+        // Light identity tint from the zone's configured fill color, at the
         // sibling packs' weight. borderColor is already consumed below;
         // fillColor was the only half of the pair this pack discarded, so the
-        // per-zone fill colour did nothing at all here.
+        // per-zone fill color did nothing at all here.
         result.rgb = zoneTint(result.rgb, fillColor, 0.35);
         result.a = fillOpacity;
     }

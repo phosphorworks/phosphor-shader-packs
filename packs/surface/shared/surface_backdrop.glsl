@@ -55,7 +55,7 @@ layout(binding = 15) uniform sampler2D uBackdrop;
 // is declared only here. So a pack that reads it without including this module
 // compiles on the daemon, in the preview and through the SPIR-V bake, and fails to
 // COMPILE where it ships. Compile and not link, which is the distinction that
-// matters here: a swallowed compile error is what renders the flat grey. The mirror of the hazard the animation header calls out for
+// matters here: a swallowed compile error is what renders the flat gray. The mirror of the hazard the animation header calls out for
 // iChannelResolution. No bundled pack does this today.
 
 // The scene texel BEHIND the surface at `uv` (the same uv space surfaceTexel
@@ -68,7 +68,7 @@ layout(binding = 15) uniform sampler2D uBackdrop;
 // blitted and clamping is what stops an edge window smearing that cleared
 // margin. The daemon does not, because its backdrop is a slice of the whole
 // desktop wallpaper: the texels just outside the slice are the real wallpaper
-// behind the neighbouring pixels, which is exactly what belongs there, and past
+// behind the neighboring pixels, which is exactly what belongs there, and past
 // the wallpaper's own border the sampler is ClampToEdge anyway.
 //
 // The two also guarantee the transparent-when-unbound result in different

@@ -597,7 +597,7 @@ vec4 renderArethaZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColo
         vec3 baseColor = getBackgroundColor();
         // The pack's own fillOpacity is the sole fill alpha, catalog-wide.
         float bgAlpha = getFillOpacity();
-        // The fill COLOUR is separate and was being discarded entirely. Light
+        // The fill COLOR is separate and was being discarded entirely. Light
         // identity tint at the sibling packs' weight, through zoneTint(), which
         // owns the un-premultiply of zoneFillColors[i].rgb and the zero-alpha
         // case. Do not call zoneFillHue() directly for this shape.

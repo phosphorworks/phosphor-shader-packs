@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Energize A — Star Trek transporter dematerialisation. The window
+// Energize A — Star Trek transporter dematerialization. The window
 // dissolves into a shimmering shower of glowing particles with a
 // concentrated central heart-glow that flares as the window
 // disappears. Visually inspired by the equivalent effect in
@@ -23,16 +23,16 @@
 //     iTime=0.5, zero at both endpoints. Particles bloom and
 //     dissolve over the leg in the same arc whichever direction
 //     iTime travels.
-//   • The heart envelope is a Gaussian centred at iTime=0.2 with a
+//   • The heart envelope is a Gaussian centered at iTime=0.2 with a
 //     narrow width. On show this fires early (the moment the window
 //     starts emerging); on hide this fires late (after the window
-//     has mostly dematerialised). Both feel correct.
+//     has mostly dematerialized). Both feel correct.
 //
 // ## Compositing
 //
 // `uTexture0` carries premultiplied alpha (Qt RHI / KWin
 // convention). We tint the premultiplied window toward the effect
-// colour as it fades, scale by the window-alpha envelope, and add
+// color as it fades, scale by the window-alpha envelope, and add
 // particle emission additively — particles emit their own light
 // over and around the window silhouette.
 
@@ -63,7 +63,7 @@ vec4 pTransition(vec2 uv, float t)
     // alpha 0 for the first ~15% of the leg, climbs through the middle
     // 70%, then settles at alpha 1 for the last ~15%. Smootherstep gives
     // an ease-in-out without the corners that pure smoothstep produces;
-    // this is what makes the materialisation read as "ka-zhoosh" rather
+    // this is what makes the materialization read as "ka-zhoosh" rather
     // than a linear fade.
     float wt = clamp((v - 0.15) / 0.7, 0.0, 1.0);
     float windowAlpha = wt * wt * wt * (wt * (wt * 6.0 - 15.0) + 10.0);
@@ -75,7 +75,7 @@ vec4 pTransition(vec2 uv, float t)
     // peaked / momentary; lowering it toward 0.4 makes it linger longer.
     float energy = pow(sin(v * 3.14159265), 0.65);
 
-    // Heart bloom — Gaussian centred at v=0.2, σ≈0.1. On show this
+    // Heart bloom — Gaussian centered at v=0.2, σ≈0.1. On show this
     // fires as the window first emerges; on hide this is the final
     // glow after the window has gone. The heart is what gives the
     // effect its "soul" reading rather than just a noise dissolve.
@@ -84,11 +84,11 @@ vec4 pTransition(vec2 uv, float t)
 
     // ----- Spatial masks --------------------------------------------------
 
-    // Atom mask: a soft disk that grows from the centre outward driven
+    // Atom mask: a soft disk that grows from the center outward driven
     // by `energy`. At energy=0 there's no mask anywhere (no particles
     // shown). At energy=1 the disk covers the entire window with a soft
     // falloff to corners.
-    float dist     = length(uv - 0.5) * 2.0;        // 0 centre, ~1.41 corners
+    float dist     = length(uv - 0.5) * 2.0;        // 0 center, ~1.41 corners
     float atomDisk = smoothstep(1.4, 0.0, dist - energy * 1.4);
 
     // Soft fade near the surface boundary so particles don't pop at the
@@ -101,7 +101,7 @@ vec4 pTransition(vec2 uv, float t)
     // Heart shape: per-axis smoothstep-edge mask raised to a high
     // power. Each axis gives a ramp that's 1 in the middle 50% and
     // fades to 0 at the borders; the product is high only at the
-    // window centre, and pow(., 5) sharpens that into a concentrated
+    // window center, and pow(., 5) sharpens that into a concentrated
     // central bloom rather than a soft halo.
     vec2 he = vec2(
         smoothstep(0.0, 1.0, clamp(uv.x * 2.0, 0.0, 1.0)) *
@@ -115,7 +115,7 @@ vec4 pTransition(vec2 uv, float t)
     // ----- Particle field -------------------------------------------------
 
     // Sparkle UV is scaled by `iResolution` so cell size is in PIXELS,
-    // not in normalised UV. Without this, sparkles balloon on large
+    // not in normalized UV. Without this, sparkles balloon on large
     // windows and shrink on small ones — the previous version used a
     // fixed 8-cells-across multiplier, which made each sparkle
     // ~240 px on a 1920 px window. CELL_FINE / CELL_MED below are
@@ -134,7 +134,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Layer A: dense fine sparkles — small cells, fast-evolving offset.
     // The 2D-offset trick (animating the lookup position via a slowly
-    // varying vector) emulates 3D simplex's twinkle behaviour without
+    // varying vector) emulates 3D simplex's twinkle behavior without
     // the extra noise cost. The offset itself moves continuously, so
     // sparkles fade in and out rather than translating across the
     // window.
@@ -161,10 +161,10 @@ vec4 pTransition(vec2 uv, float t)
     // ----- Composite ------------------------------------------------------
 
     // Window component: pre-multiplied texture, faded by the window
-    // alpha envelope, tinted toward effect colour while it's mid-fade
+    // alpha envelope, tinted toward effect color while it's mid-fade
     // (tint vanishes when fully solid). Tint is computed in
-    // pre-multiplied space, so we scale the effect colour by the
-    // sampled alpha to avoid the "halo of effect colour around
+    // pre-multiplied space, so we scale the effect color by the
+    // sampled alpha to avoid the "halo of effect color around
     // transparent regions" artefact that plain mix would produce.
     vec4 sampled = surfaceColor(uv);
     float tint = 0.25 * (1.0 - windowAlpha);

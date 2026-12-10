@@ -7,7 +7,7 @@
 // the small idioms every decoration pack was re-deriving inline: the
 // rounded-rect SDF, the frame-geometry setup, the AA slab mask, the focus dim,
 // and the three composite forms (border band, slab over window, additive
-// margin). Colour-space and noise helpers live in the opt-in modules
+// margin). Color-space and noise helpers live in the opt-in modules
 // surface_color.glsl / surface_noise.glsl.
 //
 // Runtime-agnostic in its DECLARATIONS: every helper reads only contract
@@ -29,7 +29,7 @@
 
 const float TAU = 6.28318530718;
 
-// Rounded-box signed distance (iq). `p` is box-centred, `b` half-extents, `r`
+// Rounded-box signed distance (iq). `p` is box-centered, `b` half-extents, `r`
 // the corner radius. Negative inside, positive outside.
 float sdRoundedBox(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + r;
@@ -66,7 +66,7 @@ struct FrameSDF {
     float d;
 };
 // Rounded box with SEPARATE top and bottom corner radii, for a pane that only
-// rounds under a title bar (or only at the bottom). `p` is box-centred in the
+// rounds under a title bar (or only at the bottom). `p` is box-centered in the
 // TOP-DOWN px space surfacePixel yields on both runtimes, so the upper half is
 // y < 0. Within a quadrant the rounded-box distance depends only on that
 // quadrant's corner, so picking the radius by half and reusing sdRoundedBox is
@@ -220,7 +220,7 @@ BorderBand standardBorderBandSplit(vec2 p, float borderWidth, float cornerRadius
     // does not mean no line: width collapses to 0, the edge term becomes
     // smoothstep(-feather, +feather, d),
     // and that paints a band about two feathers wide straddling the frame edge
-    // at up to a quarter of the colour's alpha. The user turns the border off
+    // at up to a quarter of the color's alpha. The user turns the border off
     // and still sees one. Same guard, same reason, as softBorder in the overlay
     // family's common.glsl.
     if (borderWidth <= 0.0) {
@@ -306,7 +306,7 @@ SurfaceSlab surfaceSlabOpen(vec2 uv, float topRadiusPx, float bottomRadiusPx, fl
     // capture is square-cornered (the pack owns the corner radius), so an
     // unmasked window pokes its square corners past the rounded slab at any
     // contentOpacity below 1 — and at 1.0 the radius parameter does nothing.
-    // Premultiplied, so one multiply rounds both colour and coverage.
+    // Premultiplied, so one multiply rounds both color and coverage.
     s.window = surfaceTexel(uv) * s.mask;
     return s;
 }
@@ -447,7 +447,7 @@ float haloFalloff(float d, float reach, vec2 edgePx, float baseAlpha, float stre
 }
 
 
-// Frame-normalised UV for a device-px fragment. In [0,1] only for a fragment
+// Frame-normalized UV for a device-px fragment. In [0,1] only for a fragment
 // INSIDE the frame rect: the padded canvas extends beyond it, so a fragment in
 // the outer margin comes back negative or past 1, which is what the margin
 // packs rely on.
@@ -509,19 +509,19 @@ vec2 pxToUv(vec2 v) {
 #endif
 }
 
-// Normalised perimeter angle in [-0.5, 0.5] around the frame centre,
+// Normalized perimeter angle in [-0.5, 0.5] around the frame center,
 // aspect-corrected by dividing through the half-extents.
 //
-// That correction equalises the dash COUNT per side, not the dash SIZE, and
-// the doc used to claim the opposite. Normalising each axis independently
+// That correction equalizes the dash COUNT per side, not the dash SIZE, and
+// the doc used to claim the opposite. Normalizing each axis independently
 // gives a wide frame the same number of dashes along its long side as its
 // short one, so they are correspondingly longer there. Uniform dashes would
 // need arc length, which this deliberately does not compute.
 float framePerimeter(vec2 p, vec2 center, vec2 halfSize) {
     vec2 rel = (p - center) / max(halfSize, vec2(1.0));
-    // atan(0, 0) is undefined in GLSL, and the exact frame centre reaches it on
-    // any frame whose centre lands on a fragment centre. Returning the start of
-    // the sweep is the only answer continuous with its neighbourhood, since
+    // atan(0, 0) is undefined in GLSL, and the exact frame center reaches it on
+    // any frame whose center lands on a fragment center. Returning the start of
+    // the sweep is the only answer continuous with its neighborhood, since
     // every direction meets there.
     if (dot(rel, rel) < 1e-8) {
         return 0.0;
@@ -531,7 +531,7 @@ float framePerimeter(vec2 p, vec2 center, vec2 halfSize) {
 
 // The Phosphor set's four-stop cyan → blue → purple → rose ramp, @p t in [0,1].
 //
-// The colours come in as ARGUMENTS for the reason surfaceBottomRadius and surfaceBendUv
+// The colors come in as ARGUMENTS for the reason surfaceBottomRadius and surfaceBendUv
 // do: `p_colorCyan` and friends are per-pack generated names a shared header cannot see.
 // Three packs (border-phosphor, phosphor-glass, phosphor-motes) each carried a
 // byte-identical copy of this body and had to be kept in step by hand; each now keeps a

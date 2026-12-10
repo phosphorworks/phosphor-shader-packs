@@ -43,7 +43,7 @@ float pointerReach() {
     // the result as the outer edge of a falloff window. smoothstep with equal
     // edges is undefined in GLSL (it divides by edge1 - edge0), so a host that
     // failed to push this would not dim the pack, it would hand the driver
-    // undefined behaviour. The host's own floor is kMinReach, and one device px
+    // undefined behavior. The host's own floor is kMinReach, and one device px
     // is the smallest value that still turns a point into a region.
     return max(uPointerFlags.y, 1.0);
 }
@@ -131,7 +131,7 @@ float pointerWrapSafeRate(float rate) {
 // parameter scaled to device px. Per-sample uPointerTrail[].w is the input
 // only for something drawn AT that sample. An activationSpeed of 0 or less
 // means no threshold at all and always returns 1, which is what a pack
-// shipping the parameter at 0 relies on to keep its old behaviour.
+// shipping the parameter at 0 relies on to keep its old behavior.
 float pointerSpeedGate(float speed, float activationSpeed) {
     if (activationSpeed <= 0.0) {
         return 1.0;
@@ -143,7 +143,7 @@ float pointerSpeedGate(float speed, float activationSpeed) {
 // at `px`: true when `px` lies outside the box of the RAW samples i-1..i+2
 // (clamped into the filled window, as pointerSmoothedAt clamps them)
 // inflated by `inflate`. A smoothed sample is a convex blend of its raw
-// neighbours, so the smoothed segment lies inside that box; for a STRAIGHT
+// neighbors, so the smoothed segment lies inside that box; for a STRAIGHT
 // segment the test is exact and never clips, and it costs four raw reads
 // where the smoothing lookup would cost six. `a` and `b` are the raw samples
 // i and i+1 the caller already holds.
@@ -161,26 +161,26 @@ bool pointerSegmentOutside(vec2 px, int i, int count, vec4 a, vec4 b, float infl
     return any(lessThan(px, lo)) || any(greaterThan(px, hi));
 }
 
-// Trail sample i's position with its two neighbours blended in, by
+// Trail sample i's position with its two neighbors blended in, by
 // `smoothing` in 0..1, so a jittery hand still traces a clean curve. At 0 the
-// raw sample comes back untouched. Neighbour reads are clamped into the
+// raw sample comes back untouched. Neighbor reads are clamped into the
 // filled window, so a sample at either end cannot pull an unfilled entry at
 // the canvas origin into the average.
 //
-// The neighbours are weighted by INVERSE TIME DISTANCE, not equally.
+// The neighbors are weighted by INVERSE TIME DISTANCE, not equally.
 //
 // The gaps either side of a sample are not the same size. The ring's spacing
 // is uniform in time, but the HEAD is refreshed in place between appends, so
 // the newest gap is whatever fraction of the interval has passed rather than a
 // whole one, and the run shortens at the tail as samples age out. An
-// equal-weight kernel drags a sample toward whichever neighbour is further
+// equal-weight kernel drags a sample toward whichever neighbor is further
 // away in time, which is the one that says least about where the pointer
 // actually went.
 //
 // It matters most at the head, where the near gap can be a fraction of a
 // millisecond: index 0 is where the pointer IS, and equal weights dragged it a
 // quarter of the way toward the sample behind it, putting the stroke visibly
-// behind the cursor. Here a clamped end neighbour is the sample itself, so its
+// behind the cursor. Here a clamped end neighbor is the sample itself, so its
 // time distance is zero, it takes essentially all the weight, and the endpoint
 // is left alone.
 //
@@ -201,11 +201,11 @@ vec2 pointerSmoothedAt(int i, int count, float smoothing) {
     vec4 prev = pointerTrailAt(clamp(i - 1, 0, last));
     vec4 next = pointerTrailAt(clamp(i + 1, 0, last));
     // Ages are seconds and run newest-first, so index i - 1 is the YOUNGER
-    // neighbour. Both gaps carry a small floor: a clamped end neighbour has a
+    // neighbor. Both gaps carry a small floor: a clamped end neighbor has a
     // gap of exactly zero, and the weights divide by these.
     float dtPrev = max(here.z - prev.z, 0.0) + 1e-4;
     float dtNext = max(next.z - here.z, 0.0) + 1e-4;
-    // Weight w = 1/dt on each side, normalised. Written multiplied through by
+    // Weight w = 1/dt on each side, normalized. Written multiplied through by
     // dtPrev * dtNext so it costs one divide rather than three.
     vec2 mean = (prev.xy * dtNext + next.xy * dtPrev) / (dtPrev + dtNext);
     return mix(here.xy, (here.xy + mean) * 0.5, s);
@@ -277,15 +277,15 @@ const float kPointerCurveTension = 0.25;
 
 // The most the span c1..c2 can leave the box of its two ENDPOINTS c1 and c2,
 // in the same px the points are in. A Catmull-Rom span is a cubic whose
-// Hermite tangents are the tension times the neighbour chords, and the Bezier
+// Hermite tangents are the tension times the neighbor chords, and the Bezier
 // control points it is equivalent to sit one third of a tangent off each
 // endpoint, so this bounds the hull the curve is guaranteed to stay inside.
 //
 // The two-endpoint reading is the load-bearing one, not a four-point one.
 // pointerSegmentOutside builds its box from the RAW samples i-1..i+2, which
-// contains c1 and c2 (each a convex blend of raw neighbours inside that
+// contains c1 and c2 (each a convex blend of raw neighbors inside that
 // window) but NOT c0 and c3, whose blends reach raw i-2 and i+3. The
-// neighbours enter only through the tangent magnitudes, which is precisely
+// neighbors enter only through the tangent magnitudes, which is precisely
 // what this bound measures, so raw box + this value does contain the curve.
 // Read as a four-point guarantee the cull looks unsound and someone widens a
 // box that seven packs pay for per span per fragment. Hand it to
@@ -325,7 +325,7 @@ float pointerCurveBulge(vec2 c0, vec2 c1, vec2 c2, vec2 c3) {
 #define pointerCurveAdvance(nextIndex, live, smoothing) c0 = c1; c1 = c2; c2 = c3; c3 = pointerSmoothedAt((nextIndex), (live), (smoothing))
 
 // Point at `t` in 0..1 along the Catmull-Rom span between c1 and c2, with c0
-// and c3 the neighbours that set the tangents. A caller at either end of the
+// and c3 the neighbors that set the tangents. A caller at either end of the
 // run passes the endpoint twice, which makes that end's tangent the chord
 // itself (m = tension * (c2 - c1), not zero), so the span leaves the endpoint
 // straight rather than curling back into a run that is not there.
@@ -339,10 +339,10 @@ vec2 pointerCurvePoint(vec2 c0, vec2 c1, vec2 c2, vec2 c3, float t) {
 }
 
 // Nearest distance from `p` to the Catmull-Rom span between c1 and c2, with
-// `t` the normalised position along the WHOLE span (0 at c1, 1 at c2) of the
+// `t` the normalized position along the WHOLE span (0 at c1, 1 at c2) of the
 // closest point found. The counterpart of pointerSegmentDistanceFrom, and a
 // drop-in for it in a pack that already carries its own endpoints: the
-// straight-segment call becomes this one with the two neighbours added.
+// straight-segment call becomes this one with the two neighbors added.
 //
 // `t` is the piecewise-linear parameter, not arc length. Callers use it to
 // interpolate the endpoint AGES and per-sample SPEEDS across the span, where
@@ -418,7 +418,7 @@ vec3 phosphorGradient(float t) {
 // Number of trail samples, newest first, younger than `maxAge`: the LIVE
 // run a pack draws and smooths over. Ages are monotonic in the index, so the
 // walk ends at the first old sample. Hand this to pointerSmoothedAt as its
-// `count` so the kernel clamps its neighbours into the live run: the ring is
+// `count` so the kernel clamps its neighbors into the live run: the ring is
 // never purged, and at a window equal to the metadata trailSeconds the
 // samples behind the run are outside the damage rect, where a blended
 // endpoint would leave a sliver frozen on the compositor.
@@ -433,20 +433,20 @@ int pointerLiveCount(int count, float maxAge) {
     return live;
 }
 
-// Premultiplied output from a straight colour and coverage.
+// Premultiplied output from a straight color and coverage.
 vec4 premul(vec3 rgb, float a) {
     // Both halves clamped. The blend is GL_ONE / GL_ONE_MINUS_SRC_ALPHA, which
     // requires every channel to be at or below the alpha; a pack that hands in
-    // an over-bright colour would otherwise return a channel greater than its
+    // an over-bright color would otherwise return a channel greater than its
     // own coverage and add light it never claimed.
     a = clamp(a, 0.0, 1.0);
     return vec4(clamp(rgb, 0.0, 1.0) * a, a);
 }
 
 // Premultiplied output from an ADDITIVE accumulation: `rgb` is the sum of
-// colour times coverage over every shape and `alpha` the sum of coverages.
-// Overlaps push the sum past 1; the coverage is clamped and the colour kept
-// in proportion, so the result stays a valid premultiplied colour. Zero when
+// color times coverage over every shape and `alpha` the sum of coverages.
+// Overlaps push the sum past 1; the coverage is clamped and the color kept
+// in proportion, so the result stays a valid premultiplied color. Zero when
 // nothing accumulated.
 vec4 premulAccumulated(vec3 rgb, float alpha) {
     if (alpha <= 0.0) {
@@ -582,7 +582,7 @@ float pointerHeldActivationGate(float activationSpeed, int live, float window) {
     return gate;
 }
 
-// The per-button colour a click pack paints with: left, right, middle by the
+// The per-button color a click pack paints with: left, right, middle by the
 // button code the press and release uniforms carry (1, 2, 3).
 vec4 pointerButtonColour(float button, vec4 left, vec4 right, vec4 middle) {
     if (button > 2.5) {

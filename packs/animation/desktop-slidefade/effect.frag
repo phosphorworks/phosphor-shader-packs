@@ -3,7 +3,7 @@
 //
 // Desktop Slide & Fade — the outgoing desktop slides a short way toward its
 // exit while the incoming desktop slides in from the opposite side, and the two
-// crossfade across the switch. Modelled on Hyprland's "slidefade" workspace
+// crossfade across the switch. Modeled on Hyprland's "slidefade" workspace
 // style. p_dirX / p_dirY set the slide axis, p_travel the slide distance (a
 // fraction of the screen). `t` is forward switch progress in [0,1].
 #include <desktop_transition.glsl>

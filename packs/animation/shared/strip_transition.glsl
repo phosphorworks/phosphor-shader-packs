@@ -138,12 +138,12 @@ uniform sampler2D uBelow;
 //       from its committed rest position — +x on a horizontal strip, +y
 //       (downward, matching this pass's y-down uv) on a vertical one. It
 //       decays to 0 as the spring settles. Its SIGN is the direction the
-//       strip content is travelling from, so -sign(.x) * iStripAxis is the 2D
+//       strip content is traveling from, so -sign(.x) * iStripAxis is the 2D
 //       direction the content is heading. None of the bundled packs read
 //       .x or .z: they
 //       key off velocity alone. The offset lanes are part of the contract
 //       and are uploaded every frame, but they ship unexercised, so treat
-//       them as the less-travelled path when something looks wrong.
+//       them as the less-traveled path when something looks wrong.
 //   .y  view velocity in DEVICE px per second, signed (the smoothed rate of
 //       change of .x, with the per-batch commit jump compensated out so a
 //       new wheel batch does not spike or invert the sign for one frame).
@@ -250,7 +250,7 @@ vec4 getStripColor(vec2 uv) {
     return vec4(max(c.rgb - below.rgb * (1.0 - c.a), vec3(0.0)), c.a);
 }
 
-// The strip pass's final-colour hook: put the below-strip content back,
+// The strip pass's final-color hook: put the below-strip content back,
 // UNDISPLACED, under whatever the pack produced from the strip layer. This
 // is what makes the wallpaper stand still while a pack warps the columns
 // over it. Overrides the identity default from animation_uniforms.glsl
@@ -260,7 +260,7 @@ vec4 getStripColor(vec2 uv) {
 // it is coverage and has no headroom meaning: a third-party pack that let
 // it stray past [0, 1] would add a second wallpaper into the frame or
 // subtract one, both very hard to diagnose. rgb stays unclamped so HDR
-// captures keep their headroom. The centre below texel is fetched once
+// captures keep their headroom. The center below texel is fetched once
 // more here rather than threaded out of the pack's own fetch; the taps are
 // cache-adjacent and the contract stays a plain vec4 in, vec4 out.
 #ifdef PHOSPHOR_KWIN

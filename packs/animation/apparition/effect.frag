@@ -21,7 +21,7 @@
 // (iTime 0→1) all three distortions wind down to zero — window
 // "un-distorts" into solid form. On hide (iTime 1→0) distortions
 // wind up — window dissolves via increasing distortion. This
-// matches BMW's open/close behaviour exactly without a direction
+// matches BMW's open/close behavior exactly without a direction
 // branch, because BMW's only direction difference IS this same
 // time reversal.
 //
@@ -44,7 +44,7 @@
 // premultiplication.
 
 // Whirl: rotate `coords` around its origin by an angle that grows
-// quadratically toward the centre. Inner points rotate strongly,
+// quadratically toward the center. Inner points rotate strongly,
 // edge points (length≥1) rotate not at all. This is the same math
 // BMW use; the warping=1 case rotates a unit-distance point by
 // `rotation` rad and a length=0 point by `warping + rotation`.
@@ -64,15 +64,15 @@ vec4 pTransition(vec2 uv, float t)
     float visibility = clamp(t, 0.0, 1.0);
     float progress   = 1.0 - visibility;
 
-    // Suction centre: at randomness=0 the centre is the window
+    // Suction center: at randomness=0 the center is the window
     // middle (consistent across all windows); at randomness=1 the
-    // centre is at (seedX, seedY) — useful for an off-centre
-    // pinch. Default randomness=0.5 nudges the centre slightly
-    // toward (seedX, seedY) without going fully off-centre.
+    // center is at (seedX, seedY) — useful for an off-center
+    // pinch. Default randomness=0.5 nudges the center slightly
+    // toward (seedX, seedY) without going fully off-center.
     vec2 seed   = vec2(p_seedX, p_seedY);
     vec2 center = mix(vec2(0.5), seed, clamp(p_randomness, 0.0, 1.0));
 
-    // Coords relative to the suction centre, in UV space.
+    // Coords relative to the suction center, in UV space.
     vec2 coords = uv - center;
 
     // Sinusoidal shake. Jitter frequency is tied to `shake` itself
@@ -83,13 +83,13 @@ vec4 pTransition(vec2 uv, float t)
     coords.x += progress * 0.05 * p_shake * sin((progress + seed.x) * (1.0 + seed.x) * p_shake);
     coords.y += progress * 0.05 * p_shake * cos((progress + seed.y) * (1.0 + seed.y) * p_shake);
 
-    // Suction: push sample position outward from centre proportional
+    // Suction: push sample position outward from center proportional
     // to progress. The push direction is `coords / (length/sqrt(2))
     // = sqrt(2) · normalize(coords)`, so the magnitude added is
     // `progress * 0.5 * sqrt(2) * suction ≈ 0.707 * progress *
     // suction`. At progress=1 / suction=1 that's enough to push
     // every window-content texel past the original window bounds
-    // (window-content radius from centre is at most ≈ 0.71 in our
+    // (window-content radius from center is at most ≈ 0.71 in our
     // unit-square UV). The visual reads as "content blows outward
     // and exits the window".
     float dist = length(coords) / sqrt(2.0);
@@ -97,8 +97,8 @@ vec4 pTransition(vec2 uv, float t)
         coords += progress * (coords / dist) * 0.5 * p_suction;
     }
 
-    // Whirl: rotate the displaced coords around the suction centre.
-    // Inner points (close to the centre after suction) rotate
+    // Whirl: rotate the displaced coords around the suction center.
+    // Inner points (close to the center after suction) rotate
     // strongly, outer points barely. Combined with the suction-
     // outward push, the visual feel is "window content spirals as
     // it gets sucked out of the window".

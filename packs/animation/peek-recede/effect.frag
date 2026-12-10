@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Peek Recede — the show-desktop peek. The windows scene shrinks toward a
-// configurable centre and fades out while it darkens, so it recedes into depth
+// configurable center and fades out while it darkens, so it recedes into depth
 // and leaves the bare desktop behind it. `t` is peek progress in [0,1]: the FROM
 // texture is ALWAYS the scene with windows and the TO texture ALWAYS the bare
 // desktop, on both legs. The kwin-effect reverses TIME rather than the textures
@@ -66,7 +66,7 @@ vec4 pTransition(vec2 uv, float t) {
     // and replaces the screen, so alpha is a constant 1. NO clamp on the rgb:
     // a pure blend of the two captures cannot exceed their range, and an HDR
     // capture legitimately carries values above 1.0 that a pre-clamp would
-    // crush at the endpoints. Nothing runs after this return to normalise it:
+    // crush at the endpoints. Nothing runs after this return to normalize it:
     // the desktop pass keeps PHOSPHOR_FINALIZE_COLOR at its identity default,
     // because the capture FBOs already inherit the output's colorDescription
     // and converting again would double-transform (see the kFinalizeColorBlock

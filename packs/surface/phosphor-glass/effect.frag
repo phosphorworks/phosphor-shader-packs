@@ -18,7 +18,7 @@
 // pane, briefly lifting even dim regions. Luminance-reactive, like Duotone
 // and unlike the rest of the family: move a bright window behind this glass
 // and the glow follows it. Duotone reads luminance too, but maps it to a
-// fixed two-colour ramp rather than driving an emissive response.
+// fixed two-color ramp rather than driving an emissive response.
 //
 // SHARED BACKDROP STAGES, in order: the blurred sample runs through
 // surfaceBackdropGrade (brightness, contrast, OKLab saturation, vibrancy)
@@ -70,7 +70,7 @@ vec4 pSurface(vec2 uv) {
 
     // ── Recharge sweep: a soft diagonal band drifting across the pane on a
     // slow clock. It boosts the phosphor response as it passes, so the glass
-    // visibly re-energises rather than sitting at a steady glow. ──
+    // visibly re-energizes rather than sitting at a steady glow. ──
     // sweepSpeed is the whole recharge clock, gating the band AND the `persist`
     // term below, so that its declared minimum of 0 stills
     // the pack. Dropping the iTime term alone does not: sweepPhase becomes a

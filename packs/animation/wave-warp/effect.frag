@@ -17,7 +17,7 @@
 
 // metadata.json declaration order → customParams[0] sub-slots.
 // `waveAngle` (radians) sets the sweep direction as a single dial,
-// avoiding the NaN risk of normalising a user-supplied vec2 that could
+// avoiding the NaN risk of normalizing a user-supplied vec2 that could
 // come in as (0, 0).
 // `frontSpeed` scales leg progress so the wave front can sweep faster
 // than the leg: at 1.0 the timing is the plain leg pace; above 1.0 the
@@ -32,7 +32,7 @@ vec4 pTransition(vec2 uv, float t) {
     // `(cos θ, sin θ)` is unit-length for any finite θ, so a
     // `normalize(dir)` would be a no-op here and is omitted. The `v /=
     // abs(v.x) + abs(v.y)` rescale below is the load-bearing
-    // L1-normalisation that converts the unit direction into the
+    // L1-normalization that converts the unit direction into the
     // diagonal-aware wave coordinate space.
     vec2 dir = vec2(cos(p_waveAngle), sin(p_waveAngle));
     vec2 v = dir;
@@ -45,7 +45,7 @@ vec4 pTransition(vec2 uv, float t) {
     // sampling `warped` cannot reach off-anchor texels. A
     // `clamp(warped, 0, 1)` would be a no-op for this reason and is
     // omitted; no boundary mask is needed either. The `m` multiply on the final
-    // colour fades the contracted silhouette out as the wipe completes.
+    // color fades the contracted silhouette out as the wipe completes.
     vec2 warped = (uv - 0.5) * m + 0.5;
     return surfaceColor(warped) * m;
 }

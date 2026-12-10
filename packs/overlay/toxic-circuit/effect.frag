@@ -538,7 +538,7 @@ vec4 renderToxicCircuitZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 bord
             baseColor += accentColor * vitalityScale(0.02, 0.15, vitality);
         }
 
-        // Light identity tint from the zone's configured fill colour, at the
+        // Light identity tint from the zone's configured fill color, at the
         // sibling packs' weight.
         result.rgb = zoneTint(baseColor, fillColor, 0.35);
         result.a = fillOpacity;
@@ -560,7 +560,7 @@ vec4 renderToxicCircuitZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 bord
 
         // Vitality-scaled accent blend and brightness
         borderBase = mix(borderBase, accentColor, vitalityScale(0.0, 0.4, vitality));
-        // Fold in the zone's configured border colour, at the same weight the
+        // Fold in the zone's configured border color, at the same weight the
         // sibling packs use. Without it this pack discarded the setting.
         borderBase = mix(borderBase, borderColor.rgb, 0.3);
         borderBase *= vitalityScale(0.8, 1.3, vitality);
