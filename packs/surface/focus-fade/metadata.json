@@ -14,7 +14,7 @@
             "default": 0.7,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much colour unfocused windows lose, where 1.0 is full greyscale"
+            "description": "Color loss of unfocused windows, where 1.0 is gray"
         },
         {
             "id": "dim",
@@ -32,14 +32,14 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How strongly the tint colour washes over unfocused windows, where 0 keeps the plain fade"
+            "description": "Strength of the tint on unfocused windows, where 0 turns it off"
         },
         {
             "id": "tintColor",
             "name": "Tint colour",
             "type": "color",
             "default": "#ff704214",
-            "description": "Colour of the optional unfocused wash, sepia by default"
+            "description": "Tint color for unfocused windows, sepia by default"
         }
     ]
 }

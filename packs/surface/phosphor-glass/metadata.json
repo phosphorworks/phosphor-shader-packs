@@ -36,7 +36,7 @@
             "default": 24,
             "min": 2,
             "max": 256,
-            "description": "Strength of the backdrop blur (px). Past a display scale of 125% the top of the range stops adding blur, and the lowest setting is already a soft blur rather than none.",
+            "description": "Blur strength of the scene behind the window, in px",
             "group": "Blur"
         },
         {
@@ -46,7 +46,7 @@
             "default": 8,
             "min": 0,
             "max": 64,
-            "description": "Corner rounding of the pane (px, 0 for square)",
+            "description": "Corner rounding in px, where 0 gives square corners",
             "group": "Shape"
         },
         {
@@ -56,7 +56,7 @@
             "default": 0.7,
             "min": 0.0,
             "max": 1.0,
-            "description": "How visible the window content stays over the pane, where 1.0 is fully opaque and 0.0 shows only the phosphor glass",
+            "description": "Window content opacity over the pane, where 0 shows only the effect",
             "group": "Content"
         },
         {
@@ -66,7 +66,7 @@
             "default": 0.55,
             "min": 0.0,
             "max": 1.0,
-            "description": "How far the blurred scene sinks toward the glass tint",
+            "description": "How far the scene sinks toward the tint color",
             "group": "Tint"
         },
         {
@@ -76,7 +76,7 @@
             "default": 0.9,
             "min": 0.0,
             "max": 2.0,
-            "description": "Brightness of the excited phosphor response",
+            "description": "Brightness of the glow from bright content",
             "group": "Glow"
         },
         {
@@ -86,7 +86,7 @@
             "default": 0.45,
             "min": 0.0,
             "max": 1.0,
-            "description": "How bright the backdrop must be before the glass glows",
+            "description": "Minimum brightness behind the glass that makes it glow",
             "group": "Glow"
         },
         {
@@ -96,7 +96,7 @@
             "default": 0.02,
             "min": 0.0,
             "max": 0.2,
-            "description": "How fast the gradient hue drifts through the pane",
+            "description": "Speed of the color drift",
             "group": "Gradient"
         },
         {
@@ -106,7 +106,7 @@
             "default": 0.08,
             "min": 0.0,
             "max": 0.5,
-            "description": "How fast the recharge sweep travels the pane. At 0 the sweep and the phosphor's slow breathing both stop. The hue keeps drifting on its own control, so set Hue flow speed to 0 as well for a fully still pane.",
+            "description": "Speed of the sweep, where 0 stops it",
             "group": "Glow"
         },
         {
@@ -114,7 +114,7 @@
             "name": "Gradient cyan",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "First stop of the brand gradient",
+            "description": "First color of the gradient",
             "group": "Gradient"
         },
         {
@@ -122,7 +122,7 @@
             "name": "Gradient blue",
             "type": "color",
             "default": "#ff3b82f6",
-            "description": "Second stop of the brand gradient",
+            "description": "Second color of the gradient",
             "group": "Gradient"
         },
         {
@@ -130,7 +130,7 @@
             "name": "Gradient purple",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Third stop of the brand gradient",
+            "description": "Third color of the gradient",
             "group": "Gradient"
         },
         {
@@ -138,7 +138,7 @@
             "name": "Gradient rose",
             "type": "color",
             "default": "#fff43f5e",
-            "description": "Fourth stop of the brand gradient",
+            "description": "Fourth color of the gradient",
             "group": "Gradient"
         },
         {
@@ -146,7 +146,7 @@
             "name": "Glass tint",
             "type": "color",
             "default": "#ff0b1730",
-            "description": "The surface colour the blurred scene sinks toward",
+            "description": "Tint color of the glass",
             "group": "Tint"
         },
         {
@@ -154,7 +154,7 @@
             "name": "Round bottom corners",
             "type": "bool",
             "default": true,
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins.",
+            "description": "Round the bottom corners too, on every pack in the chain",
             "group": "Shape"
         },
         {
@@ -164,7 +164,7 @@
             "default": 1.0,
             "min": 0.1,
             "max": 3.0,
-            "description": "Anti-alias feather of the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper.",
+            "description": "Edge anti-aliasing width in px, where lower is crisper",
             "group": "Shape"
         },
         {
@@ -174,7 +174,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Gain on the blurred scene. 1.0 leaves it as captured.",
+            "description": "Brightness of the scene behind the window, where 1.0 keeps it",
             "group": "Colour"
         },
         {
@@ -184,7 +184,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Contrast of the blurred scene around mid grey. 1.0 leaves it as captured.",
+            "description": "Contrast of the scene behind the window, where 1.0 keeps it",
             "group": "Colour"
         },
         {
@@ -194,7 +194,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Colour saturation of the blurred scene. 0 is greyscale and 1.0 leaves it as captured.",
+            "description": "Color saturation of the scene behind the window, where 0 is gray",
             "group": "Colour"
         },
         {
@@ -204,7 +204,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 0.2,
-            "description": "Fine grain over the blur that hides banding in smooth gradients",
+            "description": "Fine grain that hides color banding",
             "group": "Colour"
         },
         {
@@ -214,7 +214,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "Boosts saturation where a colour is already saturated and bright, so muted scenes stay muted. 0 turns it off, and Vibrancy darkness widens it to darker colours.",
+            "description": "Extra saturation for bright, colorful areas, where 0 turns it off",
             "group": "Colour"
         },
         {
@@ -224,7 +224,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How far the vibrancy boost reaches into darker colours. Does nothing while Vibrancy is 0, which is where it starts.",
+            "description": "How far Vibrancy reaches into darker colors",
             "group": "Colour"
         }
     ]

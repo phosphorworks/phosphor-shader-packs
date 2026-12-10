@@ -18,7 +18,7 @@
             "default": 8.0,
             "min": 1.0,
             "max": 32.0,
-            "description": "Diameter of the head and the tail at its widest (px)"
+            "description": "Width of the head and tail, in px"
         },
         {
             "id": "reach",
@@ -27,7 +27,7 @@
             "default": 40.0,
             "min": 16.0,
             "max": 256.0,
-            "description": "How far the glow around the head and tail may extend from the path, and how far a click burst is thrown (px)"
+            "description": "How far the glow and click burst reach from the path, in px"
         },
         {
             "id": "lifetime",
@@ -36,7 +36,7 @@
             "default": 0.5,
             "min": 0.1,
             "max": 0.72,
-            "description": "How long a point on the path stays lit (seconds)"
+            "description": "How long a point on the path stays lit, in seconds"
         },
         {
             "id": "activationSpeed",
@@ -45,7 +45,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 2000.0,
-            "description": "Pointer speed that a stroke must reach before the comet is drawn (px per second), 0 to always draw"
+            "description": "Pointer speed needed to draw, in px per second, where 0 always draws"
         },
         {
             "id": "smoothing",
@@ -54,14 +54,14 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much the path is smoothed before it is drawn, 0 to follow it exactly"
+            "description": "How much the path is smoothed, where 0 follows it exactly"
         },
         {
             "id": "color",
             "name": "Colour",
             "type": "color",
             "default": "#ffffffff",
-            "description": "Colour of the head and tail"
+            "description": "Color of the head and tail"
         },
         {
             "id": "sparkle",
@@ -70,7 +70,7 @@
             "default": 0.4,
             "min": 0.0,
             "max": 1.0,
-            "description": "Amount of twinkling grain along the tail, 0 to disable"
+            "description": "Amount of sparkle on the tail, where 0 turns it off"
         },
         {
             "id": "clickBurst",
@@ -79,7 +79,7 @@
             "default": 0.8,
             "min": 0.0,
             "max": 2.0,
-            "description": "How strongly the head flares and sheds extra sparkle on a click, 0 to disable"
+            "description": "Strength of the flare on a click, where 0 turns it off"
         }
     ]
 }

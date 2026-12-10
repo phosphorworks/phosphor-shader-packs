@@ -16,7 +16,7 @@
             "min": 0.2,
             "max": 3.0,
             "step": 0.1,
-            "description": "Size of the ragged detail along the frontier. Higher values break it into finer fingers.",
+            "description": "Scale of the ragged detail on the boundary, where higher is finer",
             "group": "Frontier"
         },
         {
@@ -27,7 +27,7 @@
             "min": 0.05,
             "max": 0.4,
             "step": 0.01,
-            "description": "How wide the band is where the old tab is coming apart and the new one has not settled yet. Narrow values give a crisp edge, wide ones spread the transfer across most of the column.",
+            "description": "Width of the band between the old tab and the new tab",
             "group": "Frontier"
         },
         {
@@ -38,7 +38,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "How far the picture sinks toward the dark navy tint inside the handover band, where the material is loose and belongs to neither tab yet. Zero keeps a plain blend and lets the embers do all the work.",
+            "description": "How dark the boundary band goes, where 0 keeps a plain blend",
             "group": "Frontier"
         },
         {
@@ -49,7 +49,7 @@
             "min": 0.0,
             "max": 2.0,
             "step": 0.05,
-            "description": "Brightness of the gradient light along the frontier itself.",
+            "description": "Brightness of the light along the boundary",
             "group": "Frontier"
         },
         {
@@ -60,7 +60,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "Strength of the sparks that carry the material from one tab to the other.",
+            "description": "Strength of the sparks between the tabs",
             "group": "Embers"
         },
         {
@@ -71,7 +71,7 @@
             "min": 8.0,
             "max": 60.0,
             "step": 1.0,
-            "description": "How many columns of sparks cross the tab. More columns also means smaller sparks, since each one is sized to its column.",
+            "description": "Number of spark columns, where more columns give smaller sparks",
             "group": "Embers"
         },
         {
@@ -82,7 +82,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "How much colour the sparks take from the tab they came off. Raise it to make the embers read as the old picture's own material, or drop it to zero for pure gradient sparks.",
+            "description": "How much color the sparks take from the old tab",
             "group": "Embers"
         },
         { "id": "colorCyan", "name": "Gradient Cyan", "type": "color", "default": "#22D3EE" },

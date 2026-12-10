@@ -37,7 +37,7 @@
             "min": 2,
             "max": 256,
             "group": "Blur",
-            "description": "How strongly the scene behind the surface is blurred (px). Past a display scale of 125% the top of the range stops adding blur, and the lowest setting is already a soft blur rather than none."
+            "description": "Blur strength of the scene behind the window, in px"
         },
         {
             "id": "cornerRadius",
@@ -47,7 +47,7 @@
             "min": 0,
             "max": 64,
             "group": "Shape",
-            "description": "Corner rounding of the pane (px, 0 for square)"
+            "description": "Corner rounding in px, where 0 gives square corners"
         },
         {
             "id": "contentOpacity",
@@ -57,7 +57,7 @@
             "min": 0.0,
             "max": 1.0,
             "group": "Content",
-            "description": "How visible the window content stays over the frosted pane, where 1.0 is fully opaque and 0.0 shows only the blurred backdrop"
+            "description": "Window content opacity over the pane, where 0 shows only the effect"
         },
         {
             "id": "grainAmount",
@@ -67,7 +67,7 @@
             "min": 0.0,
             "max": 0.3,
             "group": "Frost",
-            "description": "Strength of the crystalline frost grain"
+            "description": "Strength of the frost grain"
         },
         {
             "id": "grainScale",
@@ -77,7 +77,7 @@
             "min": 5.0,
             "max": 120.0,
             "group": "Frost",
-            "description": "Density of the frost crystals. A wider window gets proportionally more of them rather than wider ones."
+            "description": "Density of the frost crystals"
         },
         {
             "id": "grainSpeed",
@@ -87,7 +87,7 @@
             "min": 0.0,
             "max": 2.0,
             "group": "Frost",
-            "description": "How quickly the fine frost detail drifts, where 0 freezes it. Ignored while Grain amount is 0."
+            "description": "Speed of the frost detail, where 0 stops it"
         },
         {
             "id": "gradientStrength",
@@ -97,7 +97,7 @@
             "min": 0.0,
             "max": 1.0,
             "group": "Gradient",
-            "description": "How much of the gradient colour is mixed over the blurred scene. With nothing captured behind the window it sets the tint slab's opacity instead, so even 0 still draws the gradient there."
+            "description": "Strength of the gradient color"
         },
         {
             "id": "gradientSpeed",
@@ -107,7 +107,7 @@
             "min": 0.0,
             "max": 3.0,
             "group": "Gradient",
-            "description": "How quickly the gradient turns and drifts, where 0 freezes it"
+            "description": "Speed of the gradient, where 0 stops it"
         },
         {
             "id": "gradientAngle",
@@ -117,7 +117,7 @@
             "min": 0.0,
             "max": 359.0,
             "group": "Gradient",
-            "description": "Starting direction of the gradient in degrees, measured across the pane rather than on screen, so 45 runs corner to corner whatever shape the window is. On a diagonal the ramp finishes about 71 per cent of the way to each corner, so the outer stretch beyond that is flat colour. It holds as a fixed direction only when Gradient speed is 0, since any other speed keeps turning it."
+            "description": "Start direction of the gradient, in degrees"
         },
         {
             "id": "colorA",
@@ -125,7 +125,7 @@
             "type": "color",
             "default": "#ffcba6f7",
             "group": "Gradient",
-            "description": "Gradient start colour"
+            "description": "Gradient start color"
         },
         {
             "id": "colorB",
@@ -133,7 +133,7 @@
             "type": "color",
             "default": "#ff89dceb",
             "group": "Gradient",
-            "description": "Gradient end colour"
+            "description": "Gradient end color"
         },
         {
             "id": "roundBottomCorners",
@@ -141,7 +141,7 @@
             "type": "bool",
             "default": true,
             "group": "Shape",
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins."
+            "description": "Round the bottom corners too, on every pack in the chain"
         },
         {
             "id": "edgeSoftness",
@@ -151,7 +151,7 @@
             "min": 0.1,
             "max": 3.0,
             "group": "Shape",
-            "description": "Anti-alias feather of the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper."
+            "description": "Edge anti-aliasing width in px, where lower is crisper"
         },
         {
             "id": "vignetteStrength",
@@ -161,7 +161,7 @@
             "min": 0.0,
             "max": 0.5,
             "group": "Shape",
-            "description": "How much the pane darkens toward its top and bottom edges"
+            "description": "How much the top and bottom edges darken"
         },
         {
             "id": "brightness",
@@ -171,7 +171,7 @@
             "min": 0.0,
             "max": 2.0,
             "group": "Colour",
-            "description": "Gain on the blurred scene. 1.0 leaves it as captured."
+            "description": "Brightness of the scene behind the window, where 1.0 keeps it"
         },
         {
             "id": "contrast",
@@ -181,7 +181,7 @@
             "min": 0.0,
             "max": 2.0,
             "group": "Colour",
-            "description": "Contrast of the blurred scene around mid grey. 1.0 leaves it as captured."
+            "description": "Contrast of the scene behind the window, where 1.0 keeps it"
         },
         {
             "id": "saturation",
@@ -191,7 +191,7 @@
             "min": 0.0,
             "max": 2.0,
             "group": "Colour",
-            "description": "Colour saturation of the blurred scene. 0 is greyscale and 1.0 leaves it as captured."
+            "description": "Color saturation of the scene behind the window, where 0 is gray"
         },
         {
             "id": "vibrancy",
@@ -201,7 +201,7 @@
             "min": 0.0,
             "max": 1.0,
             "group": "Colour",
-            "description": "Boosts saturation where a colour is already saturated and bright, so muted scenes stay muted. 0 turns it off, and Vibrancy darkness widens it to darker colours."
+            "description": "Extra saturation for bright, colorful areas, where 0 turns it off"
         },
         {
             "id": "vibrancyDarkness",
@@ -211,7 +211,7 @@
             "min": 0.0,
             "max": 1.0,
             "group": "Colour",
-            "description": "How far the vibrancy boost reaches into darker colours. Does nothing while Vibrancy is 0, which is where it starts."
+            "description": "How far Vibrancy reaches into darker colors"
         }
     ]
 }

@@ -18,7 +18,7 @@
             "default": 120.0,
             "min": 16.0,
             "max": 320.0,
-            "description": "Diameter the ring grows to before it is gone, pulled in at large thicknesses so the band stays inside the painted area (px)"
+            "description": "Maximum diameter of the ring, in px"
         },
         {
             "id": "thickness",
@@ -27,7 +27,7 @@
             "default": 3.0,
             "min": 1.0,
             "max": 16.0,
-            "description": "Line thickness of the press ring (px)"
+            "description": "Line width of the ring, in px"
         },
         {
             "id": "duration",
@@ -36,28 +36,28 @@
             "default": 0.6,
             "min": 0.2,
             "max": 0.81,
-            "description": "How long a ring takes to expand and fade (seconds)"
+            "description": "Time for a ring to grow and fade, in seconds"
         },
         {
             "id": "colorLeft",
             "name": "Left button",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Ring colour for the left button"
+            "description": "Color for the left button"
         },
         {
             "id": "colorRight",
             "name": "Right button",
             "type": "color",
             "default": "#fff43f5e",
-            "description": "Ring colour for the right button"
+            "description": "Color for the right button"
         },
         {
             "id": "colorMiddle",
             "name": "Middle button",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Ring colour for the middle button"
+            "description": "Color for the middle button"
         }
     ]
 }

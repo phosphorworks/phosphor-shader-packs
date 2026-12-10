@@ -14,7 +14,7 @@
             "default": 2,
             "min": 1,
             "max": 8,
-            "description": "Rail thickness while the window is focused (px)"
+            "description": "Rail height on the focused window, in px"
         },
         {
             "id": "inactiveHeight",
@@ -23,7 +23,7 @@
             "default": 1,
             "min": 1,
             "max": 8,
-            "description": "Rail thickness while the window is unfocused (px)"
+            "description": "Rail height on an unfocused window, in px"
         },
         {
             "id": "cornerRadius",
@@ -32,7 +32,7 @@
             "default": 18,
             "min": 0,
             "max": 64,
-            "description": "Keeps the rail ends aligned with the window's top corners (px)"
+            "description": "Corner radius in px that the rail ends follow"
         },
         {
             "id": "railInset",
@@ -41,7 +41,7 @@
             "default": 0,
             "min": 0,
             "max": 32,
-            "description": "Additional inset from each corner-aligned end (px)"
+            "description": "Extra inset at each end of the rail, in px"
         },
         {
             "id": "edgeSoftness",
@@ -50,35 +50,35 @@
             "default": 0.7,
             "min": 0.1,
             "max": 2.0,
-            "description": "Anti-aliased softness of the rail edges (px)"
+            "description": "Edge anti-aliasing width in px, where lower is crisper"
         },
         {
             "id": "squareWhenMaximized",
             "name": "Square when maximized",
             "type": "bool",
             "default": true,
-            "description": "Remove the corner alignment inset while the window is maximized or fullscreen"
+            "description": "Use square rail ends on a maximized or full-screen window"
         },
         {
             "id": "activeColor",
             "name": "Focused colour",
             "type": "color",
             "default": "#e63daee9",
-            "description": "Rail colour at the ends of the focused window"
+            "description": "Rail color at the ends, on the focused window"
         },
         {
             "id": "activeCenterColor",
             "name": "Focused highlight",
             "type": "color",
             "default": "#e6ffffff",
-            "description": "Rail colour at the centre of the focused window"
+            "description": "Rail color at the center, on the focused window"
         },
         {
             "id": "inactiveColor",
             "name": "Unfocused colour",
             "type": "color",
             "default": "#735c6370",
-            "description": "Rail colour while the window is unfocused"
+            "description": "Rail color of an unfocused window"
         }
     ]
 }

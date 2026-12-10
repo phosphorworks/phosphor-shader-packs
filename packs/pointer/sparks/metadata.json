@@ -18,7 +18,7 @@
             "default": 260.0,
             "min": 48.0,
             "max": 480.0,
-            "description": "Furthest a spark may travel from the path. Launch speed and gravity are scaled down together to stay inside it (px)"
+            "description": "Maximum distance a spark travels from the path, in px"
         },
         {
             "id": "count",
@@ -27,7 +27,7 @@
             "default": 24,
             "min": 1,
             "max": 48,
-            "description": "How many sparks a fast-moving pointer can shed from each point on its path"
+            "description": "Maximum number of sparks from each point on the path"
         },
         {
             "id": "size",
@@ -36,7 +36,7 @@
             "default": 2.0,
             "min": 0.5,
             "max": 8.0,
-            "description": "Radius of each spark (px)"
+            "description": "Radius of a spark, in px"
         },
         {
             "id": "gravity",
@@ -45,7 +45,7 @@
             "default": 300.0,
             "min": 0.0,
             "max": 1200.0,
-            "description": "How strongly sparks fall (px per second squared)"
+            "description": "Downward pull on the sparks, in px per second squared"
         },
         {
             "id": "lifetime",
@@ -54,7 +54,7 @@
             "default": 0.7,
             "min": 0.2,
             "max": 1.0,
-            "description": "How long each spark burns (seconds)"
+            "description": "How long each spark burns, in seconds"
         },
         {
             "id": "spread",
@@ -63,7 +63,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "How fast sparks fly away from the path"
+            "description": "Speed at which sparks move away from the path"
         },
         {
             "id": "activationSpeed",
@@ -72,7 +72,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 2000.0,
-            "description": "Pointer speed that a stroke must reach before sparks are shed (px per second), 0 to always shed them"
+            "description": "Pointer speed needed to draw, in px per second, where 0 always draws"
         },
         {
             "id": "smoothing",
@@ -81,7 +81,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much the path sparks launch from is smoothed, 0 to follow it exactly"
+            "description": "How much the path is smoothed, where 0 follows it exactly"
         },
         {
             "id": "clickBurst",
@@ -90,21 +90,21 @@
             "default": 16,
             "min": 0,
             "max": 48,
-            "description": "How many extra sparks a click throws from the press point, 0 to disable"
+            "description": "Extra sparks on a click, where 0 turns them off"
         },
         {
             "id": "colorA",
             "name": "Birth colour",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Colour of a freshly shed spark"
+            "description": "Color of a new spark"
         },
         {
             "id": "colorB",
             "name": "Burnout colour",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Colour a spark fades toward before it is gone"
+            "description": "Color that a spark fades toward"
         }
     ]
 }

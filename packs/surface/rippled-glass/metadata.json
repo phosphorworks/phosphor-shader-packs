@@ -36,7 +36,7 @@
             "default": 16,
             "min": 2,
             "max": 256,
-            "description": "How strongly the scene behind the glass is blurred (px). Past a display scale of 125% the top of the range stops adding blur, and the lowest setting is already a soft blur rather than none.",
+            "description": "Blur strength of the scene behind the window, in px",
             "group": "Blur"
         },
         {
@@ -46,7 +46,7 @@
             "default": 8,
             "min": 0,
             "max": 64,
-            "description": "Corner rounding of the pane (px, 0 for square)",
+            "description": "Corner rounding in px, where 0 gives square corners",
             "group": "Shape"
         },
         {
@@ -57,7 +57,7 @@
             "min": 0.0,
             "max": 1.0,
             "group": "Content",
-            "description": "How visible the window content stays over the pane, where 1.0 is fully opaque and 0.0 shows only the rippled backdrop"
+            "description": "Window content opacity over the pane, where 0 shows only the effect"
         },
         {
             "id": "refractionStrength",
@@ -66,7 +66,7 @@
             "default": 10.0,
             "min": 0.0,
             "max": 40.0,
-            "description": "How far the ripples bend the backdrop (px)",
+            "description": "How far the ripples bend the scene behind the window, in px",
             "group": "Refraction"
         },
         {
@@ -76,7 +76,7 @@
             "default": 48.0,
             "min": 12.0,
             "max": 160.0,
-            "description": "Size of the individual ripples (px)",
+            "description": "Size of the ripples, in px",
             "group": "Refraction"
         },
         {
@@ -86,7 +86,7 @@
             "default": 0.2,
             "min": 0.0,
             "max": 2.0,
-            "description": "How quickly the ripples drift, where 0 freezes them",
+            "description": "Speed of the ripples, where 0 stops them",
             "group": "Refraction"
         },
         {
@@ -96,7 +96,7 @@
             "default": 0.25,
             "min": 0.0,
             "max": 1.0,
-            "description": "Chromatic split between the red and blue refraction",
+            "description": "Color split at the refracted edges",
             "group": "Refraction"
         },
         {
@@ -106,7 +106,7 @@
             "default": 0.25,
             "min": 0.0,
             "max": 1.0,
-            "description": "Strength of the light caught along the ripple crests",
+            "description": "Strength of the light on the ripple crests",
             "group": "Lighting"
         },
         {
@@ -116,7 +116,7 @@
             "default": 0.1,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much of the tint colour is mixed over the glass",
+            "description": "Strength of the tint color, where 0 turns it off",
             "group": "Tint"
         },
         {
@@ -124,7 +124,7 @@
             "name": "Tint colour",
             "type": "color",
             "default": "#ffffffff",
-            "description": "Colour mixed over the glass",
+            "description": "Tint color",
             "group": "Tint"
         },
         {
@@ -132,7 +132,7 @@
             "name": "Round bottom corners",
             "type": "bool",
             "default": true,
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins.",
+            "description": "Round the bottom corners too, on every pack in the chain",
             "group": "Shape"
         },
         {
@@ -142,7 +142,7 @@
             "default": 1.0,
             "min": 0.1,
             "max": 3.0,
-            "description": "Anti-alias feather of the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper.",
+            "description": "Edge anti-aliasing width in px, where lower is crisper",
             "group": "Shape"
         },
         {
@@ -152,7 +152,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Gain on the refracted scene, before the ripple glint is added. 1.0 leaves it unchanged.",
+            "description": "Brightness of the scene behind the window, where 1.0 keeps it",
             "group": "Colour"
         },
         {
@@ -162,7 +162,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Contrast of the refracted scene around mid grey, before the ripple glint is added. 1.0 leaves it unchanged.",
+            "description": "Contrast of the scene behind the window, where 1.0 keeps it",
             "group": "Colour"
         },
         {
@@ -172,7 +172,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Colour saturation of the refracted scene, before the ripple glint is added. 0 is greyscale and 1.0 leaves it unchanged.",
+            "description": "Color saturation of the scene behind the window, where 0 is gray",
             "group": "Colour"
         },
         {
@@ -182,7 +182,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 0.2,
-            "description": "Fine grain over the blur that hides banding in smooth gradients",
+            "description": "Fine grain that hides color banding",
             "group": "Colour"
         },
         {
@@ -192,7 +192,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "Boosts saturation where a colour is already saturated and bright, so muted scenes stay muted. 0 turns it off, and Vibrancy darkness widens it to darker colours.",
+            "description": "Extra saturation for bright, colorful areas, where 0 turns it off",
             "group": "Colour"
         },
         {
@@ -202,7 +202,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How far the vibrancy boost reaches into darker colours. Does nothing while Vibrancy is 0, which is where it starts.",
+            "description": "How far Vibrancy reaches into darker colors",
             "group": "Colour"
         },
         {
@@ -210,7 +210,7 @@
             "name": "Mirror at the edge",
             "type": "bool",
             "default": false,
-            "description": "Where the bend reaches past the pane's edge, fold the backdrop back inside. Left off, the bend keeps reading the captured scene beside the pane, and stretches the edge pixel once it runs past what was captured.",
+            "description": "Fold the bent backdrop back inside at the pane edge",
             "group": "Refraction"
         }
     ]

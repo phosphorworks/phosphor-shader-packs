@@ -26,7 +26,7 @@
         {
             "id": "frontSpeed",
             "name": "Front Speed",
-            "description": "1.0 holds niri's original timing. Values above 1.0 complete the wipe early and hold the surface fully revealed for the rest of the leg. The lower bound is 1.0, so there is no slow-front mode below that.",
+            "description": "Speed of the wipe, where 1.0 is the original timing",
             "type": "float",
             "default": 1.0,
             "min": 1.0,

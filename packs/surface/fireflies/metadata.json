@@ -17,7 +17,7 @@
             "default": 48,
             "min": 16,
             "max": 96,
-            "description": "How far outside the frame the sparks roam (px)"
+            "description": "How far the sparks move outside the window, in px"
         },
         {
             "id": "flyCount",
@@ -26,7 +26,7 @@
             "default": 8,
             "min": 1,
             "max": 16,
-            "description": "How many sparks drift around the window"
+            "description": "Number of sparks"
         },
         {
             "id": "flySize",
@@ -35,7 +35,7 @@
             "default": 2.5,
             "min": 1.0,
             "max": 8.0,
-            "description": "Radius of each spark's glowing core (px)"
+            "description": "Radius of each spark, in px"
         },
         {
             "id": "driftSpeed",
@@ -44,21 +44,21 @@
             "default": 0.5,
             "min": 0.05,
             "max": 2.0,
-            "description": "How quickly the sparks wander and blink"
+            "description": "Speed of the sparks"
         },
         {
             "id": "colorA",
             "name": "First colour",
             "type": "color",
             "default": "#ffffd08a",
-            "description": "Warm spark colour, mixed per spark with the second colour"
+            "description": "Warm spark color"
         },
         {
             "id": "colorB",
             "name": "Second colour",
             "type": "color",
             "default": "#ff8adcff",
-            "description": "Cool spark colour, mixed per spark with the first colour"
+            "description": "Cool spark color"
         }
     ]
 }

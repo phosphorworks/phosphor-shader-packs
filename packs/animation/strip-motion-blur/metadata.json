@@ -16,7 +16,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "How far the blur smears at a given scroll speed.",
+            "description": "Length of the blur during a scroll",
             "group": "Blur"
         },
         {
@@ -27,7 +27,7 @@
             "min": 0.0,
             "max": 0.2,
             "step": 0.01,
-            "description": "How softly the blur fades out at the edges of the strip area.",
+            "description": "How softly the effect fades at the edges of the strip",
             "group": "Blur"
         }
     ]

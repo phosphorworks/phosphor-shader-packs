@@ -12,20 +12,20 @@
     "trailWindowParam": "lifetime",
     "parameters": [
         { "id": "width", "name": "Width", "type": "float", "default": 5.0, "min": 1.0, "max": 20.0,
-          "description": "Width of the stroke with no charge in it (px)" },
+          "description": "Width of the stroke with no charge, in px" },
         { "id": "swell", "name": "Swell", "type": "float", "default": 2.2, "min": 1.0, "max": 4.0,
-          "description": "How many times wider the stroke runs at full charge" },
+          "description": "Width of the stroke at full charge, as a multiple" },
         { "id": "lifetime", "name": "Lifetime", "type": "float", "default": 0.9, "min": 0.2, "max": 2.0,
-          "description": "How long a point on the path stays lit (seconds)" },
+          "description": "How long a point on the path stays lit, in seconds" },
         { "id": "chargeSpeed", "name": "Charge speed", "type": "float", "default": 320.0, "min": 100.0, "max": 3000.0,
-          "description": "Sustained pointer speed that reaches full charge (px per second)" },
+          "description": "Pointer speed for a full charge, in px per second" },
         { "id": "discharge", "name": "Discharge", "type": "float", "default": 1.0, "min": 0.0, "max": 2.0,
-          "description": "Brightness of the pulse that spends the charge, 0 to disable" },
+          "description": "Brightness of the discharge pulse, where 0 turns it off" },
         { "id": "glow", "name": "Glow", "type": "float", "default": 1.2, "min": 0.0, "max": 3.0,
-          "description": "Strength of the soft bloom around the stroke" },
+          "description": "Strength of the glow around the stroke" },
         { "id": "activationSpeed", "name": "Activation speed", "type": "float", "default": 0.0, "min": 0.0, "max": 2000.0,
-          "description": "Pointer speed that a stroke must reach before it is drawn (px per second), 0 to always draw" },
+          "description": "Pointer speed needed to draw, in px per second, where 0 always draws" },
         { "id": "smoothing", "name": "Smoothing", "type": "float", "default": 0.35, "min": 0.0, "max": 1.0,
-          "description": "How much the path is smoothed before it is drawn, 0 to follow it exactly" }
+          "description": "How much the path is smoothed, where 0 follows it exactly" }
     ]
 }
