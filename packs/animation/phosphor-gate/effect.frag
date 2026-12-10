@@ -38,8 +38,8 @@ vec3 gStopRose;
 
 // The family's unset-probe: a customColors slot the profile never set arrives
 // as all-zero, and length() > 0.01 is how every phosphor pack tells that
-// apart from a chosen colour. The corollary, which is family-wide and
-// deliberate, is that a user who picks a NEAR-BLACK colour gets the bright
+// apart from a chosen color. The corollary, which is family-wide and
+// deliberate, is that a user who picks a NEAR-BLACK color gets the bright
 // default substituted instead. Nothing distinguishes the two at the uniform.
 void resolveStops() {
     gStopCyan = length(p_colorCyan.rgb) > 0.01 ? p_colorCyan.rgb : vec3(0.133, 0.827, 0.933);
@@ -115,8 +115,8 @@ vec3 applyGate(vec3 col, float lum, vec3 sil, float cov, float q, float m, float
     col *= 1.0 - fw * P * dimK * 0.7;
     col = mix(col, sil, (1.0 - smoothstep(0.0, 0.45, qm)) * P * 0.6 * kill);
     float tail = 0.18 + clamp(p_afterglow, 0.0, 1.0) * 0.75;
-    // The MEANDERED coordinate, like every neighbouring term — the drain
-    // width, the silhouette sink and this trail's own colour one line below
+    // The MEANDERED coordinate, like every neighboring term — the drain
+    // width, the silhouette sink and this trail's own color one line below
     // all read qm, and an intensity profile on raw q sat as a straight
     // band inside a boundary everything else wavered around. The
     // max() floors the slightly-negative excursions the meander can produce.
@@ -144,11 +144,11 @@ vec3 applyGate(vec3 col, float lum, vec3 sil, float cov, float q, float m, float
         float ph = fract(seed * 7.0 + timeSec * (0.5 + 0.7 * seed));
         float eq = ph * 1.1; // the comet's own field position, edge → inward
         float dq = qm - eq;
-        // Each comet lives entirely inside its own band: the jittered centre is
+        // Each comet lives entirely inside its own band: the jittered center is
         // held away from the band boundaries and the lateral falloff is
         // windowed to zero AT those boundaries. Without the window a comet
-        // whose centre sat near an edge stayed bright right up to it and then
-        // dropped to the neighbouring band's unrelated value, drawing a visible
+        // whose center sat near an edge stayed bright right up to it and then
+        // dropped to the neighboring band's unrelated value, drawing a visible
         // seam along every band boundary.
         float cy = 0.35 + 0.30 * hash12(vec2(band, 9.1) + iLegSeed * 1000.0);
         float dy = within - cy;
@@ -270,7 +270,7 @@ vec4 pTransition(vec2 uv, float t) { // t = iTime SECONDS, monotonic
 
     // One fbm meander shared by both gates: the boundary wavers like a live
     // field, drifting slowly and monotonically (never rewinds). fbm's three
-    // octaves sum to 0.875, not 1, so normalise before centring or the
+    // octaves sum to 0.875, not 1, so normalize before centring or the
     // meander sits biased toward one side. The seed runs ACROSS the gate, so
     // it follows perp rather than y. RAW uv here, deliberately, not the
     // work-area su: the horizontal case then keeps the noise scale the

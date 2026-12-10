@@ -20,7 +20,7 @@
 // composited like zone.vert). The daemon hosts a surface pack with a
 // SurfaceShaderItem that is a normal scene item (its SOURCE card is captured to
 // an FBO; the shader item itself is not layer.enabled), exactly as
-// SurfaceAnimator renders its transition shaders. Qt-RHI does not normalise the
+// SurfaceAnimator renders its transition shaders. Qt-RHI does not normalize the
 // NDC Y of geometry the shader emits, so this stage MUST multiply by qt_Matrix:
 // it is identity on Y-down backends (Vulkan) and a Y-flip on Y-up-in-NDC
 // backends (OpenGL), keeping the quad upright on both. (qt_Matrix lives in the

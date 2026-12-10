@@ -42,7 +42,7 @@ vec4 pTransition(vec2 uv, float t) {
     vec4 acc = vec4(0.0);
     for (int i = 0; i < kTaps; ++i) {
         if (i == kCenter) {
-            acc += base; // the centre tap IS uv; reuse the hoisted fetch
+            acc += base; // the center tap IS uv; reuse the hoisted fetch
             continue;
         }
         float tap = (float(i) / float(kTaps - 1) - 0.5) * 2.0;

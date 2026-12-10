@@ -86,7 +86,7 @@ void main() {
     float p = 1.0 - clamp(iTime, 0.0, 1.0);
 
     // Travel direction in screen space (y-down). A degenerate target
-    // (icon centred on the window) defaults to downward.
+    // (icon centered on the window) defaults to downward.
     vec2 wc = W.xy + 0.5 * W.zw;
     vec2 ic = I.xy + 0.5 * I.zw;
     vec2 travel = ic - wc;

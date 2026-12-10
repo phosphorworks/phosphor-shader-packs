@@ -45,11 +45,11 @@ vec4 pTransition(vec2 uv, float t)
     //    bound with GL_CLAMP_TO_EDGE, so any `texture(uTexture0, uv)`
     //    with uv outside `[0, 1]` returns the anchor's edge texel,
     //    which for opaque-edged content (terminal background, app
-    //    chrome, rounded card borders) is a solid colour that smears
+    //    chrome, rounded card borders) is a solid color that smears
     //    visibly into the ring. Kill those samples with a HARD
     //    `step`-based mask on `sampleUv`. The boundary is sharp on
     //    purpose: any partial value here would multiply the edge
-    //    texel by a non-zero alpha and leak grey/border colour.
+    //    texel by a non-zero alpha and leak gray/border color.
     //
     // 2. Visual fade from the warped anchor into the empty ring. The
     //    backward-warp can only carry content `strength` units into

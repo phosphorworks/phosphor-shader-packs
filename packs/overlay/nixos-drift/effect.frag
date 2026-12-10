@@ -14,7 +14,7 @@
 // Logo effects (12 layers, all unique):
 //   Frost crystallization halo (ice dendrites growing from edges),
 //   hex-shaped bass shockwave rings, interior hex micro-lattice,
-//   convergence spiral vortex, centre convergence glow,
+//   convergence spiral vortex, center convergence glow,
 //   crystal refraction beams (6-axis prism),
 //   per-arm aurora ripples, edge energy lines, arm tip glow beacons,
 //   data packet traces along polygon edges, checksum verification rings
@@ -1027,7 +1027,7 @@ vec4 renderNixosZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor
             // Both terms are device px. The divisions that used to sit here
             // bound tighter than the subtraction, so this took `cellWorld
             // minus a 0-to-1 value` and the angle came out about the screen
-            // origin rather than the zone centre, sweeping the activation
+            // origin rather than the zone center, sweeping the activation
             // wave around the top-left corner of the display.
             float cellAngle = atan(cellWorld.y - center.y,
                                    cellWorld.x - center.x);

@@ -32,7 +32,7 @@ uniform mat4 modelViewProjectionMatrix;
 
 void main() {
 #ifdef PHOSPHOR_KWIN
-    // Normalise KWin's version-dependent texcoords to the Y-down screen
+    // Normalize KWin's version-dependent texcoords to the Y-down screen
     // UV the contract specifies, and place the output-spanning quad via the
     // MVP matrix.
 #ifdef PHOSPHOR_OFFSCREEN_TEXCOORDS_TOP_DOWN

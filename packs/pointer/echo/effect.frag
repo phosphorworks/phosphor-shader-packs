@@ -179,7 +179,7 @@ vec4 pPointer(vec2 uv) {
             continue;
         }
 
-        // Age drives both the fade and the colour, so the two cannot disagree
+        // Age drives both the fade and the color, so the two cannot disagree
         // about which echo is oldest. Taken from the SAMPLE's own age rather
         // than from j, so echoes bunched on a slow stretch of path are tinted
         // by when the pointer was there, not by their position in the list.
@@ -201,9 +201,9 @@ vec4 pPointer(vec2 uv) {
                 // derivative-driven level is ever selected. Adding mipmaps to
                 // the upload would make this a real bug.
                 vec4 texel = texture(uCursorSprite, local);
-                // The sprite arrives premultiplied; the straight colour is
+                // The sprite arrives premultiplied; the straight color is
                 // what the tint mixes against, and a fully transparent texel
-                // has no colour to recover.
+                // has no color to recover.
                 shape = texel.a;
                 base = texel.a > 0.001 ? texel.rgb / texel.a : vec3(1.0);
             } else {

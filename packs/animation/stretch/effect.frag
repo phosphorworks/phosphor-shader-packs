@@ -36,6 +36,6 @@ vec4 pTransition(vec2 uv, float t) {
     vec4 newC = surfaceColor(cuv); // live new content, native aspect
 
     // Cross-fade old -> new as the move settles. Inputs are premultiplied,
-    // so a straight mix is correct on premultiplied colour.
+    // so a straight mix is correct on premultiplied color.
     return mix(oldC, newC, fade) * mask;
 }

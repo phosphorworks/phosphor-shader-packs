@@ -18,7 +18,7 @@
 // ## Spoke parameterisation
 //
 // `fragDir = normalize(cellUV - 0.5)` is the unit direction from
-// the window centre to the cell. The angle to the "down" direction
+// the window center to the cell. The angle to the "down" direction
 // (0,1) gives `[0, 0.5]` going clockwise on the right hemisphere
 // and `[0.5, 1]` going counter-clockwise on the left hemisphere
 // (after the manual reflection). Multiplying by `spokeCount` and
@@ -47,7 +47,7 @@ vec4 pTransition(vec2 uv, float t)
     vec2 pixelGrid  = vec2(pixelSize) / resolutionSafe();
     vec2 cellUV     = uv - mod(uv, pixelGrid) + pixelGrid * 0.5;
     // boundaryMask (see noise.glsl) crops the right/bottom-edge cell
-    // whose centre can exceed 1.0 by up to half a cell. Without it,
+    // whose center can exceed 1.0 by up to half a cell. Without it,
     // uTexture0's clamp-to-edge sampler returns the last-column /
     // last-row texel for that cell, smearing the window's edge alpha
     // into a ~½-cell-wide band past the surface boundary.
@@ -57,10 +57,10 @@ vec4 pTransition(vec2 uv, float t)
     // is just `fragDir.y`. `acos(y)` ∈ [0, π], divided by 2π gives
     // [0, 0.5] for the right half. Manually reflect for left.
     //
-    // Centre fragment guard: at `cellUV == 0.5` the difference vector
+    // Center fragment guard: at `cellUV == 0.5` the difference vector
     // is zero and `normalize(vec2(0))` produces NaN — a single texel
     // that would write NaN-tinted output. Pick an arbitrary unit
-    // vector (down) for the exact centre so the angle calculation
+    // vector (down) for the exact center so the angle calculation
     // proceeds without polluting the frame.
     vec2 centreOffset = cellUV - 0.5;
     vec2 fragDir = (length(centreOffset) > 1e-6) ? normalize(centreOffset) : vec2(0.0, 1.0);

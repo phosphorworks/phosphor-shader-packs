@@ -25,7 +25,7 @@
 #include <noise.glsl>
 
 // Four-stop brand gradient, t in [0, 1]: cyan -> blue -> purple -> rose. Each
-// stop falls back to its brand default when its colour slot is unset.
+// stop falls back to its brand default when its color slot is unset.
 vec3 fluxGradient(float t) {
     vec3 cyan   = length(p_colorCyan.rgb)   > 0.01 ? p_colorCyan.rgb   : vec3(0.133, 0.827, 0.933);
     vec3 blue   = length(p_colorBlue.rgb)   > 0.01 ? p_colorBlue.rgb   : vec3(0.231, 0.510, 0.965);
@@ -116,11 +116,11 @@ vec4 pTransition(vec2 uv, float t) {
     float flow = smoothstep(0.6, 1.0, dash);
     float trace = line * (0.35 + 0.65 * flow);
 
-    // Draining sparks: brand-coloured points twinkling on the front.
+    // Draining sparks: brand-colored points twinkling on the front.
     float spark = classicHash(floor(uv * res / 6.0) + floor(float(iFrame) * 0.35));
     spark = smoothstep(0.92, 1.0, spark);
 
-    // Brand-gradient glow riding the front, coloured by how far along the drain
+    // Brand-gradient glow riding the front, colored by how far along the drain
     // the local front is, brightened along the traces and by the sparks.
     vec3 frontCol = fluxGradient(clamp(p, 0.0, 1.0));
     float glow = clamp(p_glow, 0.0, 2.0);
@@ -130,11 +130,11 @@ vec4 pTransition(vec2 uv, float t) {
     // Two opaque scenes blended stay opaque; the pass draws with blending off
     // and replaces the screen, so alpha is a constant 1. NO bound on the rgb:
     // the de-energize dim MULTIPLIES by a factor in [0.3, 1] (cannot flip
-    // sign) and the glow terms only ever ADD non-negative brand colour, so
+    // sign) and the glow terms only ever ADD non-negative brand color, so
     // nothing here can push below the captures. Any clamp or max would only
     // clip legitimate out-of-range capture values (HDR above 1.0, wide-gamut
     // scRGB below 0), including at the exact endpoints. Nothing runs after
-    // this return to normalise it: the desktop pass keeps PHOSPHOR_FINALIZE_COLOR at
+    // this return to normalize it: the desktop pass keeps PHOSPHOR_FINALIZE_COLOR at
     // its identity default, because the capture FBOs already inherit the
     // output's colorDescription and converting again would double-transform
     // (see the kFinalizeColorBlock note in shader_textures.cpp).

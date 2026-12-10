@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Ink pointer shader — a calligraphic brush stroke. The one pack in this
-// family that is not made of light: it returns an opaque matte colour with no
+// family that is not made of light: it returns an opaque matte color with no
 // bloom and no additive brightening, so it sits on the desktop like a mark on
 // paper rather than glowing over it.
 //
@@ -73,7 +73,7 @@ vec4 pPointer(vec2 uv) {
     // reaching one would leave its last sliver frozen there on the
     // compositor, and the smoothing kernel blends a segment's far end toward
     // the sample beyond it, so the live count is handed to pointerSmoothedAt
-    // as the window it clamps its neighbours into.
+    // as the window it clamps its neighbors into.
     int live = pointerLiveCount(count, lifetime);
     if (live >= 2) {
         float cull = halfWidth * 1.5 + 2.0 * scale;
@@ -99,7 +99,7 @@ vec4 pPointer(vec2 uv) {
                 // every tick appends beside the last motion sample) lays down
                 // no stroke. Tested on the raw samples,
                 // since the smoothing kernel pulls the pair's endpoints
-                // apart toward the neighbour beyond, and drawing that stub
+                // apart toward the neighbor beyond, and drawing that stub
                 // would keep the rest point wet where the compositor, which
                 // gets no event from a resting pointer, lets it dry.
                 pointerCurveAdvance(i + 3, live, p_smoothing);

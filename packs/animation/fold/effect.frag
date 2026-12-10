@@ -38,7 +38,7 @@ vec4 pTransition(vec2 uv, float t) {
 
     // Cross-fade old -> new as the move settles, then apply the crease
     // shade. The scalar multiply scales alpha too, so on premultiplied
-    // colour the valleys are deliberately a coverage fade (the backdrop
+    // color the valleys are deliberately a coverage fade (the backdrop
     // ghosts through slightly) rather than a pigment darken — and it
     // keeps the rgb <= a premultiplied invariant intact.
     return mix(oldC, newC, fade) * shade * mask;

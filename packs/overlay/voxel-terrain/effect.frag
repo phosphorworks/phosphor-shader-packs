@@ -117,8 +117,8 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
             // Darken
             sceneRgb *= 0.4;
         }
-        // Light identity tint from the zone's configured fill colour, at the
-        // sibling packs' weight. Without it the per-zone colour a user sets in
+        // Light identity tint from the zone's configured fill color, at the
+        // sibling packs' weight. Without it the per-zone color a user sets in
         // appearance settings does nothing at all in this pack.
         result.rgb = zoneTint(sceneRgb, fillColor, 0.35);
         result.a = fillOpacity;
@@ -227,7 +227,7 @@ vec4 renderZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
     if (core > 0.0) {
         float borderAngle = atan(p.x, -p.y) / TAU + 0.5;
         float borderEnergy = 1.0 + energy * mix(0.2, 0.8, vitality);
-        // Folds in the zone's configured border colour so the setting is not
+        // Folds in the zone's configured border color so the setting is not
         // inert here, at the same weight the sibling packs use.
         vec3 coreColor = mix(primary, colorWithFallback(borderColor.rgb, primary), 0.3) * edgeGlow * borderEnergy;
 

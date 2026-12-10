@@ -4,7 +4,7 @@
 // Glitch transition — operates on the rendered surface (uTexture0,
 // binding 11) by sampling the captured surface with per-block UV
 // displacement and per-channel RGB offset. The previous stub built
-// `r/g/b` from `smoothstep(0, 1, uv)` (a centred radial mask) —
+// `r/g/b` from `smoothstep(0, 1, uv)` (a centered radial mask) —
 // visually a dim white circle, not a glitch. This version reads the
 // surface directly and produces the displaced-channel chromatic
 // aberration the metadata advertises. `iTime` is the per-leg [0,1]
@@ -67,7 +67,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Sample the surface with per-channel offset for the chromatic
     // aberration. Texture sampler has clampToEdge so off-surface UVs
-    // bleed edge colour rather than wrapping or going transparent.
+    // bleed edge color rather than wrapping or going transparent.
     // Qt Quick uses premultiplied-alpha blending, so un-premultiply
     // each sample before extracting the single channel, then
     // re-premultiply against the chosen alpha.

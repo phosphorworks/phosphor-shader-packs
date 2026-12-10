@@ -193,7 +193,7 @@ vec4 renderCosmicZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColo
         float borderFlow = fbm(vec2(sin(angle), cos(angle)) * 2.0 + time * 0.5, 3, 0.5, 0.6);
         vec3 borderCol = iqPalette(borderFlow * contrast, palA, palB, palC, palD);
         // Zone border color tint — let per-zone color influence the palette.
-        // Gated on the colour actually being set: with no border colour the
+        // Gated on the color actually being set: with no border color the
         // fallback collapses to borderCol and the mix darkens the border toward
         // its own luminance-scaled self, so the "unset" path was not an
         // identity and every layout got a dimmer border than the palette says.

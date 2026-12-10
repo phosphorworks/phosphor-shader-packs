@@ -15,7 +15,7 @@
 // crystalline Voronoi grain (its finer octaves drift on iTime; the dominant
 // one is static), the multiplicative vignette, and the rounded-corner SDF
 // clip. NOT unchanged: the original's flat tint is replaced by the turning
-// two-colour gradient, which is also what the no-backdrop fallback draws.
+// two-color gradient, which is also what the no-backdrop fallback draws.
 //
 // SHARED BACKDROP STAGES, in order: the blurred sample runs through
 // surfaceBackdropGrade (brightness, contrast, OKLab saturation, vibrancy)
@@ -35,14 +35,14 @@
 #include <surface_noise.glsl>
 #include <surface_color.glsl>
 
-// Animated two-colour gradient, ported from the shell's gradient.frag
+// Animated two-color gradient, ported from the shell's gradient.frag
 // computeGradient(): the direction turns continuously with time and the
-// gradient position drifts on two out-of-phase sines, so the colours sweep
+// gradient position drifts on two out-of-phase sines, so the colors sweep
 // across the pane rather than sitting still.
 //
 // THE ANGLE IS PANE-RELATIVE, not a screen angle, and that is the upstream
-// behaviour rather than a slip. `dir` is dotted against panelUv, which is
-// normalised per axis, so the iso-lines are x/W*cos(a) + y/H*sin(a) and the
+// behavior rather than a slip. `dir` is dotted against panelUv, which is
+// normalized per axis, so the iso-lines are x/W*cos(a) + y/H*sin(a) and the
 // device-px gradient direction is (cos(a)/W, sin(a)/H). On a 1600x400 pane a
 // declared 45 degrees renders at about 76. Left as the port has it, because a
 // pane-relative direction is a coherent meaning for the control (45 degrees is
@@ -58,8 +58,8 @@ vec3 gradientColor(vec2 panelUv) {
     // reachable. The second sine carries a +1.57 phase offset, so at speed 0 it
     // did not vanish with the first: it settled on sin(1.57) * 0.35, a constant
     // +0.35 bias that pushed the mix factor to [0.282, 1.0] at the default angle.
-    // The first colour never rendered and the trailing third of the pane was
-    // flat second colour. Every non-zero speed is byte-identical to before.
+    // The first color never rendered and the trailing third of the pane was
+    // flat second color. Every non-zero speed is byte-identical to before.
     if (speed > 0.0) {
         t += sin(iTime * speed * 2.7) * 0.55 + sin(iTime * speed * 1.7 + 1.57) * 0.35;
     }
@@ -103,7 +103,7 @@ vec4 pSurface(vec2 uv) {
     // grain off paid all of it to multiply the result by zero.
     // NOTE for the no-backdrop fallback below: gradientStrength controls the
     // slab's ALPHA there, not whether the gradient appears. So at its declared
-    // minimum of 0 the fallback still draws a full-saturation two-colour
+    // minimum of 0 the fallback still draws a full-saturation two-color
     // gradient, at 40% alpha, while the backdrop path at 0 shows no gradient at
     // all. That asymmetry is deliberate — the fallback has nothing else to
     // draw, and a fully transparent pane would communicate nothing — and the
@@ -112,10 +112,10 @@ vec4 pSurface(vec2 uv) {
     float variation = 0.0;
     if (p_grainAmount > 0.0) {
         // ASPECT-CORRECTED, because voronoi works on an isotropic unit lattice and
-        // fuv is frameUv, which normalises each axis SEPARATELY. Feeding it a
+        // fuv is frameUv, which normalizes each axis SEPARATELY. Feeding it a
         // scalar scale made the cell lattice inherit the pane's aspect, so on a
         // 1600x400 pane the "crystals" rendered as 4:1 ellipses, which no reading
-        // of "Density of the frost crystals" describes. The same normalisation also
+        // of "Density of the frost crystals" describes. The same normalization also
         // tied crystal SIZE to window size, so one setting looked different on
         // every window. Dividing BOTH axes by the SHORT side is what fixes that: the
         // cell then measures shortSide/grainScale device px whichever way the pane is

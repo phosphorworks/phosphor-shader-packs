@@ -63,7 +63,7 @@ void main() {
     // inverts the thinning into a stretch.
     float squash = clamp(p_squash, 0.0, 0.4);
 
-    // Card uv normalised to top-down on either KWin offscreen quad.
+    // Card uv normalized to top-down on either KWin offscreen quad.
 #ifdef PHOSPHOR_KWIN
     vec2 cuv = animationScreenUv(texCoord);
 #else
@@ -75,16 +75,16 @@ void main() {
 
     float tt = legProgress();
 
-    // Travel/perp basis from the leg's RIGID translation, not its centre
-    // delta: a window pinned at one edge and grown moves its centre by half
+    // Travel/perp basis from the leg's RIGID translation, not its center
+    // delta: a window pinned at one edge and grown moves its center by half
     // the size change while standing still. legDirection falls back to the
     // growth axis, so an anchored stretch still orients along the axis that
     // actually changed.
     vec2 dir = legDirection(iFromRect, iToRect);
     vec2 perp = vec2(-dir.y, dir.x);
 
-    // Endpoint centres: the spring below carries the card's centre from one
-    // to the other, which stays correct for a resize (the centre genuinely
+    // Endpoint centers: the spring below carries the card's center from one
+    // to the other, which stays correct for a resize (the center genuinely
     // does move when one edge is pinned) — it is only the DIRECTION and the
     // stagger that must not be read off that motion.
     vec2 fromC = iFromRect.xy + 0.5 * iFromRect.zw;
@@ -96,7 +96,7 @@ void main() {
     // strength the stagger makes parts of one window reach their final extent
     // at different times — a tear, not a stretch. Scale the stagger by the
     // travel share so a pure resize springs uniformly (the back-ease bounce
-    // and the perpendicular squash both survive, since they ride the centre).
+    // and the perpendicular squash both survive, since they ride the center).
     float spread = clamp(p_spread, 0.0, 0.8) * legTravelShare(iFromRect, iToRect);
 
     // Per-vertex staggered spring: leading edge (s = 1) starts at t = 0,
@@ -108,14 +108,14 @@ void main() {
     float localLin = clamp((tt - (1.0 - s) * spread) / denom, 0.0, 1.0);
     float e = backOut(localLin);
 
-    // Window centre rides the same spring (sampled at the mid stagger) so
+    // Window center rides the same spring (sampled at the mid stagger) so
     // the perpendicular squash thins around a consistent axis.
     float eC = backOut(clamp((tt - 0.5 * spread) / denom, 0.0, 1.0));
     vec2 centerPos = mix(fromC, toC, eC);
 
     // Per-vertex along-travel position (stretched), then thin perpendicular.
     // Split translation from extent (fold's guard, same hazard): the back-
-    // ease overshoot rides the per-vertex CENTRE translation (which is the
+    // ease overshoot rides the per-vertex CENTER translation (which is the
     // stagger stretch and the bounce), while the vertex's offset within the
     // rect interpolates on a clamped copy — an extrapolated extent factor
     // goes negative on an extreme shrink (destination span under ~12% of the

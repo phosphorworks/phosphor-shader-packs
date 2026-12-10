@@ -25,7 +25,7 @@
 //   • vnoise and voronoi floor() and add 1.0, so they collapse to a constant
 //     at |p| >= 2^24.
 //   • hexLocal is the only path that can leave its own cell range, because mod()
-//     is a cancelling subtraction quantised to ULP(uv), so it stair-steps and can
+//     is a canceling subtraction quantised to ULP(uv), so it stair-steps and can
 //     land outside [0, r). Not a NaN route: mod(x, r) with a finite x and a
 //     non-zero constant r is always finite. Keep its input bounded anyway.
 //   • Both integer hashes return exactly 0 at the EXACT ORIGIN, p == vec2(0),
@@ -136,7 +136,7 @@ float hashSin1(float n) {
 //
 // Returns the UN-weighted term. A pack over a premultiplied backdrop multiplies
 // by that alpha itself, which four of the five do and DUOTONE does not need to,
-// since it grains an un-premultiplied colour and re-premultiplies after. (blur
+// since it grains an un-premultiplied color and re-premultiplies after. (blur
 // weights by alpha like the other three; it moved into premultiplied space when
 // it adopted surfaceBackdropGrade, and says so at its own call.)
 float surfaceGrain(vec2 px, float strength) {

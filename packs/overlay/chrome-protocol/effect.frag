@@ -550,7 +550,7 @@ float sideUI(vec2 p) {
 
 // Combined overlay layout (mirrors original overlayUI positions).
 //
-// xScale contracts the X anchor distances toward the zone centre when the
+// xScale contracts the X anchor distances toward the zone center when the
 // caller's aspect-corrected unit space is narrower than the HUD was
 // designed for (~|x| up to 0.85). Without it, narrow / square zones lose
 // every mirrored anchor past ±zAspect/2 to the rounded-rect mask — see
@@ -915,7 +915,7 @@ vec4 pImage(vec2 fragCoord) {
         if (rect.z <= 0.0 || rect.w <= 0.0) continue;
         // Track the distance RELATIVE to each zone's own reach, so a zone with
         // an unusually wide border widens the pre-pass bound rather than being
-        // clipped by a bound sized for its neighbours.
+        // clipped by a bound sized for its neighbors.
         minDist = min(minDist, zoneSdf(fragCoord, rect, zoneParams[i].x).d - zoneOuterReach(zoneParams[i].y));
     }
     // minDist is now signed against each zone's own reach, so a negative value

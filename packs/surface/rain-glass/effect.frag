@@ -10,7 +10,7 @@
 // Rain-on-glass pack, main pass: the Kawase-blurred backdrop (iChannel6)
 // as fog, with procedural rain droplets running down the pane. Two moving
 // droplet layers at different scales plus one static bead layer; each
-// droplet contributes a local offset vector (pointing at its centre) that
+// droplet contributes a local offset vector (pointing at its center) that
 // refracts the fogged scene, and a small top-light highlight sells the
 // lens. Falling drops wiggle side to side and leave a fading trail of
 // beads above them, the classic filmed-window look. All motion is
@@ -50,7 +50,7 @@ const vec2 kRainCellDim = vec2(1.0, 2.5);
 
 // One layer of falling droplets on a tall cell grid. `st` is glass-space
 // (device px / cell size, y down). Returns (offset.xy, wetness): offset
-// points from the fragment toward the droplet centre (in st units),
+// points from the fragment toward the droplet center (in st units),
 // wetness masks where glass is wet (droplet body or trail beads).
 //
 // The drop's position is a function of TIME, not of the cell coordinate:
@@ -66,13 +66,13 @@ vec3 dropLayer(vec2 st, float t) {
     vec2 f = fract(grid); // 0..1 in-cell, y = 0 at the top
     vec3 n = hash23(id);
 
-    // Per-cell fall cycle: phase-shifted so neighbours never sync. Judder
+    // Per-cell fall cycle: phase-shifted so neighbors never sync. Judder
     // (small stick-slip along the run) sells surface tension.
     float ti = fract(t + n.z);
     float fall = ti + 0.06 * sin(ti * 34.0 + n.y * TAU) * ti * (1.0 - ti);
     float dropY = mix(0.06, 0.94, clamp(fall, 0.0, 1.0));
 
-    // X: parked off-centre per cell, wiggling as the drop falls.
+    // X: parked off-center per cell, wiggling as the drop falls.
     float x = 0.5 + (n.x - 0.5) * 0.5 + sin(fall * TAU * 2.0 + n.y * TAU) * 0.08;
 
     // Droplet body — distances back in st units so drops stay round.
@@ -89,7 +89,7 @@ vec3 dropLayer(vec2 st, float t) {
     float above = step(f.y, dropY) * smoothstep(dropY - 0.55, dropY, f.y);
     float trail = beads * above * (1.0 - 0.5 * fall);
 
-    vec2 offset = -toDrop * drop; // refract toward the droplet centre
+    vec2 offset = -toDrop * drop; // refract toward the droplet center
     return vec3(offset, clamp(drop + trail * 0.6, 0.0, 1.0));
 }
 
@@ -173,7 +173,7 @@ vec4 pSurface(vec2 uv) {
     vec4 pane;
     if (uHasBackdrop >= 0.5) {
         // Fog everywhere; droplets refract the fogged scene toward their
-        // centres (the blurred buffer keeps the lensed image soft and cheap).
+        // centers (the blurred buffer keeps the lensed image soft and cheap).
         // refraction 40 = the geometric offset as-is; other values scale it.
         vec2 bent = uv + pxToUv(offsetPx * (p_refraction / 40.0));
         // Clamped to the canvas, or folded back inside the frame when the
@@ -182,7 +182,7 @@ vec4 pSurface(vec2 uv) {
         vec4 fog = surfaceBackdropGrade(surfaceBlurTexel(sampleUv), p_brightness, p_contrast, p_saturation,
                                         p_vibrancy, p_vibrancyDarkness);
         // Top-light: a small highlight on each droplet's upper edge (the
-        // offset points down toward the centre there, so +y in px space).
+        // offset points down toward the center there, so +y in px space).
         // Focus-dimmed to the family's shared 0.55 floor, like every other lit
         // pack: this highlight and rippled-glass's glint were the two that
         // ignored focus while the glass pack beside them dimmed.

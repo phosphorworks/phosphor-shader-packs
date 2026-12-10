@@ -170,7 +170,7 @@ vec4 pSurface(vec2 uv) {
             glint = pow(facing * min(slope, 1.0), 2.0) * clamp(p_highlightStrength, 0.0, 1.0) * focusDim(0.55);
         }
 
-        // Colour grade on the refracted sample, THEN the glint, then the tint,
+        // Color grade on the refracted sample, THEN the glint, then the tint,
         // then a driver-stable grain (the blur pack's pass order for the last
         // three).
         //

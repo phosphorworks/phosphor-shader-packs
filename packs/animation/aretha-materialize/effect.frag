@@ -3,12 +3,12 @@
 //
 // Aretha Materialize — cyberpunk hex-grid window transition matching the
 // data/overlays/aretha-shell aesthetic (Ghost-in-the-Shell hex grid + cyan /
-// teal / pink data glitch). The window materialises hexagon-by-hexagon along
+// teal / pink data glitch). The window materializes hexagon-by-hexagon along
 // a diagonal data sweep: ahead of the sweep the surface is dissolved into
 // flickering hex cells with chromatic-aberration glitch behind a bright cyan
 // leading edge; behind it the surface resolves cleanly. Symmetric — the
 // runtime flips iTime on the close leg, so open builds the window up and
-// close tears it down through the same materialise pass.
+// close tears it down through the same materialize pass.
 //
 // Output is premultiplied alpha (matches the glitch transition's contract):
 // the runtime hands pTransition's return value straight to the compositor
@@ -26,7 +26,7 @@ vec4 pTransition(vec2 uv, float t)
     // Presence of the window. iTime is per-leg [0,1] progress; use it
     // directly (not legProgress) so the effect is symmetric — the runtime
     // runs iTime 1->0 on the close leg, tearing the window down through the
-    // same materialise pass that built it up on open.
+    // same materialize pass that built it up on open.
     float presence = clamp(iTime, 0.0, 1.0);
 
     // Endpoint early-outs (mirror glitch): fully gone draws nothing; fully
@@ -44,7 +44,7 @@ vec4 pTransition(vec2 uv, float t)
     float d       = hexDist(hex);
     // Hash the cell's own center. A floor() of the center over the row pitch
     // collapses each base-lattice hex and its offset-lattice diagonal
-    // neighbour onto one id, so adjacent pairs would pop and stutter in
+    // neighbor onto one id, so adjacent pairs would pop and stutter in
     // lockstep; the raw center is unique per hex.
     vec2 cellId   = scaled - hex;
     float cellRand = hash12(cellId + iLegSeed * 1000.0);
@@ -63,7 +63,7 @@ vec4 pTransition(vec2 uv, float t)
     // reveal: 0 ahead of the sweep (dissolved) .. 1 behind it (resolved).
     float reveal = smoothstep(threshold - band, threshold + band, p);
 
-    // Proximity to the materialising front (1 = on the leading edge).
+    // Proximity to the materializing front (1 = on the leading edge).
     float edge = clamp(1.0 - abs((p - threshold) / band), 0.0, 1.0);
 
     // Per-cell flicker on the front: cells stutter as they snap in. Driven by
@@ -86,7 +86,7 @@ vec4 pTransition(vec2 uv, float t)
 
     float a;
     vec3 surf;  // un-premultiplied window color
-    // Off the materialising front the per-channel shift collapses to zero, so
+    // Off the materializing front the per-channel shift collapses to zero, so
     // all three taps resolve to the same UV. Skip the redundant three-tap (and
     // the two divides) on those fragments — the vast majority every frame —
     // and take a single sample, mirroring the glitch transition's early-out.
@@ -117,7 +117,7 @@ vec4 pTransition(vec2 uv, float t)
     vec3 color  = surf * surfA;
 
     // ── Aretha hex-circuit leading edge: cyan hexagon outlines glow on cells
-    // currently materialising (the front), fading as they resolve. Cells with
+    // currently materializing (the front), fading as they resolve. Cells with
     // a high hash flash pink for the GitS "data corruption" feel. ──
     vec3 cyan = length(p_colorEdge.rgb) > 0.01 ? p_colorEdge.rgb : vec3(0.333, 0.667, 1.000);
     vec3 pink = length(p_colorGlitch.rgb) > 0.01 ? p_colorGlitch.rgb : vec3(1.000, 0.333, 0.498);

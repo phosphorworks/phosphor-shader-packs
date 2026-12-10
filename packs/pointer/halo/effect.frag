@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Halo pointer shader — a gaussian glow centred on the pointer. Speed
+// Halo pointer shader — a gaussian glow centered on the pointer. Speed
 // lifts the brightness through `speedGain`; idle time first settles the
 // glow to `idleDim` with a gentle breath, then fades it to nothing by
 // kIdleSeconds so the pass can go quiet.
 //
-// A press adds a second, softer swell centred on the press point: it grows
+// A press adds a second, softer swell centered on the press point: it grows
 // and settles rather than expanding as a ring, which is click-ripple's job.
 // The swell carries its own envelope so it still reads when the pointer is
 // resting and the idle fade has already taken the base glow down. It is gone
@@ -17,10 +17,10 @@
 // pointer is really moving.
 // It stacks with `speedGain` rather than duplicating it: the gate decides
 // whether the glow is there, speedGain decides how bright it is once it is.
-// At the default 0 there is no threshold, which is the behaviour the pack
+// At the default 0 there is no threshold, which is the behavior the pack
 // shipped with. The press swell is deliberately outside the gate, so a click
 // still answers when the pointer is sitting still. There is no `smoothing`
-// here: this pack is a glow centred on the pointer, not a path trace, so
+// here: this pack is a glow centered on the pointer, not a path trace, so
 // there is no curve for smoothing to act on.
 
 // How long the glow lingers after the pointer stops. Inside the metadata
@@ -50,7 +50,7 @@ vec4 pPointer(vec2 uv) {
 
     float alpha = 0.0;
 
-    // Base glow, centred on the pointer.
+    // Base glow, centered on the pointer.
     float d = length(px - iMouse.xy);
     if (d <= radius) {
         // Gaussian body that reaches zero exactly at the radius, so the pack
@@ -78,7 +78,7 @@ vec4 pPointer(vec2 uv) {
         alpha += body * intensity * gain * level * out_ * gate;
     }
 
-    // Press swell, centred on the press point and cut at the same radius.
+    // Press swell, centered on the press point and cut at the same radius.
     float sincePress = pointerSincePress();
     if (p_clickSwell > 0.0 && uPointerPress.w > 0.5 && sincePress < kSwellSeconds) {
         float dp = length(px - uPointerPress.xy);

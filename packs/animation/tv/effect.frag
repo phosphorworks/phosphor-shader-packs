@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // TV Effect — old-CRT power-off. The window squashes vertically
-// toward its centre line, then collapses horizontally toward a
+// toward its center line, then collapses horizontally toward a
 // point, then a brief white-flash fade completes the transition.
 // Visually inspired by Burn-My-Windows (tv.frag, Simon Schneegans),
 // written natively against our `iTime`/`uTexture0` contract.
@@ -22,9 +22,9 @@
 // • TB stage (0 → 0.7 of prog): the window collapses from top and
 //   bottom edges toward a horizontal mid-line.
 // • LR stage (0.6 → 1.0 of prog): the line collapses from left
-//   and right edges toward the centre point.
-// • Final fade (last 10% of prog): the centre point fades to
-//   transparent through the flash colour.
+//   and right edges toward the center point.
+// • Final fade (last 10% of prog): the center point fades to
+//   transparent through the flash color.
 //
 // The vertical squash also scales texture lookup so the visible
 // content compresses into the line — sampled UV outside [0,1]
@@ -32,7 +32,7 @@
 
 // metadata.json: color → customColors[0] (p_flashColor — alpha is the
 // tint-mix gate so the user can dial in a fully transparent flash to
-// disable the colour wash entirely).
+// disable the color wash entirely).
 
 const float BLUR_WIDTH = 0.01;
 const float TB_TIME    = 0.7;
@@ -49,7 +49,7 @@ vec4 pTransition(vec2 uv, float t)
     float visibility = clamp(t, 0.0, 1.0);
     float prog       = easeOutQuad(1.0 - visibility);
 
-    // Vertical squash: window content scales down toward a centre
+    // Vertical squash: window content scales down toward a center
     // line at uv.y=0.5. At prog=1 the texture lookup spans 2x the
     // window height, so the top/bottom halves sample off-window
     // (forced transparent below).
@@ -64,11 +64,11 @@ vec4 pTransition(vec2 uv, float t)
     float lrProg = smoothstep(0.0, 1.0, clamp((prog - LR_DELAY) / LR_TIME, 0.0, 1.0));
     float ffProg = smoothstep(0.0, 1.0, clamp((prog - 1.0 + FF_TIME) / FF_TIME, 0.0, 1.0));
 
-    // Top-centre-bottom gradient: 0 at edges, 1 at middle.
+    // Top-center-bottom gradient: 0 at edges, 1 at middle.
     float tb = coords.y * 2.0;
     tb       = tb < 1.0 ? tb : 2.0 - tb;
 
-    // Left-centre-right gradient: 0 at edges, 1 at middle.
+    // Left-center-right gradient: 0 at edges, 1 at middle.
     float lr = coords.x * 2.0;
     lr       = lr < 1.0 ? lr : 2.0 - lr;
 
@@ -86,10 +86,10 @@ vec4 pTransition(vec2 uv, float t)
     float onScreen = inside.x * inside.y;
     vec4 sampled   = surfaceColor(coords) * onScreen;
 
-    // Tint toward the flash colour as the collapse progresses.
-    // sampled is pre-multiplied; multiplying the flash colour by
+    // Tint toward the flash color as the collapse progresses.
+    // sampled is pre-multiplied; multiplying the flash color by
     // sampled.a keeps the tint pre-multiplied-correct so transparent
-    // window regions don't acquire a flash-colour halo.
+    // window regions don't acquire a flash-color halo.
     vec4 flash    = p_flashColor;
     float tintMix = flash.a * smoothstep(0.0, 1.0, prog);
     sampled.rgb   = mix(sampled.rgb, flash.rgb * sampled.a, tintMix);

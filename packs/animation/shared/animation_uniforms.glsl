@@ -31,7 +31,7 @@
 // use it directly. The vertex stage is what guarantees that: the
 // daemon's Qt-RHI quad emits texCoord Y-down already and passes it
 // through (`vTexCoord = texCoord`); KWin 6.7 supplies bottom-up texcoords
-// and KWin 6.8 supplies top-down texcoords. `animationScreenUv()` normalises
+// and KWin 6.8 supplies top-down texcoords. `animationScreenUv()` normalizes
 // either input. `gl_Position`
 // also differs only in WHICH matrix: the kwin path multiplies `position` by
 // `modelViewProjectionMatrix`, the daemon by `qt_Matrix`. Neither emits
@@ -126,7 +126,7 @@ uniform vec4 customColors[16];
 // pads to 16 bytes per element), so a shared helper must read `.xy` rather
 // than assume either spelling. Adding a
 // default-block declaration would compile and silently read ZERO at runtime
-// (GL zero-initialises default-block uniforms, as this file says at the top
+// (GL zero-initializes default-block uniforms, as this file says at the top
 // and pointer_uniforms.glsl repeats) — better to surface the gap as a
 // compile error if a future shader
 // reaches for it on the kwin path. (The UBO branch keeps the field for
@@ -203,7 +203,7 @@ uniform vec2 iAnchorSize;
 //   vec2 anchorTopLeftUv = iAnchorPosInFbo / iResolution;
 //   vec2 anchorSizeUv    = iAnchorSize    / iResolution;
 //   vec2 anchorUv        = (vTexCoord - anchorTopLeftUv) / anchorSizeUv;
-// This generalises the previous `customParams[7].x` ring-padding remap
+// This generalizes the previous `customParams[7].x` ring-padding remap
 // (morph, broken-glass) and the surface-extent vertex remap (fly-in)
 // onto one contract that works for any FBO size the runtime allocates.
 // On the kwin-effect path the value is the captured window's offset
@@ -228,7 +228,7 @@ uniform vec2 iAnchorPosInFbo;
 // And "1.0 for windows with no matching rule" understates how often it is 1.0.
 // The effect pushes a non-1.0 value ONLY on the bare-uTexture0 fallback of an
 // opacity-baking chain. Everywhere else it is 1.0 outright: an undecorated
-// window, a custom chain (which never honours the setting), and — the case
+// window, a custom chain (which never honors the setting), and — the case
 // worth naming — a window whose chain DID composite a surface layer, because
 // the plain opacity-tint layer already folded the opacity into its pack param
 // and the composite the transition samples carries the dim baked in. Applying
@@ -263,7 +263,7 @@ uniform float iWindowOpacity;
 // `AnimationUniformExtension`. Both stamp the value before
 // the first painted frame, so a fragment never sees the GL default
 // `vec4(0)` — `surfaceColor` would otherwise sample the corner texel
-// for every pixel and flash a one-frame solid colour.
+// for every pixel and flash a one-frame solid color.
 uniform vec4 iAnchorRectInTexture;
 
 // uTexture0 — redirected window content (the surface the shader is
@@ -366,7 +366,7 @@ layout(std140, binding = 0) uniform AnimationUniforms {
     int _appField1;              // offset 92  — consumer escape-hatch int (daemon-only)
     vec4 iMouse;                 // offset 96  — cursor position in shader-local pixels
                                  //              (.xy = position, (-1,-1) when off-region;
-                                 //              .zw = kwin-path position normalised to the
+                                 //              .zw = kwin-path position normalized to the
                                  //              frame size, negative under the same
                                  //              off-region sentinel — see kIMouse in
                                  //              AnimationShaderContract.h)
@@ -625,7 +625,7 @@ vec4 surfaceColor(vec2 uv) {
 // transparent edge texel (clamp-to-edge), so that half costs nothing;
 // the under-widened side clips the outermost few px of shadow. An earlier
 // form differenced it against `iAnchorRectInTexture` so the shadow inset
-// common to both cancelled, leaving the chain padding alone. That under-
+// common to both canceled, leaving the chain padding alone. That under-
 // widened the mask to frame + padding while the canvas (and every pack
 // drawing into it) runs to expanded + padding. The gap is the shadow
 // inset, which is a few px on an app window and a wide band on a Plasma
@@ -675,7 +675,7 @@ vec2 surfacePadRel() {
 // The fragment-only home already exists: `boundaryMaskAA(uv, pad)` in
 // shared/noise.glsl, which no vertex shader includes. bounce and fly-in use
 // it. It differs from the inline form only in where the AA band sits — it
-// centres the band on the geometric edge, the inline form biases it inside —
+// centers the band on the geometric edge, the inline form biases it inside —
 // so packs that gate on `mask <= 0.0` would drop a slightly different set of
 // fragments if migrated. Migrate deliberately, not mechanically.
 
@@ -716,11 +716,11 @@ float legProgress() {
 // which way the window actually went, and how much of the leg was motion
 // at all.
 //
-// Centre-to-centre delta answers NEITHER. A window pinned at one edge and
+// Center-to-center delta answers NEITHER. A window pinned at one edge and
 // grown across the strip (the scrolling width/height cycles, a zone-span
-// widen, an unmaximize back to a shared edge) moves its centre by half the
+// widen, an unmaximize back to a shared edge) moves its center by half the
 // size change while the window itself is anchored — so a pack that reads
-// the centre delta as travel applies a full-strength trail, lane stagger or
+// the center delta as travel applies a full-strength trail, lane stagger or
 // crease pattern to what is really a stretch, and the window tears into
 // parts that settle at different times. Only `window-morph` escaped that,
 // because it morphs in the fragment and never asks which way the leg went.
@@ -728,7 +728,7 @@ float legProgress() {
 // The RIGID part of a leg: the displacement both edges of the rect share on
 // each axis. Edges moving the same way carry a common translation of the
 // smaller magnitude; edges moving apart (or one held still) are the window
-// resizing, not travelling, and contribute nothing.
+// resizing, not traveling, and contribute nothing.
 //
 // Pinned left edge, width +640  → (0, 0)      pure resize
 // Whole rect slid right by 640  → (640, 0)    pure move
@@ -739,7 +739,7 @@ vec2 legTranslation(vec4 fromRect, vec4 toRect) {
     // step() is 1 where the two deltas agree in sign. A zero delta lands on
     // the 1 side, which is harmless because a zero far delta is zeroed by
     // the min() and a zero near delta by sign(nearEdge) — a held edge means
-    // the window is not rigidly travelling on that axis.
+    // the window is not rigidly traveling on that axis.
     vec2 sameWay = step(vec2(0.0), nearEdge * farEdge);
     return sameWay * sign(nearEdge) * min(abs(nearEdge), abs(farEdge));
 }
@@ -764,7 +764,7 @@ float legTravelShare(vec4 fromRect, vec4 toRect) {
 }
 
 // The leg's axis, as a unit vector. The rigid translation names it when the
-// window travelled; failing that the growth axis does, so an anchored
+// window traveled; failing that the growth axis does, so an anchored
 // stretch still orients along the axis that actually changed rather than a
 // fabricated default. On that fallback the direction is a function of the
 // SIZE DELTA alone and knows nothing about which edge was held, so its sign
@@ -788,7 +788,7 @@ vec2 legDirection(vec4 fromRect, vec4 toRect) {
 }
 
 // ─── Small shared helpers ──────────────────────────────────────────────
-// Premultiply a straight-alpha colour (scale rgb by alpha). Many shaders
+// Premultiply a straight-alpha color (scale rgb by alpha). Many shaders
 // build a straight-alpha result and premultiply once at output for the
 // premultiplied-alpha blend pipeline; this is that final step by name.
 vec4 premultiply(vec4 c) {
@@ -802,7 +802,7 @@ vec2 resolutionSafe() {
     return max(iResolution, vec2(1.0));
 }
 
-// ─── Final-colour hook (HDR colour management) ─────────────────────────
+// ─── Final-color hook (HDR color management) ─────────────────────────
 // Every final `fragColor` write in the animation pipeline routes through
 // `PHOSPHOR_FINALIZE_COLOR(...)`: the entry scaffold's generated main()s
 // (animationshaderregistry.cpp) and bmw_compat's `setOutputColor()`. The
@@ -817,7 +817,7 @@ vec2 resolutionSafe() {
 // conversion), so without the override HDR outputs render every window
 // animation dim and desaturated.
 //
-// Everything else keeps identity: the daemon RHI runtime (Qt colour-
+// Everything else keeps identity: the daemon RHI runtime (Qt color-
 // manages the scene graph output), shadervalidate, the bake tests, and
 // the two screen-level passes — desktop-switch and the scrolling strip.
 // Both capture into FBOs that inherit the output's colorDescription, so

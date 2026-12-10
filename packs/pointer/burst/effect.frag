@@ -16,7 +16,7 @@
 // from iTime, so one click throws the same spray for the whole of its life
 // instead of boiling from frame to frame.
 //
-// Coloured per button, following the Click Ripple convention. Layer "below",
+// Colored per button, following the Click Ripple convention. Layer "below",
 // like every pack here except Click Ripple: the spray reads fine under the
 // cursor, and staying below keeps the pointer on the hardware plane.
 //

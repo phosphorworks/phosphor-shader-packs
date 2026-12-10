@@ -131,7 +131,7 @@ uniform vec4 uPointerState;
 // is where the sprite is drawn. (0,0,0,0) when unknown.
 uniform vec4 uCursorRect;
 
-// .x = 1.0 when uCursorSprite is bound (metadata `needsCursor` honoured),
+// .x = 1.0 when uCursorSprite is bound (metadata `needsCursor` honored),
 // else 0.0.
 // .y = this pack's resolved reach in DEVICE px — the radius the host inflates
 //      the damage rect by around every live sample. Read it through
@@ -176,7 +176,7 @@ layout(std140, binding = 0) uniform PointerUniforms {
     vec4 iMouse;                 // offset 96  (16)  — pointer .xy canvas px, .zw normalized
     vec4 iDate;                  // offset 112 (16)  — year, month, day, seconds-since-midnight
     vec4 customParams[8];        // offset 128 (128) — scalar parameter slots
-    vec4 customColors[16];       // offset 256 (256) — colour parameter slots
+    vec4 customColors[16];       // offset 256 (256) — color parameter slots
     vec4 iChannelResolution[4];  // offset 512 (64)  — multipass buffer sizes (.xy)
     int iAudioSpectrumSize;      // offset 576 (4)   — base member, always 0 here
     int iFlipBufferY;            // offset 580 (4)   — base member, always 1
@@ -214,11 +214,11 @@ layout(binding = 14) uniform sampler2D uTexture3;
 
 #endif // PHOSPHOR_KWIN
 
-// ─── Final-colour hook (HDR colour management) ─────────────────────────
+// ─── Final-color hook (HDR color management) ─────────────────────────
 // The generated entry main() routes its fragColor write through
 // PHOSPHOR_FINALIZE_COLOR(...). The guarded default below is identity, which is
 // right for the preview and for every buffer stage (an intermediate target
-// stays in the pack's own colour space).
+// stays in the pack's own color space).
 //
 // The compositor's MAIN pass overrides it before this header is included:
 // pointerdecorationshader.cpp splices KWin's colormanagement.glsl plus

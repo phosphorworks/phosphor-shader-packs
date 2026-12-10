@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Audio border surface shader — a rounded border whose colour and brightness
+// Audio border surface shader — a rounded border whose color and brightness
 // pulse with the CAVA audio spectrum. The base look is the plain border (focus-
-// mixed active/inactive colour); the bass energy pushes the band toward a pulse
-// colour and lifts its alpha on each beat, gated so a weak signal doesn't jitter.
+// mixed active/inactive color); the bass energy pushes the band toward a pulse
+// color and lifts its alpha on each beat, gated so a weak signal doesn't jitter.
 //
 // Audio reaches this pack on both runtimes when the audio visualizer is
 // enabled: the daemon feeds the spectrum to its OSD / popup surfaces, and the
@@ -28,7 +28,7 @@ vec4 pSurface(vec2 uv) {
     BorderBand bb =
         standardBorderBandSplit(surfacePixel(uv), p_borderWidth, p_cornerRadius, bottomRadius, p_edgeSoftness);
 
-    // Base focus-mixed border colour, then react to the bass. getBassSoft() is
+    // Base focus-mixed border color, then react to the bass. getBassSoft() is
     // 0 when the audio visualizer is off, so the reactive terms vanish and this
     // reduces to the plain border.
     vec4 base = mix(p_inactiveColor, p_activeColor, clamp(uSurfaceFocused, 0.0, 1.0));
@@ -39,8 +39,8 @@ vec4 pSurface(vec2 uv) {
     // NO second focus cue. The mix above is already the focus cue, the same
     // one the plain Border pack applies and never follows with an alpha dim.
     // Applying focusDim here as well rendered an unfocused Audio Border at 55%
-    // of the alpha its own "Border colour when the window is unfocused"
+    // of the alpha its own "Border color when the window is unfocused"
     // parameter asks for, so it read as materially more transparent than every
-    // other pack in the border family at identical colours.
+    // other pack in the border family at identical colors.
     return borderComposite(tex, band, bb.edge, bb.insideMask);
 }

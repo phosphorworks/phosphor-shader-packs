@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Prism pointer shader — a stroke of light whose colours separate with
+// Prism pointer shader — a stroke of light whose colors separate with
 // speed. Sibling of Phosphor Trail: the same constant-width tube and age
 // fade, with the spectrum read across the width instead of held flat.
 //
-// THE IDEA. Colour is read ACROSS THE WIDTH of the stroke, not along its
+// THE IDEA. Color is read ACROSS THE WIDTH of the stroke, not along its
 // length and not over time. One edge of the stroke is cyan, the other is
 // rose, and the brand spectrum runs between them through a white filament in
-// the middle. How far apart the colours sit is driven by pointer speed: as
+// the middle. How far apart the colors sit is driven by pointer speed: as
 // the hand slows the spectrum draws back together and the stroke goes white,
 // and at speed it opens into the full ramp. It is the hand SLOWING that
 // closes it, not the hand stopping: the filtered speed is measured over the
@@ -19,7 +19,7 @@
 //
 // The stroke's silhouette is a constant-width tube that dims with age, the
 // same silhouette Phosphor Trail owns and the thing that keeps it clear of
-// the comet. Only the colour behaviour is new.
+// the comet. Only the color behavior is new.
 //
 // SIGNED OFFSET. The split needs to know WHICH SIDE of the stroke a fragment
 // is on, so this pack computes the perpendicular offset itself rather than
@@ -87,11 +87,11 @@ vec4 pPointer(vec2 uv) {
     // edge for the whole fade rather than crisping up as it dies.
     // Never wider than the half-width it feathers: past that the smoothstep's
     // inner edge goes negative and the core stops reaching full alpha even at
-    // the centre of the stroke, so the thinnest settings come out washed out
+    // the center of the stroke, so the thinnest settings come out washed out
     // rather than thin. Only binds below about two logical px of width.
     float feather = min(0.75 + 1.6 * smoothstep(0.0, 1200.0 * scale, pointerFilteredSpeed()), halfWidth);
 
-    // How far apart the colours sit, 0 (one white filament) to 1 (full ramp
+    // How far apart the colors sit, 0 (one white filament) to 1 (full ramp
     // edge to edge). Driven by the FILTERED speed for the reason the gate is:
     // the per-sample figure swings hard frame to frame and the spectrum would
     // breathe in and out while the hand moved evenly.
@@ -108,7 +108,7 @@ vec4 pPointer(vec2 uv) {
 
     // The dispersion actually applied. The 0.06 floor keeps the ramp from
     // collapsing exactly onto its own middle at a standstill, which would
-    // leave the side coordinate meaningless. It no longer shows as colour at
+    // leave the side coordinate meaningless. It no longer shows as color at
     // the edges: the same factor now drives the white collapse further down,
     // so a slow drag reads as the white filament the description promises.
     // The parameter at 0 still removes the split entirely.
@@ -157,7 +157,7 @@ vec4 pPointer(vec2 uv) {
             // segment at age zero would hold a full-brightness dot at the rest
             // point where the compositor lets it age out. Tested on the raw
             // samples, since the smoothing kernel pulls the pair's endpoints
-            // apart toward the neighbour beyond.
+            // apart toward the neighbor beyond.
             pointerCurveAdvance(i + 3, live, p_smoothing);
             continue;
         }
@@ -184,11 +184,11 @@ vec4 pPointer(vec2 uv) {
         vec2 ahead = pointerCurvePoint(s0, s1, s2, s3, min(t + 0.05, 1.0));
         vec2 seg = ahead - here;
         vec2 rel = px - here;
-        // The 2D cross product, normalised by the tangent length so it is a
+        // The 2D cross product, normalized by the tangent length so it is a
         // signed DISTANCE rather than an area, which is what the spectrum
         // coordinate wants. A degenerate tangent (t already at the span's end
         // on a span whose ends coincide) falls back to no side, which reads as
-        // the middle of the ramp rather than as an edge colour.
+        // the middle of the ramp rather than as an edge color.
         float tangentLen = length(seg);
         float side = tangentLen > 1e-4 ? (seg.x * rel.y - seg.y * rel.x) / tangentLen : 0.0;
         float age = clamp(mix(a.z, b.z, t) / lifetime, 0.0, 1.0);
@@ -224,7 +224,7 @@ vec4 pPointer(vec2 uv) {
     // squeezed toward the middle as the dispersion closes. The stroke's own
     // half-width is the reference, not the bloom's, so the ramp reaches both
     // ends inside the solid part of the stroke and the bloom carries the end
-    // colours outward.
+    // colors outward.
     float sideNorm = clamp(bestSide / max(halfWidth, 1e-4), -1.0, 1.0);
     float ramp = clamp(0.5 + 0.5 * sideNorm * disp, 0.0, 1.0);
     // A slow drift along the length so a long stroke is not one flat ramp.
@@ -234,10 +234,10 @@ vec4 pPointer(vec2 uv) {
     vec3 rgb = phosphorGradient(clamp(ramp * 0.9 + 0.1 * bestAge, 0.0, 1.0));
     // As the split closes, the ramp collapses onto its own middle, which is
     // mid-spectrum violet rather than white. The stroke is only the single
-    // white filament the description promises if the COLOUR collapses with
+    // white filament the description promises if the COLOR collapses with
     // it, so fold the same factor through here.
     rgb = mix(vec3(1.0), rgb, clamp(disp / max(clamp(p_dispersion, 0.0, 1.0), 1e-4), 0.0, 1.0));
-    // The filament is white where the colours have not separated, and the
+    // The filament is white where the colors have not separated, and the
     // press flare drives it whiter still.
     rgb = mix(rgb, vec3(1.0), clamp(hot * (0.9 - 0.35 * disp) + 0.5 * flare, 0.0, 1.0));
 

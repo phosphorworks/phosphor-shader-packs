@@ -66,7 +66,7 @@ const float kSurfaceGaussW4 = 0.016216;
 // differently, and both are right for what they hold: the compositor clamps
 // into the captured rect, because it has no scene data outside it, while the
 // daemon lets the sampler's clamp-to-edge handle it, because its backdrop is
-// the whole desktop wallpaper and the neighbouring pixels are real.
+// the whole desktop wallpaper and the neighboring pixels are real.
 vec4 surfaceGaussianBackdropH(vec2 uv) {
     float radiusPx = max(customParams[0].x * uSurfaceScale, 1.0);
     vec2 stepUv = vec2(radiusPx / (4.0 * max(uSurfaceSize.x, 1.0)), 0.0);
@@ -112,7 +112,7 @@ vec4 surfaceGaussianBackdropH(vec2 uv) {
 // allocation.
 // So a big radius on a small surface smears the edge texel rather than
 // blurring, identically on both hosts at the default wrap. Do NOT "fix" that
-// by clamping uv here; that changes the Gaussian's edge behaviour everywhere.
+// by clamping uv here; that changes the Gaussian's edge behavior everywhere.
 vec4 surfaceGaussianChannelV(vec2 uv) {
     float radiusPx = max(customParams[0].x * uSurfaceScale, 1.0);
     vec2 stepUv = vec2(0.0, radiusPx / (4.0 * max(uSurfaceSize.y, 1.0)));
@@ -276,7 +276,7 @@ float surfaceKawaseOffset(int depth) {
 }
 
 // The DOWN kernel itself, over texels the caller has already fetched: the
-// centre weighted 4 plus the four diagonals, over 8.
+// center weighted 4 plus the four diagonals, over 8.
 //
 // Split out because the two DOWN passes below cannot share a fetch. One reads a
 // sampler2D and one reads the backdrop through backdropTexel(), and GLSL has no

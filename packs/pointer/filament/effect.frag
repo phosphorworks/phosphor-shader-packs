@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Filament pointer shader — Phosphor Trail's tube with current running
-// through it: bright nodes travelling toward the pointer, faster as the hand
+// through it: bright nodes traveling toward the pointer, faster as the hand
 // moves faster. Same silhouette, motion along the length instead of only a
 // fade.
 //
 // THE IDEA. The tube keeps the constant width Phosphor Trail owns (the age
 // fade is filament's own, and is shallower, because the train already gives
-// the stroke motion) and gains motion ALONG ITS LENGTH: bright nodes travelling
+// the stroke motion) and gains motion ALONG ITS LENGTH: bright nodes traveling
 // toward the pointer, faster as the hand moves faster. A stroke that carries
 // current reads as live; a stroke that only dims reads as a smear. The
 // silhouette is unchanged, so the pack still sits clearly apart from the
@@ -91,11 +91,11 @@ vec4 pPointer(vec2 uv) {
     // edge for the whole fade rather than crisping up as it dies.
     // Never wider than the half-width it feathers: past that the smoothstep's
     // inner edge goes negative and the core stops reaching full alpha even at
-    // the centre of the stroke, so the thinnest settings come out washed out
+    // the center of the stroke, so the thinnest settings come out washed out
     // rather than thin. Only binds below about two logical px of width.
     float feather = min(0.75 + 1.6 * smoothstep(0.0, 1200.0 * scale, pointerFilteredSpeed()), halfWidth);
 
-    // The travelling phase, at a rate that does not move: see FLOW SPEED
+    // The traveling phase, at a rate that does not move: see FLOW SPEED
     // above. A sweep races because the path it is painted along is longer,
     // not because this number grows.
     float flowRate = max(p_flow, 0.0);
@@ -113,7 +113,7 @@ vec4 pPointer(vec2 uv) {
     }
     const float kPacketBand = 0.11;
 
-    // Colour walk. Ping-pong rather than wrap: the brand gradient runs cyan to
+    // Color walk. Ping-pong rather than wrap: the brand gradient runs cyan to
     // rose with no return leg, so a plain fract() would take the whole tube
     // from rose back to cyan in a single frame once per cycle.
     float cycle = max(p_colorCycle, 0.0);

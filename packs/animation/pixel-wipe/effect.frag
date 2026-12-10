@@ -64,7 +64,7 @@ vec4 pTransition(vec2 uv, float t)
     vec2 pixelGrid  = vec2(pixelSize) / resolutionSafe();
     vec2 cellUV     = uv - mod(uv, pixelGrid) + pixelGrid * 0.5;
     // boundaryMask (see noise.glsl) crops the right/bottom-edge cell
-    // whose centre can exceed 1.0 by up to half a cell. Without it,
+    // whose center can exceed 1.0 by up to half a cell. Without it,
     // uTexture0's clamp-to-edge sampler returns the last-column /
     // last-row texel for that cell, smearing the window's edge alpha
     // into a ~½-cell-wide band past the surface boundary.

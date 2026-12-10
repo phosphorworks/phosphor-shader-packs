@@ -21,7 +21,7 @@ vec4 pTransition(vec2 uv, float t) {
     vec2 raw = vec2(p_dirX, p_dirY);
     vec2 dir = dot(raw, raw) > 1.0e-6 ? normalize(raw) : vec2(1.0, 0.0);
 
-    // Projection normalised by the direction's L1 extent so proj spans exactly
+    // Projection normalized by the direction's L1 extent so proj spans exactly
     // [0,1] corner to corner for ANY direction. A plain dot()+0.5 overshoots on
     // diagonals (a unit diagonal reaches ±0.707), which would leave a corner
     // sliver unwiped at both ends. ext is >= 1 for a unit vector, so it can

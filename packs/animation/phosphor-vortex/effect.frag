@@ -19,8 +19,8 @@
 // and the drag trail only shape the plasma (lead, stretch), never whether
 // it exists.
 //
-// The vortex centres on the real cursor: iMouse.zw is the cursor in
-// frame-normalised coordinates on the KWin animation path (card centre as
+// The vortex centers on the real cursor: iMouse.zw is the cursor in
+// frame-normalized coordinates on the KWin animation path (card center as
 // the fallback when the sentinel reports the cursor outside the frame).
 //
 // SURFACE EXTENT — fboExtent "surface": the runtime lays an output-spanning
@@ -79,8 +79,8 @@ vec4 pTransition(vec2 uv, float t) {
     }
     float dEase = dissolve * dissolve * (3.0 - 2.0 * dissolve);
 
-    // ── Geometry in aspect-corrected card units, vortex centred on the
-    // cursor (frame-normalised iMouse.zw; centre fallback on the outside
+    // ── Geometry in aspect-corrected card units, vortex centered on the
+    // cursor (frame-normalized iMouse.zw; center fallback on the outside
     // sentinel). ──
     vec2 anchor = max(iAnchorSize, vec2(1.0));
     float aspect = anchor.x / anchor.y;
@@ -125,7 +125,7 @@ vec4 pTransition(vec2 uv, float t) {
 
             // Radial pull: the drawn body contracts toward the cursor, so
             // the source sample lies further out along the same ray. Deeper
-            // taps have travelled further in — that spread IS the stretch.
+            // taps have traveled further in — that spread IS the stretch.
             float pull = mix(1.0, mix(0.6, 0.10, suction), dEase * (0.35 + 0.65 * f));
             vec2 suv = (cpc + rel / pull) / vec2(aspect, 1.0) + 0.5;
 
@@ -173,7 +173,7 @@ vec4 pTransition(vec2 uv, float t) {
         // a reversal drag an intermediate slot can sit far outside the newest
         // and the oldest. So take the max offset over exactly the six slots
         // the loop below reads; bounding by any single slot can cull a
-        // fragment sitting on another ghost's centre.
+        // fragment sitting on another ghost's center.
         float maxOffPc = 0.0;
         for (int k = 0; k < kGhosts; ++k) {
             vec2 offPc = (iMoveTrail[int(float(k) / float(kGhosts - 1) * 12.0)] / anchor) * vec2(aspect, 1.0);
@@ -197,7 +197,7 @@ vec4 pTransition(vec2 uv, float t) {
         for (int g = 0; g < kGhosts; ++g) {
             float gf = float(g) / float(kGhosts - 1);
 
-            // Ghost centres ride the drag history (old origin - now).
+            // Ghost centers ride the drag history (old origin - now).
             // gf <= 1, so the index tops out at 12 of iMoveTrail's 16 slots.
             vec2 gOffPc = (iMoveTrail[int(gf * 12.0)] / anchor) * vec2(aspect, 1.0);
             vec2 grel = pc - (cpc + gOffPc);

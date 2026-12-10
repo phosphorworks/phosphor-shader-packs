@@ -3,11 +3,11 @@
 //
 // Circuit border surface shader — the Border pack's rounded-rect clip +
 // border band, with the band textured as a hexagonal circuit grid: dim
-// cell walls in the grid colour, faint per-cell flicker, and a handful
-// of bright data pulses travelling around the perimeter lighting the
+// cell walls in the grid color, faint per-cell flicker, and a handful
+// of bright data pulses traveling around the perimeter lighting the
 // cells they pass. The Ghost-in-the-Shell hex aesthetic of the
 // aretha-shell shaders, folded into the border family's geometry. The
-// perimeter coordinate is the frame-normalised angle (uniform pulse
+// perimeter coordinate is the frame-normalized angle (uniform pulse
 // speed per side on non-square windows, same approximation as the
 // marching-ants pack). Dims when the surface is unfocused.
 //
@@ -34,7 +34,7 @@ vec4 pSurface(vec2 uv) {
     BorderBand bb = standardBorderBandSplit(p, p_borderWidth, p_cornerRadius, bottomRadius, p_edgeSoftness);
 
     // ── Hex circuit texture in device px, so cells stay square-ish at any
-    // window size and DPI. Walls carry the grid colour; interiors stay
+    // window size and DPI. Walls carry the grid color; interiors stay
     // darker, and each cell flickers faintly on a slow hashed clock.
     vec2 scaled = p / (max(p_hexSize, 2.0) * max(uSurfaceScale, 0.001));
     vec2 hex = hexLocal(scaled);
@@ -59,7 +59,7 @@ vec4 pSurface(vec2 uv) {
     pulse = clamp(pulse, 0.0, 1.0);
 
     // Base grid: walls at full grid alpha, interiors dimmer, flicker on
-    // both; pulses lift the cells they pass toward the pulse colour and
+    // both; pulses lift the cells they pass toward the pulse color and
     // brighten the walls hardest (a lit trace, not a flat flash).
     vec4 band;
     band.rgb = mix(p_colorA.rgb, p_colorB.rgb, pulse);

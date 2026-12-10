@@ -19,7 +19,7 @@
 // of the life, so it snaps rather than lingering, and it is exactly zero at
 // t = 1.
 //
-// Coloured per button, following the Click Ripple convention. Layer "below",
+// Colored per button, following the Click Ripple convention. Layer "below",
 // like every pack here except Click Ripple: the flash reads fine under the
 // cursor, and staying below keeps the pointer on the hardware plane.
 //

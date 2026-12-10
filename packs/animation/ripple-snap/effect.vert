@@ -45,14 +45,14 @@ void main() {
     // impact needs a guard: it divides the travel phase, so a hand-edited
     // zero would NaN the slam; the others degrade gracefully (the shade
     // result is clamped below and again in effect.frag).
-    float impact = clamp(p_impact, 0.1, 0.7); // fraction of the leg spent travelling
+    float impact = clamp(p_impact, 0.1, 0.7); // fraction of the leg spent traveling
     float waveSpeed = p_speed;                // wavefront speed across the window
     float waveFreq = p_waves;                 // oscillations in the wave packet
     float spatialDecay = p_decay;             // falloff behind the wavefront
     float amp = p_amplitude;                  // transverse amplitude (card uv)
     float shadeGain = p_shade;                // crest/trough shade gain
 
-    // Card uv normalised to top-down on either KWin offscreen quad.
+    // Card uv normalized to top-down on either KWin offscreen quad.
 #ifdef PHOSPHOR_KWIN
     vec2 cuv = animationScreenUv(texCoord);
 #else
@@ -65,9 +65,9 @@ void main() {
     float tt = legProgress();
 
     // Travel/perp basis from the leg's RIGID translation rather than its
-    // centre delta: a window pinned at one edge and grown moves its centre
+    // center delta: a window pinned at one edge and grown moves its center
     // by half the size change while standing still, which would send the
-    // wavefront across an axis nothing travelled along. legDirection falls
+    // wavefront across an axis nothing traveled along. legDirection falls
     // back to the growth axis, so a resize ripples along the axis that
     // changed size. That fallback reads the size delta alone and cannot tell
     // which edge was held, so the wavefront runs along the positive axis on a

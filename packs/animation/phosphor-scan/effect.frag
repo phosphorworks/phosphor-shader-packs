@@ -5,7 +5,7 @@
 // name itself: the window powers on like a phosphor screen. A bright beam
 // scans top to bottom, the rows it has passed glow with a decaying
 // persistence trail before settling into the image, faint scanlines fade
-// as the picture stabilises, and the beam carries the brand accent
+// as the picture stabilizes, and the beam carries the brand accent
 // gradient (cyan #22D3EE → blue #3B82F6 → purple #A855F7 → rose #F43F5E).
 // Below the beam the surface waits as a dark navy silhouette.
 // Symmetric — the runtime flips iTime on the close leg, so open scans the
@@ -54,7 +54,7 @@ vec4 pTransition(vec2 uv, float t)
     float beamH = clamp(p_beamWidth, 0.03, 0.3);
     float yB = presence * (1.0 + 2.0 * beamH) - beamH;
 
-    // Proximity to the beam centre (1 = on the beam).
+    // Proximity to the beam center (1 = on the beam).
     float bd = clamp(1.0 - abs(uv.y - yB) / beamH, 0.0, 1.0);
 
     // lit: 1 above the beam (already scanned), 0 below (still dark).
@@ -92,7 +92,7 @@ vec4 pTransition(vec2 uv, float t)
     vec3  rgb = mix(aheadRGB, s.rgb, lit);
     float a   = mix(aheadA, s.a, lit);
 
-    // ── Scanlines on the lit picture, fading out as it stabilises: fine
+    // ── Scanlines on the lit picture, fading out as it stabilizes: fine
     // alternating rows in device pixels, mid-gated so the settled image is
     // untouched. Deliberately dims rgb only, leaving alpha untouched: CRT
     // scanlines are dark rows on the picture, not transparent slits in it. ──

@@ -256,7 +256,7 @@ vec4 compositeNexusLabels(vec4 color, vec2 fragCoord,
 
     // Chromatic aberration direction rotates over time. The offset is a
     // couple of DEVICE PIXELS (px.x converts to UV), matching the ~1 px halo
-    // steps below — the old `px.x * iResolution.x * 0.003` pair cancelled to
+    // steps below — the old `px.x * iResolution.x * 0.003` pair canceled to
     // a constant UV fraction, so the split grew with resolution (~11 px at
     // 1920 wide, ~23 px at 4K) while the halo it sits on did not.
     float caAngle = iTime * 0.7;

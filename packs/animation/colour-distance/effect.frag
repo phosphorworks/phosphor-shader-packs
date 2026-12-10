@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Colour Distance transition — a luminance-thresholded reveal where
+// Color Distance transition — a luminance-thresholded reveal where
 // pixels emerge in order of brightness. Inspired by liixini/shaders'
-// niri colour-distance shader.
+// niri color-distance shader.
 //
 // Symmetric transition, written as a single `pTransition`. The runtime
 // flips the leg's iTime on reverse legs (0→1 on open, 1→0 on close), so

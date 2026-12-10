@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Border surface shader — rounded corners + window border, the first surface
-// pack. Width, corner radius and colours are this pack's own PARAMETERS (not a
+// pack. Width, corner radius and colors are this pack's own PARAMETERS (not a
 // separate host-defined "decoration appearance"): p_borderWidth / p_cornerRadius
 // (logical px, scaled to device px by uSurfaceScale) and p_activeColor /
 // p_inactiveColor, mixed on the contract's uSurfaceFocused so the focused vs
-// unfocused colour is the shader's job.
+// unfocused color is the shader's job.
 //
 // THREE of this pack's declared parameters are consumed HOST-SIDE and are
-// never read here, which is why the shader only ever reads the colour params.
+// never read here, which is why the shader only ever reads the color params.
 // p_useThemeNeutral fills active/inactive from a neutral line lerped between
 // the theme background and foreground, with p_frameContrast choosing how far
 // along that line. p_useSystemAccent fills them from the system accent
@@ -46,7 +46,7 @@ vec4 pSurface(vec2 uv) {
     BorderBand bb =
         standardBorderBandSplit(surfacePixel(uv), p_borderWidth, p_cornerRadius, bottomRadius, p_edgeSoftness);
 
-    // Focus-mixed border colour (the shader picks active vs inactive).
+    // Focus-mixed border color (the shader picks active vs inactive).
     vec4 outlineColor = mix(p_inactiveColor, p_activeColor, clamp(uSurfaceFocused, 0.0, 1.0));
 
     // Clip content to the inner rounded rect; lay the band over transparency,

@@ -69,7 +69,7 @@ struct ZoneCtx {
     vec4  rect;          // zoneRects[i]
     // rgb is PREMULTIPLIED by the zone's activeOpacity, which .a also carries
     // (the engine runtime's overlay_data.cpp writes redF() * alpha). Use
-    // zoneFillHue() to recover the colour the user actually picked, or the tint
+    // zoneFillHue() to recover the color the user actually picked, or the tint
     // dims as they raise transparency, which is backwards.
     vec4  fillColor;     // zoneFillColors[i]
     // Straight (NOT premultiplied), unlike fillColor above. Its rgb is usable
@@ -173,7 +173,7 @@ float sdRoundedBox(vec2 p, vec2 b, float r) {
 
 // Zone frame geometry + rounded-rect signed distance — the overlay counterpart
 // of the decoration side's frameSdfSplit() (packs/surface/shared/surface_lib.glsl).
-// One call replaces the centre / half-size / radius / SDF idiom every overlay
+// One call replaces the center / half-size / radius / SDF idiom every overlay
 // pack repeated inline, and fixes the three ways those inline copies diverged
 // from the decoration packs:
 //
@@ -194,12 +194,12 @@ float sdRoundedBox(vec2 p, vec2 b, float r) {
 //   * NO FLOOR. The inline copies each applied their own `max(params.x, N)`
 //     with N of 4, 6, or 8 depending on the pack, so a configured radius of 0
 //     still rounded, by a different amount per pack. The configured value is
-//     now honoured exactly, including 0 for square corners.
+//     now honored exactly, including 0 for square corners.
 //
 // `fragCoord` is the device-px fragment (ZoneCtx::fragCoord / vFragCoord),
-// `rect` the normalised zoneRects[i].
+// `rect` the normalized zoneRects[i].
 struct ZoneSDF {
-    vec2 center;     // zone centre, device px
+    vec2 center;     // zone center, device px
     vec2 halfSize;   // zone half-extents, device px
     float radius;    // scaled + clamped corner radius, device px
     float d;         // signed distance; negative inside the zone
@@ -233,7 +233,7 @@ float zoneBorderWidth(float widthLogical) {
 // that sits beside a zoneSdf() radius or a zoneBorderWidth().
 //
 // It matters that these agree. zoneSdf() and zoneBorderWidth() make the corner
-// radius and the border track the display scale; a neighbouring constant left
+// radius and the border track the display scale; a neighboring constant left
 // in raw device px does not, so on a 2x display the border doubles in physical
 // thickness while its glow stays put and the proportions the pack was tuned at
 // drift apart. Before those two helpers existed every length was uniformly
@@ -283,17 +283,17 @@ float zoneEdgeBand(float deviceWidth, float minLogical) {
     return max(deviceWidth, zoneLen(minLogical));
 }
 
-// The zone's configured fill colour as a plain hue, undoing the premultiply.
+// The zone's configured fill color as a plain hue, undoing the premultiply.
 //
 // zoneFillColors[i].rgb arrives multiplied by the zone's activeOpacity (the
 // daemon writes `redF() * alpha`), while zoneBorderColors[i] does not. A pack
-// that tints with the raw rgb therefore gets the colour at whatever opacity
+// that tints with the raw rgb therefore gets the color at whatever opacity
 // happens to be set: at the 0.5 default it is half brightness, and it fades
 // further toward black as the user raises transparency, so the tint gets weaker
 // exactly when they asked for more of it. Divide it back out first.
 //
 // The epsilon floor matters. A fully transparent zone has a == 0 and rgb == 0,
-// and 0/0 is a NaN that would travel out through the fragment colour.
+// and 0/0 is a NaN that would travel out through the fragment color.
 //
 // This is about the HUE only, and stays necessary even though .a itself no
 // longer feeds the fill alpha. Packs set their fill alpha from their own
@@ -301,11 +301,11 @@ float zoneEdgeBand(float deviceWidth, float minLogical) {
 // output alpha. It is still baked into rgb by the daemon, though, so a pack
 // that tinted with the raw rgb would darken as the user raised transparency
 // while the alpha stayed put. Dividing it back out is what keeps the tint the
-// colour the user picked.
+// color the user picked.
 vec3 zoneFillHue(vec4 fillColor) {
     // A fully transparent zone has a == 0 AND rgb == 0, so the quotient would be
     // 0/1e-3 = black and every consumer would tint TOWARD BLACK rather than
-    // leaving the colour alone. That used to be moot because a zone at opacity 0
+    // leaving the color alone. That used to be moot because a zone at opacity 0
     // was invisible, but the fill alpha comes from the pack's own fillOpacity
     // now, so the zone is still drawn.
     //
@@ -313,7 +313,7 @@ vec3 zoneFillHue(vec4 fillColor) {
     // TRUE identity only for the multiplicative form, `mix(c, c * hue, w)`. It
     // is NOT an identity for an additive or weighted sum (`hue * k + other`),
     // for a mix TOWARD the hue, or for a colorWithFallback chain, where white
-    // is a perfectly valid non-empty colour and suppresses the next fallback.
+    // is a perfectly valid non-empty color and suppresses the next fallback.
     // Most consumers should NOT call this directly — use zoneTint() below, which
     // owns the common weighted-blend shape and its zero-alpha case. Two shape
     // families call this directly WITHOUT gating, and both are deliberate: the
@@ -329,20 +329,20 @@ vec3 zoneFillHue(vec4 fillColor) {
     return fillColor.a > 1e-3 ? fillColor.rgb / fillColor.a : vec3(1.0);
 }
 
-// The zone's fill colour applied as a light identity tint, which is what nearly
+// The zone's fill color applied as a light identity tint, which is what nearly
 // every pack actually wants from zoneFillHue().
 //
 // This exists because the raw helper cannot be safe on its own. What a consumer
 // needs at zero alpha depends entirely on the shape it uses the hue in: a
 // multiply wants white, a weighted sum wants the term absent, a mix-toward
-// wants zero weight, and a colorWithFallback chain wants an empty colour. Three
+// wants zero weight, and a colorWithFallback chain wants an empty color. Three
 // separate attempts to pick one fallback inside zoneFillHue() each fixed one
 // family and broke another — the last made the weighted-sum family lift every
-// dark pack's base by a constant 0.0525, a visible grey floor on a navy or
+// dark pack's base by a constant 0.0525, a visible gray floor on a navy or
 // near-black surface.
 //
 // So the decision moves here, where the shape is known. At zero alpha there is
-// no colour to tint with and the base is returned untouched.
+// no color to tint with and the base is returned untouched.
 vec3 zoneTint(vec3 base, vec4 fillColor, float weight) {
     if (fillColor.a <= 1e-3) {
         return base;
@@ -453,14 +453,14 @@ float softBorder(float d, float borderWidth) {
 
 // BORDER ALPHA CONTRACT. zoneBorderColors[i] arrives STRAIGHT, not premultiplied
 // (unlike zoneFillColors[i], which carries activeOpacity in its rgb). Its alpha
-// is the user's border-colour alpha, and the catalog-wide decision is that it
+// is the user's border-color alpha, and the catalog-wide decision is that it
 // fades the whole border, in every pack, whatever that pack's compositing model
 // is. Concretely borderColor.a scales the border's full contribution, not only
 // its alpha: an alpha-blend pack multiplies the mix() weight by it (so the band
 // does not paint at full strength over the fill and fade only at the overhang),
 // a max()-composite neon pack multiplies the composited coreColor*core term by
 // it, and chrome-protocol folds it into the blendOver srcA. A fully opaque
-// border colour, the default, leaves all three unchanged.
+// border color, the default, leaves all three unchanged.
 
 // Exponential falloff glow (e.g. outer glow: d > 0 outside zone)
 float expGlow(float d, float falloff, float strength) {
@@ -561,9 +561,9 @@ float zoneVitality(bool isHighlighted) {
     return isHighlighted ? 1.0 : 0.3;
 }
 
-// Desaturate toward grayscale proportional to dormancy. 1 is full colour and 0
+// Desaturate toward grayscale proportional to dormancy. 1 is full color and 0
 // keeps 40% of it, deliberately: the mix floor is 0.4, so a dormant zone reads
-// as muted rather than grey.
+// as muted rather than gray.
 vec3 vitalityDesaturate(vec3 col, float vitality) {
     float lum = luminance(col);
     return mix(vec3(lum), col, 0.4 + 0.6 * vitality);

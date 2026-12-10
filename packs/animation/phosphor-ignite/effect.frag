@@ -3,7 +3,7 @@
 //
 // Phosphor Ignition — a Phosphor-set open/close candidate built on the
 // plasma motif (phosphor-vortex's element, minus the vortex): the window
-// ignites from its centre. A plasma bloom expands radially behind a
+// ignites from its center. A plasma bloom expands radially behind a
 // turbulent, noise-eaten rim of brand light with soft tendrils reaching
 // ahead of it, the freshly-passed region shimmers briefly with heat, and
 // the rim carries the brand accent gradient (cyan #22D3EE → blue #3B82F6
@@ -11,7 +11,7 @@
 // corners. Outside the bloom there is nothing yet — the window literally
 // grows out of the ignition.
 // Symmetric — the runtime flips iTime on the close leg, so open ignites
-// outward and close collapses the plasma back into the centre through the
+// outward and close collapses the plasma back into the center through the
 // same pass.
 //
 // Output is premultiplied alpha (phosphor-bloom's contract): rgb is
@@ -46,7 +46,7 @@ vec4 pTransition(vec2 uv, float t)
     vec2 anchor = max(iAnchorSize, vec2(1.0));
     float aspect = anchor.x / anchor.y;
 
-    // ── Aspect-corrected radial coordinate: rr is 0 at the window centre
+    // ── Aspect-corrected radial coordinate: rr is 0 at the window center
     // and 1 at the corners, so a square bloom covers any window shape. ──
     vec2 pos = (uv - 0.5) * vec2(aspect, 1.0);
     float maxR = 0.5 * length(vec2(aspect, 1.0));

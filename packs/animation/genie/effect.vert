@@ -52,7 +52,7 @@ layout(location = 1) out vec3 vGenie;
 
 void main() {
 #ifdef PHOSPHOR_KWIN
-    // Normalise the KWin offscreen quad's version-dependent texcoords to
+    // Normalize the KWin offscreen quad's version-dependent texcoords to
     // top-down card uv, as flow and the shared vertex stage do.
     vec2 cuv = animationScreenUv(texCoord);
 #else

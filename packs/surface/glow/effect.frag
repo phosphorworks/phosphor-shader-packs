@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Glow surface shader — a soft COLOURED SHADOW hugging the surface edge, in
+// Glow surface shader — a soft COLORED SHADOW hugging the surface edge, in
 // the spirit of the Oxygen decoration's active-window glow. The content
 // passes through untouched; a Gaussian-profile halo starts at the frame edge
 // and fades out over p_glowSize logical px.
@@ -16,7 +16,7 @@
 // before the margin ends.
 //
 // ONE of this pack's declared parameters is consumed HOST-SIDE and is never
-// read here: p_useThemeTint replaces the halo colour with the theme colour
+// read here: p_useThemeTint replaces the halo color with the theme color
 // before the shader runs, in SurfaceThemeResolve. So a reader looking for it
 // below will not find it, and that is not an omission.
 //

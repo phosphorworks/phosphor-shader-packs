@@ -12,11 +12,11 @@
 // identical to the settled window on every frame of the leg.
 //
 // This replaced a cross-fade that sampled the live content at the INTERPOLATED
-// rect's normalised coordinate. That squeezed already-final-size content into
+// rect's normalized coordinate. That squeezed already-final-size content into
 // the old geometry at t = 0 and only reached 1:1 at t = 1, so every snap, tile
 // and reflow visibly stretched its content for the whole leg and then snapped
 // sharp (discussion #868). Scaling the content was the one thing this pack
-// existed to avoid, and normalising into the morphing rect reintroduced it.
+// existed to avoid, and normalizing into the morphing rect reintroduced it.
 //
 // No old-content snapshot is sampled, so none is captured for this pack: the
 // capture request is gated on the compiled shader linking uOldWindow. Packs
@@ -70,7 +70,7 @@ vec4 pTransition(vec2 uv, float t) {
     vec2 outputOrigin = iSurfaceScreenPos.xy - iAnchorPosInFbo;
     vec2 screenPx = outputOrigin + uv * resolutionSafe();
 
-    // Interpolated rect (old -> new), then normalise the fragment into it.
+    // Interpolated rect (old -> new), then normalize the fragment into it.
     vec4 rect = vec4(mix(iFromRect.xy, iToRect.xy, t), mix(iFromRect.zw, iToRect.zw, tc));
     vec2 ruv = (screenPx - rect.xy) / max(rect.zw, vec2(1.0));
 
@@ -84,7 +84,7 @@ vec4 pTransition(vec2 uv, float t) {
     // canvas's margin band. Zero pad reduces to the plain frame-edge mask.
     vec2 pad = surfacePadRel();
     // pad is a fraction of the FINAL frame (the compositor's layer canvas is
-    // derived from the settled frameGeometry), but ruv is normalised by the
+    // derived from the settled frameGeometry), but ruv is normalized by the
     // MORPHING rect — rescale per axis or the halo band is under-widened on
     // a grow leg (halo cropped at the sweeping edge until t→1) and
     // over-widened on a shrink. The cuv mask below is already in final-frame
@@ -97,7 +97,7 @@ vec4 pTransition(vec2 uv, float t) {
         return vec4(0.0);
     }
 
-    // Content coordinate: normalised against the FINAL size, not the morphing
+    // Content coordinate: normalized against the FINAL size, not the morphing
     // one, and anchored at the morphing rect's origin. That is the whole
     // vertex-only property — the divisor never changes, so the content is
     // sampled at exactly one texel per device pixel for the entire leg, and at
@@ -111,7 +111,7 @@ vec4 pTransition(vec2 uv, float t) {
     // everyday case), and without this the fragments past the content edge
     // sample CLAMP_TO_EDGE and smear the window's last texel column across the
     // remaining band. Cropped, a shrink instead reads as the final-size window
-    // travelling to its new home, which is the honest vertex-only answer: there
+    // traveling to its new home, which is the honest vertex-only answer: there
     // are no pixels for that band, and inventing them by scaling is what this
     // pack is here to avoid.
     // Its OWN fwidth: cuv's derivative is 1 / iToRect.zw while ruv's is

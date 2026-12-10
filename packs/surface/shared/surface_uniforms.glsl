@@ -27,10 +27,10 @@
 // focus value, and — for packs that ask for them — time, the audio spectrum, the
 // cursor, the backdrop and its rect, the folded opacity, and the sizes of any
 // buffer-pass and user-texture inputs. Every one of those is declared below.
-// Decoration APPEARANCE — border width, corner radius, colours, glow, etc. — is
+// Decoration APPEARANCE — border width, corner radius, colors, glow, etc. — is
 // NOT host state: it is each pack's own declared PARAMETERS
 // (customParams / customColors via the standard parameter slots), so "border" is
-// just a shader whose width/radius/colour are its params, not a separately
+// just a shader whose width/radius/color are its params, not a separately
 // defined concept. Lengths a pack declares are LOGICAL px; multiply by
 // uSurfaceScale to reach the device-px space the geometry uniforms use.
 
@@ -69,7 +69,7 @@ uniform vec2 uSurfaceFrameSize;
 // geometry uniforms above are in.
 uniform float uSurfaceScale;
 // How focused/active the surface is, 0.0 to 1.0. A pack with active/inactive
-// colour params mixes them on this rather than the host picking one, and should
+// color params mixes them on this rather than the host picking one, and should
 // test `>= 0.5` rather than `== 1.0`, because the ends are not the only values
 // it takes. The compositor ramps it toward its target over the focus-fade
 // duration setting, so a real window passes through every value between; daemon

@@ -43,7 +43,7 @@ layout(location = 1) out vec3 vFlow;
 
 void main() {
     // KWin's offscreen quad convention differs between 6.7 and 6.8.
-    // Normalise it here, as the shared KWin vertex stage does. The result is card uv with
+    // Normalize it here, as the shared KWin vertex stage does. The result is card uv with
     // y = 0 at the window's top (Y-down), used for both the geometry
     // displacement and the content sampling so they stay aligned.
 #ifdef PHOSPHOR_KWIN
@@ -58,8 +58,8 @@ void main() {
     // Travel direction in screen space (y-down). A pure resize has no rigid
     // translation, so the direction comes from the growth axis instead; only
     // a leg that neither moved nor resized falls through to downward.
-    // From the leg's RIGID translation, not its centre delta: a window
-    // pinned at one edge and grown moves its centre by half the size change
+    // From the leg's RIGID translation, not its center delta: a window
+    // pinned at one edge and grown moves its center by half the size change
     // while standing still, and reading that as travel staggers a stretch.
     vec2 dir = legDirection(iFromRect, iToRect);
 

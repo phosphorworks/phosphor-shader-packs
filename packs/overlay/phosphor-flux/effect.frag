@@ -12,7 +12,7 @@
 //                      space, so the light is continuous across zones.
 //   2. Ember columns — rising comet-tailed dust (the phosphor-motes motif),
 //                      hue climbing the gradient with altitude.
-//   3. Signal graph  — a sparse node graph with bright pulses travelling the
+//   3. Signal graph  — a sparse node graph with bright pulses traveling the
 //                      edges, the PhosphorShader "edit the signal, see the
 //                      light" motif. Nodes flash as a pulse arrives.
 //   4. Shell strokes — nested rounded-rect insets per zone, the PhosphorShell
@@ -206,7 +206,7 @@ vec3 emberRise(vec2 screenUV, float t, float treble, bool hasAudio) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// LAYER 3: SIGNAL GRAPH  (node graph with pulses travelling the edges —
+// LAYER 3: SIGNAL GRAPH  (node graph with pulses traveling the edges —
 // the PhosphorShader "edit the signal, see the light" motif)
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -246,8 +246,8 @@ vec3 signalGraph(vec2 screenUV, float t, float diag,
 
     vec3 result = vec3(0.0);
 
-    // 3x3 neighbourhood: each visited cell contributes its node plus its
-    // edges toward the right and downward neighbours, so every edge is drawn
+    // 3x3 neighborhood: each visited cell contributes its node plus its
+    // edges toward the right and downward neighbors, so every edge is drawn
     // exactly once and any fragment near a node or edge is covered.
     for (int dy = -1; dy <= 1; dy++) {
         for (int dx = -1; dx <= 1; dx++) {
@@ -280,7 +280,7 @@ vec3 signalGraph(vec2 screenUV, float t, float diag,
                 }
             }
 
-            // ── Edges to the right / downward neighbours, sparsely gated so
+            // ── Edges to the right / downward neighbors, sparsely gated so
             // the mesh reads as circuitry, not a grid. ──
             for (int e = 0; e < 2; e++) {
                 vec2 cB = cA + (e == 0 ? vec2(1.0, 0.0) : vec2(0.0, 1.0));
@@ -293,7 +293,7 @@ vec3 signalGraph(vec2 screenUV, float t, float diag,
                 vec3 edgeCol = fluxGradient(pingPong(diag * 1.5 + gate * 0.25));
                 result += edgeCol * line * 0.14;
 
-                // ── Travelling pulse: one bright signal per active edge on
+                // ── Traveling pulse: one bright signal per active edge on
                 // its own clock. The pulse leaves a short fading tail and
                 // splashes the destination node as it arrives. ──
                 float ph = fract(t * pulseSpd * (0.4 + 0.6 * gate) + gate * 7.0);
@@ -350,7 +350,7 @@ vec3 shellStrokes(float d, float diag, float t, vec2 rectSize,
         // Stroke of the inset rounded rect: |d + inset| ≈ 0.
         float stroke = 1.0 - smoothstep(zoneLen(0.8), zoneLen(2.2), abs(d + inset));
 
-        // Containment breath: a slow pulse travelling inward shell by shell.
+        // Containment breath: a slow pulse traveling inward shell by shell.
         float breath = 0.65 + 0.35 * sin(t * pulseSpd - float(k) * 1.2);
 
         // Each shell sits a step further along the brand gradient.
@@ -399,7 +399,7 @@ vec4 renderFluxZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
         vec3 baseColor = mix(navy, deep, smoothstep(0.0, 1.0, screenUV.y));
         // The pack's own fillOpacity is the sole fill alpha, catalog-wide.
         float bgAlpha = getFillOpacity();
-        // The fill COLOUR is separate and was being discarded entirely. Light
+        // The fill COLOR is separate and was being discarded entirely. Light
         // identity tint at the sibling packs' weight, through zoneTint(), which
         // owns the un-premultiply of zoneFillColors[i].rgb and the zero-alpha
         // case. Do not call zoneFillHue() directly for this shape.
@@ -413,7 +413,7 @@ vec4 renderFluxZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
         // Layer 2: rising ember columns (spectrum-driven when audio plays).
         fx += emberRise(screenUV, t, treble, hasAudio);
 
-        // Layer 3: signal graph with travelling pulses and bass blooms.
+        // Layer 3: signal graph with traveling pulses and bass blooms.
         fx += signalGraph(screenUV, t, diag, bass, treble, hasAudio);
 
         // Layer 4: nested containment shells, breathing with the low end.
@@ -441,7 +441,7 @@ vec4 renderFluxZone(vec2 fragCoord, vec4 rect, vec4 fillColor, vec4 borderColor,
 
         float gleamStr = getGleamStrength();
         if (gleamStr > 0.001) {
-            // Frame-normalised perimeter angle (the framePerimeter
+            // Frame-normalized perimeter angle (the framePerimeter
             // approximation: uniform speed per side on non-square zones).
             float u = atan(p.y / max(rectSize.y * 0.5, 1.0),
                            p.x / max(rectSize.x * 0.5, 1.0)) / TAU;
@@ -514,7 +514,7 @@ vec4 compositeFluxLabels(vec4 color, vec2 fragCoord) {
     }
 
     if (labels.a > 0.01) {
-        // The glyph core carries the local gradient colour itself, lifted
+        // The glyph core carries the local gradient color itself, lifted
         // toward white, so labels read as lit glass over the dark surface.
         vec3 core = color.rgb * getLabelBrightness();
         core += haloColor * 0.55 + vec3(0.18);

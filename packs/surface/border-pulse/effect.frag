@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
 // Pulse border surface shader — the Border pack's rounded-rect clip +
-// border band, with the band colour breathing between two colours on a
+// border band, with the band color breathing between two colors on a
 // cosine cycle and an optional brightness dip at the low end. Unlike the
 // sweep and marching packs the whole band changes uniformly, so the
 // effect reads as a heartbeat rather than motion around the frame. Dims
