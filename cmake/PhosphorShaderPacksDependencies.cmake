@@ -22,7 +22,7 @@ endif()
 # so that it does not hold an app's phosphor-engine-libs pin to this one.
 set(PHOSPHOR_SHADER_PACKS_TEST_DEPS phosphor-engine-libs)
 
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "73d84ab792351447487e2dd4b0963f23d7d6da80")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/73d84ab792351447487e2dd4b0963f23d7d6da80.tar.gz")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-73d84ab792351447487e2dd4b0963f23d7d6da80.tar.gz")
-set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "0de81f4b214bff1abbb9b7c35bc9e9c10ebe2579a99722f229354c834856b72e")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_VERSION "8e0152a90f1b324bb34ea87e0b9c05ced6aaace9")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_URL "${PHOSPHOR_FORGE}/phosphor-engine-libs/archive/8e0152a90f1b324bb34ea87e0b9c05ced6aaace9.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_FILE "phosphor-engine-libs-8e0152a90f1b324bb34ea87e0b9c05ced6aaace9.tar.gz")
+set(PHOSPHOR_SHADER_PACKS_DEP_phosphor-engine-libs_SHA256 "5ca5d16c5dee4923bc6e17d4e37e68450ad35e05da4a2fc5c797f6648f983a1b")
