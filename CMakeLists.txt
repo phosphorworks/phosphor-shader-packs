@@ -10,7 +10,7 @@
 # cmake/PhosphorShaderPacks.cmake instead (see there).
 
 cmake_minimum_required(VERSION 3.20)
-project(phosphor-shader-packs VERSION 0.1.0 LANGUAGES NONE)
+project(phosphor-shader-packs VERSION 0.2.0 LANGUAGES NONE)
 
 include(GNUInstallDirs)
 include(cmake/PhosphorShaderPacks.cmake)
