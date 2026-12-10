@@ -34,6 +34,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 - Each parameter description is one short sentence: what the parameter does, then its unit or the meaning of the
   ends of its range. A parameter with the same id and meaning has the same text in every pack.
+- Each pack description says what the effect looks like, in 40 words or fewer.
+- The pack and parameter names and the groups use American spelling: Color Distance, Tint color, the group Color.
+  The ids and keys do not change.
 - The color hook of the animation and pointer families is `PHOSPHOR_FINALIZE_COLOR`, and a host that overrides it
   declares `phosphorFinalizeColor`. A per-window stage tests `PHOSPHOR_OFFSCREEN_TEXCOORDS_TOP_DOWN` for top-down
   offscreen texture coordinates. No pack uses a name with the prefix of an app, and `scripts/check.py` fails on one.
