@@ -57,7 +57,7 @@ vec4 pTransition(vec2 uv, float t)
     // already-solid (dissolve->0) and already-gone (dissolve->1)
     // regions stay at their natural pixel size. The max(.., 1.0)
     // defends against a metadata-bypass that pushes maxPixelSize
-    // negative; matches sibling pixelate's defence at line 50.
+    // negative; matches sibling pixelate's defense at line 50.
     float pixelSize = max(ceil(p_maxPixelSize * dissolve + 1.0), 1.0);
     // Floor iResolution so an early-frame zero-sized surface doesn't
     // divide-by-zero into an infinite pixelGrid.

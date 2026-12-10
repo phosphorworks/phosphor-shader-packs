@@ -57,7 +57,7 @@ vec4 fadeBody(vec2 uv, float t, bool windowFadingIn) {
         // engine to the envelope [-1, 2]. With metadata.json capping p_scaleAmount
         // at 0.3, scale stays inside [0.4, 1.3] across the whole envelope — it
         // crosses zero only at p = 1/p_scaleAmount > 3.3, outside anything a curve
-        // can deliver. The max() is defence in depth: raise the p_scaleAmount cap
+        // can deliver. The max() is defense in depth: raise the p_scaleAmount cap
         // past 1.0 (or widen the envelope) and without it this becomes a
         // divide-by-zero, a NaN, and a black window.
         vec2 scaled_uv = (uv - center) / max(scale, 0.05) + center;
@@ -87,7 +87,7 @@ vec4 fadeBody(vec2 uv, float t, bool windowFadingIn) {
         // at 0.3, this leg's scale stays inside [0.4, 1.3] across the whole
         // envelope — it crosses zero only at p = -(1 - p_scaleAmount)/p_scaleAmount
         // ≈ -2.33, past the floor of anything a curve can deliver. The max() is
-        // defence in depth: raise the p_scaleAmount cap past 1.0 (or widen the
+        // defense in depth: raise the p_scaleAmount cap past 1.0 (or widen the
         // envelope) and without it this becomes a divide-by-zero, a NaN, and a
         // black window.
         vec2 scaled_uv = (uv - center) / max(scale, 0.05) + center;

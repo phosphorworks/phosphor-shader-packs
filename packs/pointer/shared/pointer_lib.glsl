@@ -232,7 +232,7 @@ float pointerSmoothSegmentDistance(vec2 p, int i, int count, float smoothing, ou
 // 1500 px/s and consecutive samples are 45 px apart, and a pack that strokes
 // straight segments between them draws exactly that: a chain of long straight
 // chords meeting at angular corners. The faster the hand moves the more
-// obviously the stroke is a polygon, which is the one artefact every path
+// obviously the stroke is a polygon, which is the one artifact every path
 // pack in this family shared.
 //
 // pointerSmoothedAt does not fix it and was never meant to. It MOVES the
@@ -309,7 +309,7 @@ float pointerCurveBulge(vec2 c0, vec2 c1, vec2 c2, vec2 c3) {
 // Every path pack walks its run with the same rolling window named c0..c3, and
 // has to shift it at EVERY exit from an iteration -- the cull's continue, the
 // stationary-pair continue, and the fall-through. That was twenty copies of
-// four assignments across seven packs, where dropping one line desynchronises
+// four assignments across seven packs, where dropping one line desynchronizes
 // the window from the span with no compile error and no symptom beyond a
 // subtly wrong curve. One name, so a site is either right or absent.
 //

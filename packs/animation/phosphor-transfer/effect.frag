@@ -13,7 +13,7 @@
 //
 // Why a frontier at all, when nothing moves in a tab swap? Because the two
 // endpoints are two unrelated pictures at the same rect, and a whole-surface
-// dissolve gives the dust nowhere to come FROM. Localising the breakup to a
+// dissolve gives the dust nowhere to come FROM. Localizing the breakup to a
 // traveling band gives the sparks an origin and a destination, so the pass
 // reads as a transfer instead of a fade with particles sprinkled on top. The
 // climb direction matches phosphor-condense so the set stays coherent.
@@ -212,7 +212,7 @@ vec4 pTransition(vec2 uv, float t)
         // factor); the vertical Gaussian's 0.0002 is a fixed uv-space sigma,
         // so the dot is round near the default density and stretches into a
         // gentle ellipse away from it — accepted, the sway sells it as
-        // motion. The 1.0e-12 floors are pure defence: colW >= 1/60 and
+        // motion. The 1.0e-12 floors are pure defense: colW >= 1/60 and
         // aspect >= 0.05 by the clamps above, so the denominators cannot
         // actually reach zero.
         float cwSq = max(cw * cw, 1.0e-12);

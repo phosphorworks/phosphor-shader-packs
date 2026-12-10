@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # Every push to main and every PR: the packs and curves are well formed, every
-# file's licence is declared, and the standalone install installs every family.
+# file's license is declared, and the standalone install installs every family.
 name: CI
 
 on:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check the packs
         run: python3 scripts/check.py
-      - name: Check licences (REUSE)
+      - name: Check licenses (REUSE)
         run: pipx run reuse lint
       - name: Install
         run: |

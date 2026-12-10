@@ -7,8 +7,8 @@ Each family is a directory of packs/ (surface, animation, overlay, pointer).
 Every pack directory of a family holds a metadata.json that parses, whose id
 is the directory's name and whose shader files exist. Every #include names a
 file beside the shader or in the family's shared/ directory. Every shader
-carries an SPDX copyright and an LGPL-2.1-or-later or GPL-3.0-or-later licence
-identifier, joined with AND to a permissive upstream licence where the file
+carries an SPDX copyright and an LGPL-2.1-or-later or GPL-3.0-or-later license
+identifier, joined with AND to a permissive upstream license where the file
 incorporates one. No shader uses a name with the prefix of an app (`PZ_`,
 `pz_`, `pzName`): the contract names of the packs start with `PHOSPHOR_`,
 `phosphor` or `p_`, and a pack's own helpers need no prefix. Every curve in
@@ -28,7 +28,7 @@ TOP = Path(__file__).resolve().parent.parent
 PACKS = TOP / "packs"
 CURVES = TOP / "curves"
 FAMILIES = ("surface", "animation", "overlay", "pointer")
-# A file that incorporates permissive upstream code names both licences,
+# A file that incorporates permissive upstream code names both licenses,
 # e.g. "LGPL-2.1-or-later AND BSD-3-Clause".
 LICENCES = {"LGPL-2.1-or-later", "GPL-3.0-or-later"}
 UPSTREAM_LICENCES = {"BSD-3-Clause", "MIT"}
@@ -90,7 +90,7 @@ def main() -> int:
             ids = [line[len(tag):].strip() for line in head if line.startswith(tag)]
             parts = ids[0].split(" AND ") if len(ids) == 1 else []
             if not parts or parts[0] not in LICENCES or not set(parts[1:]) <= UPSTREAM_LICENCES:
-                problem(shader, f"licence identifier {ids or 'missing'}, expected one of {sorted(LICENCES)}")
+                problem(shader, f"license identifier {ids or 'missing'}, expected one of {sorted(LICENCES)}")
             for name in sorted(set(m.group(0) for m in APP_PREFIX.finditer(text))):
                 problem(shader, f"uses {name}, which has the prefix of an app")
             for name in INCLUDE.findall(text):

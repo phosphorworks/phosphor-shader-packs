@@ -110,7 +110,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // ----- Particle field -------------------------------------------------
 
-    // Match the defence-in-depth pattern in energize-a/effect.frag: even
+    // Match the defense-in-depth pattern in energize-a/effect.frag: even
     // though `pScale` is already clamped at the top of pTransition, the
     // redundant max here makes a future refactor that drops the
     // source-side clamp safe. Without it, energize-a and energize-b
@@ -118,7 +118,7 @@ vec4 pTransition(vec2 uv, float t)
     // energize-b would silently divide by zero.
     // Floor iResolution so a first-frame zero-sized surface doesn't
     // collapse pixelUV to (0,0) and flatten the entire particle field
-    // for one paint. Matches the energize-a defence at the same site.
+    // for one paint. Matches the energize-a defense at the same site.
     vec2 pixelUV = (uv - 0.5) * resolutionSafe() / max(pScale, 0.05);
     // legSeedOffset() gives a new offset on each leg (iLegSeed), so each play
     // draws its own pattern.

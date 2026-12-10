@@ -86,7 +86,7 @@ uniform float uSurfaceFocused;
 // decorated window's clock grows without bound. That matters at binary32: the
 // ULP is 7.8 ms at one day of accumulated animation (invisible), 62.5 ms at
 // about twelve days, and half a second at about three months. Every animated
-// pack reads iTime through fract() or sin(), so the quantisation lands in the
+// pack reads iTime through fract() or sin(), so the quantization lands in the
 // phase and a periodic effect reads steppy rather than wrong. Closing it means
 // rebasing the epoch host-side, not changing any pack.
 // The linker drops it for a static pack (e.g. the border). iTime is not the only

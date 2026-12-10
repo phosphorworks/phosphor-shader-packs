@@ -10,7 +10,7 @@
 // simplex-noise stack (arch, endeavouros), Catmull-Rom interpolation plus the
 // logoPaletteCR/paletteSweep palette sweep built on it (arch, endeavouros),
 // the neon flicker envelope (fedora, neon), the drifting per-instance logo
-// placement (driftInstanceUV — fedora, neon; parameterized by the recentre
+// placement (driftInstanceUV — fedora, neon; parameterized by the recenter
 // point and tilt magnitude), and the 5x5 chromatic label-halo gather
 // (gatherLabelHalo — fedora, neon). The per-zone composite loops stay in each
 // pack because they diverge algorithmically.
@@ -114,7 +114,7 @@ vec3 paletteSweep(float t, vec3 primary, vec3 secondary, vec3 accent, vec3 glow,
 // ─── Drifting per-instance logo placement (fedora, neon) ─────────────────────
 // Per-instance UV for the multi-logo packs: gentle drift, per-instance rotation
 // oscillation, breathing, and a bass-driven spring on the scale. `center` is
-// the recentre point (LOGO_CENTER / GEAR_CENTER, both vec2(0.5)) and `tiltAmt`
+// the recenter point (LOGO_CENTER / GEAR_CENTER, both vec2(0.5)) and `tiltAmt`
 // scales the rotation oscillation (fedora keeps the "f" upright at 0.01, neon
 // spins gears harder at 0.05).
 vec2 driftInstanceUV(int idx, int totalCount, vec2 globalUV, float aspect, float time,

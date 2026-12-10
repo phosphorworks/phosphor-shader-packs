@@ -73,7 +73,7 @@ vec4 pSurface(vec2 uv) {
         // spark crawls at the edge midpoints and whips around the corners, by a
         // factor of 1 + (hx/hy)^2: 2:1 on a square pane but about 17:1 on a 1600x400
         // window. The old ellipse was a gentler 4:1 there. Arc-length
-        // parametrisation is the fix if it ever reads badly. The edge midpoints are unchanged, since there the boundary
+        // parametrization is the fix if it ever reads badly. The edge midpoints are unchanged, since there the boundary
         // radius IS the half-extent, so only the part of the path that was hidden
         // moves. The spark stays inside the capture margin too: it is off beyond the
         // boundary RADIALLY, so its perpendicular distance from the rect is at most

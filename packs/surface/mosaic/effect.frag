@@ -37,7 +37,7 @@ vec4 pSurface(vec2 uv) {
 
     vec4 pane;
     if (uHasBackdrop >= 0.5) {
-        // Quantise the fragment to its cell center in device px (anchored to
+        // Quantize the fragment to its cell center in device px (anchored to
         // the frame corner so the grid doesn't crawl when the window moves a
         // sub-cell amount), then POINT-SAMPLE the raw backdrop there.
         //

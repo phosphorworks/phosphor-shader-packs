@@ -29,7 +29,7 @@
 // 0.4-vs-0.35 close/open ratio so defaults reproduce the intended visual.
 
 // 6-octave, lacunarity-2.0 fBm over niriNoise. Delegates to the shared
-// parameterised fbm in noise.glsl (the octave loop lives there once); kept as
+// parameterized fbm in noise.glsl (the octave loop lives there once); kept as
 // a named local because sm_warpedFbm and the domain-warp below call it ~15
 // times and the short name keeps those call sites readable.
 float sm_fbm(vec2 p) { return fbm(p, 6, 2.0); }

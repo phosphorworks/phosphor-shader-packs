@@ -140,7 +140,7 @@ float niriNoise(vec2 p) {
                mix(niriHash(i + vec2(0.0, 1.0)),   niriHash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-// Parameterised fBm over niriNoise: `octaves` layers with amplitude
+// Parameterized fBm over niriNoise: `octaves` layers with amplitude
 // halving (gain 0.5) and frequency scaled by `lacunarity` per octave.
 // Reproduces the two niri ports' hand-rolled loops exactly — ink-splash
 // uses fbm(p, 5, 2.1) (its is_fbm) and smoke uses fbm(p, 6, 2.0) (its
@@ -198,7 +198,7 @@ float boundaryMask(vec2 uv) {
 // with the surface (5 px on a 1000 px card).
 //
 // fwidth() makes the band exactly one pixel wide regardless of anchor
-// size, and centring it on the geometric edge makes this a true
+// size, and centering it on the geometric edge makes this a true
 // antialiased crop: fully-covered interior pixels stay at 1.0 (no
 // inner-edge fade), the edge pixel gets its real fractional coverage,
 // and the sub-pixel outside half is ordinary edge AA, not a halo.

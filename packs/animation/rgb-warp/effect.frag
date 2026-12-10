@@ -93,7 +93,7 @@ vec4 pTransition(vec2 uv, float t)
     // Per-channel offset multipliers using the per-channel CLAMPED
     // speeds. Slowest channel gets x1, faster channels get higher
     // multipliers so they trail upward. The clamps above guarantee
-    // mulR/G/B are non-negative without further defence in depth.
+    // mulR/G/B are non-negative without further defense in depth.
     float mulR = speedRClamped - minSpeed + 1.0;
     float mulG = speedGClamped - minSpeed + 1.0;
     float mulB = speedBClamped - minSpeed + 1.0;
