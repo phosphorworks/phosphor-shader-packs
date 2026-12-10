@@ -2,7 +2,7 @@
     "id": "cosmic-flow",
     "name": "Cosmic Flow",
     "category": "Organic",
-    "description": "Flowing fractal noise with an animated color palette and mesmerizing organic patterns",
+    "description": "Fractal noise flows in changing colors.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

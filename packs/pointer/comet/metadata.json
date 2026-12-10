@@ -1,7 +1,7 @@
 {
     "id": "comet",
     "name": "Comet",
-    "description": "A single bright object moves with the pointer. The head is a round soft dot sitting on the pointer and behind it a one-colour tail narrows to a point along the path, with a faint sparkle of grain drifting through it. Clicking makes the head flare and throw out an extra handful of that sparkle. The whole comet fades out shortly after the pointer stops. It can be set to appear only once the pointer passes a chosen speed, and to follow a smoothed path so an unsteady hand still gets a clean curve.",
+    "description": "A bright head on the pointer pulls a tail along the path. A click makes the head flare, and the comet fades when the pointer stops.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Trail",

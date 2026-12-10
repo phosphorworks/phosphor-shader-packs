@@ -1,7 +1,7 @@
 {
     "id": "echo",
     "name": "Echo",
-    "description": "The pointer leaves copies of itself behind. Each echo is the real cursor, stamped where the pointer was a moment ago and tinted further along the spectrum as it ages, from cyan just behind the tip to rose at the end of the trail. Move quickly and they spread out into separate ghosts, move slowly and they gather into one soft smudge. A click throws the whole line of echoes bright for an instant.",
+    "description": "The pointer leaves copies of itself that change color from cyan to rose as they age. A click makes all the copies bright.",
     "author": "Phosphor Works",
     "version": "0.1",
     "category": "Trail",

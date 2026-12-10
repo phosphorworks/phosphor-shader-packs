@@ -1,7 +1,7 @@
 {
     "id": "tab-zoom",
     "name": "Tab Zoom",
-    "description": "Pulls the tab you left toward you as it fades, while the one you picked rises from just behind it. The two are always at different depths, so the swap reads as a change of focus rather than a change of place.",
+    "description": "The old tab moves toward you as it fades, and the new tab comes up from behind it.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Zoom",

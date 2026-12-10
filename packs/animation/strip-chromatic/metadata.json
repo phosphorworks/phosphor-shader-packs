@@ -1,7 +1,7 @@
 {
     "id": "strip-chromatic",
     "name": "Strip Chromatic",
-    "description": "Chromatic aberration while the strip scrolls. The red and blue channels pull apart along the direction of travel, further the faster you scroll, and snap back together as the strip settles.",
+    "description": "The red and blue channels move apart while the strip scrolls. The faster you scroll, the larger the gap.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Distortion",

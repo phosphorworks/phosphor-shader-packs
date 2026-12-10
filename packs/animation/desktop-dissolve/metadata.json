@@ -1,7 +1,7 @@
 {
     "id": "desktop-dissolve",
     "name": "Desktop Dissolve",
-    "description": "Dissolves the outgoing desktop into the incoming one through a field of random speckles.",
+    "description": "The old desktop dissolves into the new desktop through random speckles.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Dissolve",

@@ -1,7 +1,7 @@
 {
     "id": "doom",
     "name": "Doom",
-    "description": "Pixel columns melt downward at noise-randomized speeds, sliding off the bottom edge",
+    "description": "Columns of pixels melt down at random speeds and slide off the bottom edge.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Pixelation",

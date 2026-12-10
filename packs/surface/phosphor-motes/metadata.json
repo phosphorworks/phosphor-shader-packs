@@ -1,7 +1,7 @@
 {
     "id": "phosphor-motes",
     "name": "Phosphor Motes",
-    "description": "The window sheds embers of luminous dust from its own frame. Each mote is born on an edge and drifts straight out from it through the clear margin, so the dust radiates evenly in every direction, trailing its own path history back toward the frame. Near motes are larger, brighter and faster than far ones, a few flare into rare bright embers, and a fine halo of twinkling micro dust hugs the frame. Colour burns through the brand gradient over each mote's life, born cyan at the frame and fading out rose at the end of its drift. The dust dims when the surface loses focus.",
+    "description": "Glowing dust drifts out from the window frame and changes from cyan to rose as it fades. The dust dims when the window loses focus.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Ambience",

@@ -1,7 +1,7 @@
 {
     "id": "tab-flip",
     "name": "Tab Flip",
-    "description": "Turns the column over like a card. The tab you left narrows to its edge, and the one you picked opens out from that edge to fill the column again. Shading darkens the turn at its steepest so the card reads as solid.",
+    "description": "The column turns over like a card, from the old tab to the new tab.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Geometry",

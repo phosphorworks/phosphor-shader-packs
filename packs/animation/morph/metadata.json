@@ -1,7 +1,7 @@
 {
     "id": "morph",
     "name": "Morph",
-    "description": "Smooth warping morph transition using displacement fields",
+    "description": "The window warps smoothly as it appears or disappears.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Distortion",

@@ -2,7 +2,7 @@
     "id": "endeavouros-drift",
     "name": "EndeavourOS Drift",
     "category": "Branded",
-    "description": "A procedural EndeavourOS tri-sail logo built as three overlapping SDF polygon shapes drifts over flowing wind currents with parallax sail silhouettes at three depths. The logo interior shows simplex noise flow tinted per sail, per-sail bass pulses, a summit convergence glow, and shared-edge highlights, over a warm purple-to-coral gradient wash background with dense per-band audio reactivity",
+    "description": "An EndeavourOS logo drifts over wind currents and sail shapes, on a purple-to-coral background. The logo glows and pulses with audio.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

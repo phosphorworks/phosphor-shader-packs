@@ -2,7 +2,7 @@
     "id": "nexus-cascade",
     "name": "Nexus Cascade",
     "category": "Energy",
-    "description": "Layered plasma energy with distortion, chromatic aberration, bloom, and zone masking",
+    "description": "Layers of plasma energy with distortion, color fringes and glow in each zone.",
     "author": "Phosphor Works",
     "version": "1.1",
     "multipass": true,

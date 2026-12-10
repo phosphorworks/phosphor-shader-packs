@@ -1,7 +1,7 @@
 {
     "id": "top-rail",
     "name": "Top Rail",
-    "description": "A slim focus-aware accent rail along the top edge of the window. Its height, inset, softness, corner alignment and focused colours are independently riceable.",
+    "description": "A thin colored rail along the top edge of the window. It changes with focus.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Borders",

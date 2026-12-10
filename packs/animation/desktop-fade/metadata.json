@@ -1,7 +1,7 @@
 {
     "id": "desktop-fade",
     "name": "Desktop Fade",
-    "description": "Cross-fades the outgoing virtual desktop into the incoming one when you switch desktops.",
+    "description": "The old desktop fades into the new desktop.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Fade",

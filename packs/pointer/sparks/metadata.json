@@ -1,7 +1,7 @@
 {
     "id": "sparks",
     "name": "Sparks",
-    "description": "The pointer sheds small sparks as it moves. Faster motion throws more of them. Each spark leaves the path in its own direction, arcs under gravity and burns out after a short life, with its colour shifting from the first colour to the second as it goes. Clicking throws an extra handful of sparks out from the press point. The pointer can be made to shed nothing until it passes a chosen speed, and the path sparks launch from can be smoothed so an unsteady hand still gets a clean curve.",
+    "description": "The pointer drops small sparks that fall and burn out. Faster movement gives more sparks, and a click throws extra sparks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Particles",

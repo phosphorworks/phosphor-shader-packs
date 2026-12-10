@@ -1,7 +1,7 @@
 {
     "id": "directional-wipe",
     "name": "Directional Wipe",
-    "description": "Diagonal soft-edge wipe with smoothstep falloff.",
+    "description": "A diagonal wipe with a soft edge.",
     "author": "Phosphor Works (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",
     "category": "Slide",

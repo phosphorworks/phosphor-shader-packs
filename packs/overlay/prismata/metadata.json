@@ -2,7 +2,7 @@
     "id": "prismata",
     "name": "Prismata",
     "category": "Energy",
-    "description": "A crystalline prismatic overlay where facets and caustics flow across zones. It reacts to sound, and highlighted zones get chromatic fracture and inner resonance",
+    "description": "Crystal facets and light patterns flow across the zones and react to audio. Selected zones get color fractures.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

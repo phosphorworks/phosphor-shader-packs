@@ -1,7 +1,7 @@
 {
     "id": "phosphor-condense",
     "name": "Phosphor Condense",
-    "description": "The window condenses out of rising ember dust in the Phosphor style. Sparks drift upward and thicken along a noisy frontier that climbs the surface, each region locking into the image as the light reaches it, with the brand gradient from cyan to rose riding the embers. Closing disperses the window back into embers that burn out as they rise.",
+    "description": "The window forms out of rising embers in the brand gradient. When it closes, it breaks into embers that burn out as they rise.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Particle",

@@ -1,7 +1,7 @@
 {
     "id": "pixel-wipe",
     "name": "Pixel Wipe",
-    "description": "Pixelated radial dissolve emanating from a configurable origin point",
+    "description": "Pixels dissolve outward from a point that you set.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Pixelation",

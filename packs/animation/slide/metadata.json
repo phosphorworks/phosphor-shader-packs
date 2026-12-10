@@ -1,7 +1,7 @@
 {
     "id": "slide",
     "name": "Slide",
-    "description": "Directional slide transition with configurable direction",
+    "description": "The window slides in or out in the direction that you set.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

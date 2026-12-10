@@ -2,7 +2,7 @@
     "id": "pulse-flow",
     "name": "Pulse Flow",
     "category": "Energy",
-    "description": "A lightweight energy aura. Zone borders emit flowing energy that spirals inward through ping-pong feedback to build smooth radiant halos. Bass drives emission surges and radial pulses, mids shift the spiral topology and cycle colors, and treble injects spark traces. Built for full-screen performance",
+    "description": "Energy flows in from the zone borders and makes soft glowing halos. Audio changes the pulses, colors and sparks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "multipass": true,

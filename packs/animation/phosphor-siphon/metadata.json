@@ -1,7 +1,7 @@
 {
     "id": "phosphor-siphon",
     "name": "Phosphor Siphon",
-    "description": "The window is siphoned into its task manager icon as separated luminous streams. Each stream runs on its own slightly offset clock and bows apart mid flight, carrying a different stop of the brand gradient, with ember sparks shed in the wake. Each region fades into the icon as it arrives, and restoring pours the streams back out. A window without a task manager entry drains into its own bottom edge instead.",
+    "description": "The window flows into its task manager icon as glowing streams in the brand gradient. Restore pours it back out. Without an icon, it drains into its bottom edge.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",
