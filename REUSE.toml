@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: CC0-1.0
 #
-# Licences for files that cannot carry an SPDX header. Every shader states its
+# Licenses for files that cannot carry an SPDX header. Every shader states its
 # own in its header: most are LGPL-2.1-or-later, and the rest are
 # GPL-3.0-or-later. Pack metadata and the curves are LGPL-2.1-or-later
 # throughout.

@@ -32,7 +32,7 @@ vec4 pTransition(vec2 uv, float t) {
     // `iResolution` — the rect that `vTexCoord` actually spans — rather
     // than `iAnchorSize`. On the daemon's anchor-extent path the two are
     // identical (FBO covers the anchor 1:1). On KWin's anchor-extent path
-    // the rasterised quad covers the EXPANDED rect (frame + decoration
+    // the rasterized quad covers the EXPANDED rect (frame + decoration
     // shadow), so `vTexCoord ∈ [0,1]` is over the expanded rect, and the
     // aspect ratio that makes length(c) circular in pixel space is the
     // expanded rect's, not the bare frame's. Mismatch was a slight

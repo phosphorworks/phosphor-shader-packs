@@ -46,7 +46,7 @@ vec4 pTransition(vec2 uv, float t)
     float bs = max(p_blockSize, 0.01);
     vec2 block = floor(uv * max(iAnchorSize, vec2(1.0))
                           / (bs * max(iSurfaceScreenPos.zw, vec2(1.0))));
-    // Quantise the jitter to per-leg-frame buckets that bump every ~10
+    // Quantize the jitter to per-leg-frame buckets that bump every ~10
     // frames (at 60 Hz, ~6 buckets per second of leg time). Drive off
     // `iFrame` rather than `iTime` because iFrame is monotonically
     // increasing in BOTH leg directions — SurfaceAnimator runs iTime

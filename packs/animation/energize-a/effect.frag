@@ -125,7 +125,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Floor iResolution so a first-frame zero-sized surface doesn't
     // collapse pixelUV to (0,0) and flatten the entire sparkle field
-    // for one paint. Matches the early-frame defence used by
+    // for one paint. Matches the early-frame defense used by
     // pixelate/doom/honeycomb at the same divide site.
     vec2 pixelUV = (uv - 0.5) * resolutionSafe() / max(pScale, 0.05);
     // legSeedOffset() gives a new offset on each leg (iLegSeed), so each play
@@ -165,7 +165,7 @@ vec4 pTransition(vec2 uv, float t)
     // (tint vanishes when fully solid). Tint is computed in
     // pre-multiplied space, so we scale the effect color by the
     // sampled alpha to avoid the "halo of effect color around
-    // transparent regions" artefact that plain mix would produce.
+    // transparent regions" artifact that plain mix would produce.
     vec4 sampled = surfaceColor(uv);
     float tint = 0.25 * (1.0 - windowAlpha);
     sampled.rgb = mix(sampled.rgb, effectColor * sampled.a, tint);

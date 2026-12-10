@@ -60,7 +60,7 @@ float audioBarSmooth(float u) {
 // mixed one channel's treble with the other's bass. These helpers fold the two
 // channels first, so a band means the same thing in either mode. audioBar() and
 // audioBarSmooth() still address the RAW vector, which is what a spectrum-bar
-// visualiser wants.
+// visualizer wants.
 
 // Half the vector, for every size >= 2. This CANNOT tell stereo from mono: no uniform
 // carries the channel mode, and the mono modes collapse to a single low->high block

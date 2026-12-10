@@ -14,7 +14,7 @@
 // iTime 0→1 at the grab, PINS it at 1 for the whole hold (stationary or
 // not), and ramps it 1→0 after release (the release leg stamped by
 // windowFinishUserMovedResized, ramped in paint_pipeline.cpp). Deliberately
-// NOT velocity-driven: pausing mid-drag used to rematerialise the window
+// NOT velocity-driven: pausing mid-drag used to rematerialize the window
 // and re-dissolve it on the next twitch, which read as flicker. Velocity
 // and the drag trail only shape the plasma (lead, stretch), never whether
 // it exists.
@@ -109,7 +109,7 @@ vec4 pTransition(vec2 uv, float t) {
     // tears the smear into discrete streamlines feeding the cloud, and a
     // noise erosion front breaks the smear up as it nears the cursor. Note
     // the erosion term rides the per-tap WEIGHTS, and the accumulator is
-    // renormalised by those same weights — so a uniform erosion across the
+    // renormalized by those same weights — so a uniform erosion across the
     // six taps cancels and only inter-tap variance survives (that variance
     // is the visible break-up). What actually fades the body is `holdBody`
     // below. The whole body fades out as the dissolve completes, so at full

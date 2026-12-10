@@ -50,7 +50,7 @@ vec3 fluxGradient(float t) {
 // Birth point on the frame perimeter and its outward normal, from a single
 // hash. The hash maps to arc length, so spawn density is uniform per pixel
 // of perimeter — a wide window sheds more dust from its long edges, and no
-// edge is favoured (the dust radiates evenly all around).
+// edge is favored (the dust radiates evenly all around).
 void frameBirth(float u, out vec2 spawn, out vec2 normal) {
     vec2 tl = uSurfaceFrameTopLeft;
     vec2 sz = max(uSurfaceFrameSize, vec2(1.0));
@@ -171,7 +171,7 @@ vec3 microDust(vec2 px, float t, float amount, float reachPx, out float dustA) {
     // per side and not the size. The along-edge cell is therefore proportional to
     // that side's length, about 20.8 px on the long edges of a 1600x400 frame
     // against 5.2 on the short, while the radial cell stays cellPx. For random dust
-    // the resulting stretch reads as variation rather than as an artefact, which is
+    // the resulting stretch reads as variation rather than as an artifact, which is
     // why the angle is kept: it is what removed the corner fan and the mirrored
     // field. True arc length would hold the density uniform, and is the upgrade if
     // this ever reads badly on a panel-shaped surface, where the short-edge cell

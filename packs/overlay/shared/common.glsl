@@ -443,7 +443,7 @@ float softBorder(float d, float borderWidth) {
     // edge compute 0/0 and hand back a NaN that clamp() is not required to
     // absorb. That NaN would then travel through the alpha and out of
     // blendOver(), so the "no border" setting could take the whole zone with
-    // it. Same defence as expGlow()'s max() on its falloff below.
+    // it. Same defense as expGlow()'s max() on its falloff below.
     if (borderWidth <= 0.0) {
         return 0.0;
     }

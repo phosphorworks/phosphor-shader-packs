@@ -239,7 +239,7 @@ vec4 stripBelowColor(vec2 uv) {
 // the window layer: opaque content is untouched, a translucent client keeps
 // only its own contribution, and a gap (a = 0) comes back as zero. The
 // max() absorbs the two ways a sample can come back a fraction negative:
-// the quantisation of an 8-bit capture, and the bilinear cross-term at a
+// the quantization of an 8-bit capture, and the bilinear cross-term at a
 // displaced tap along a column edge where the below content varies across
 // the texel (both textures are GL_LINEAR, and the subtraction is a product
 // of two filtered values). Otherwise rgb <= a holds by construction.

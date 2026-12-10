@@ -6,7 +6,7 @@
 // the perimeter (the classic selection marquee). The perimeter coordinate
 // is the fragment's angle around the frame center normalized by the
 // frame's half extents, which keeps dash spacing roughly uniform per side
-// on non-square windows (exact arc-length parameterisation of a rounded
+// on non-square windows (exact arc-length parameterization of a rounded
 // rect is not worth the shader cost for a decorative band). Dashes dim
 // when the surface is unfocused, matching the sweep pack's focus cue.
 //

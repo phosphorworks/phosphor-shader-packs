@@ -25,7 +25,7 @@
 //   • vnoise and voronoi floor() and add 1.0, so they collapse to a constant
 //     at |p| >= 2^24.
 //   • hexLocal is the only path that can leave its own cell range, because mod()
-//     is a canceling subtraction quantised to ULP(uv), so it stair-steps and can
+//     is a canceling subtraction quantized to ULP(uv), so it stair-steps and can
 //     land outside [0, r). Not a NaN route: mod(x, r) with a finite x and a
 //     non-zero constant r is always finite. Keep its input bounded anyway.
 //   • Both integer hashes return exactly 0 at the EXACT ORIGIN, p == vec2(0),

@@ -15,7 +15,7 @@
 // (iTime 0→1) cells reform spoke-by-spoke; on hide (iTime 1→0)
 // cells disappear spoke-by-spoke. Symmetric, no direction branch.
 //
-// ## Spoke parameterisation
+// ## Spoke parameterization
 //
 // `fragDir = normalize(cellUV - 0.5)` is the unit direction from
 // the window center to the cell. The angle to the "down" direction
@@ -53,7 +53,7 @@ vec4 pTransition(vec2 uv, float t)
     // into a ~½-cell-wide band past the surface boundary.
     vec4 sampled    = surfaceColor(cellUV) * boundaryMask(cellUV);
 
-    // Spoke parameterisation. `down = (0, 1)`; `dot(down, fragDir)`
+    // Spoke parameterization. `down = (0, 1)`; `dot(down, fragDir)`
     // is just `fragDir.y`. `acos(y)` ∈ [0, π], divided by 2π gives
     // [0, 0.5] for the right half. Manually reflect for left.
     //

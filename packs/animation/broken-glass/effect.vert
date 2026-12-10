@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Broken-glass vertex shader — pass-through. The rasterised quad covers
+// Broken-glass vertex shader — pass-through. The rasterized quad covers
 // the entire surface FBO (sized to the QQuickWindow's contentItem by
 // the daemon's surface-extent geometry, or the captured window frame
 // on the kwin-effect path). The fragment shader uses

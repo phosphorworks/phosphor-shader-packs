@@ -9,7 +9,7 @@
 // kwin-effect path supplies `AnimationShaderRegistry::compositorVertexSource()` and likewise
 // never uses this file — so this stage is daemon anchor-extent only.
 //
-// Card-space remap. The rasterised quad covers the captured FBO, which
+// Card-space remap. The rasterized quad covers the captured FBO, which
 // equals the shader anchor. When the anchor is larger than the visible
 // card — a PopupFrame capture item that bundles the glow margin so the
 // glow animates with the card through a transition — `iAnchorRectInTexture`
@@ -36,7 +36,7 @@ void main() {
     // Guard the divisor: a degenerate (0, 0, 0, 0) rect would only
     // appear before SurfaceAnimator's first geometry sync, but the
     // extension already defaults to the (0, 0, 1, 1) identity — the
-    // max() is belt-and-braces against a NaN reaching the rasteriser.
+    // max() is belt-and-braces against a NaN reaching the rasterizer.
     vec2 rectSize = max(iAnchorRectInTexture.zw, vec2(1.0e-5));
     vTexCoord = (texCoord - iAnchorRectInTexture.xy) / rectSize;
     // Daemon animation shaders render DIRECT-TO-WINDOW (SurfaceAnimator's

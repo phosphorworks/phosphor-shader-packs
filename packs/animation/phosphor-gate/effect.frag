@@ -265,12 +265,12 @@ vec4 pTransition(vec2 uv, float t) { // t = iTime SECONDS, monotonic
     // The family sparkle grain, verbatim. iFrame grows without bound over a
     // session, but a strip pass is reaped at settle and re-armed from zero, so
     // the float(iFrame) here only ever sees one burst of scrolling — nowhere
-    // near where the float would start quantising.
+    // near where the float would start quantizing.
     float sparkle = 0.85 + 0.30 * niriHash(floor(uv * iResolution / 2.0) + floor(float(iFrame) * 0.2));
 
     // One fbm meander shared by both gates: the boundary wavers like a live
     // field, drifting slowly and monotonically (never rewinds). fbm's three
-    // octaves sum to 0.875, not 1, so normalize before centring or the
+    // octaves sum to 0.875, not 1, so normalize before centering or the
     // meander sits biased toward one side. The seed runs ACROSS the gate, so
     // it follows perp rather than y. RAW uv here, deliberately, not the
     // work-area su: the horizontal case then keeps the noise scale the

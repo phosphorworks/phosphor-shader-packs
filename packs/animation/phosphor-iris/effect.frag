@@ -100,8 +100,8 @@ vec4 pTransition(vec2 uv, float t) {
     // that push the boundary outward in petals and so reach ahead of the ring
     // into the region that has not changed yet. Both distortions are bounded,
     // which is what lets the slack below guarantee clean endpoints. ──
-    // Normalized by the 4-octave fbm ceiling (0.9375) before centring, the
-    // same correction phosphor-gate applies to its 3-octave call: centring
+    // Normalized by the 4-octave fbm ceiling (0.9375) before centering, the
+    // same correction phosphor-gate applies to its 3-octave call: centering
     // the raw sum on 0.5 leaves a small permanent negative bias in the
     // wobble, and the two packs should not disagree about a documented
     // concern.

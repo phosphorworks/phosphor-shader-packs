@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: LGPL-2.1-or-later
 //
-// Bounce vertex shader — pass-through. The rasterised quad covers the
+// Bounce vertex shader — pass-through. The rasterized quad covers the
 // entire surface FBO (sized to the QQuickWindow's contentItem by the
 // daemon's surface-extent geometry, or to the window's output by the
 // kwin-effect's apply() override). The fragment shader uses

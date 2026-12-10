@@ -8,7 +8,7 @@
 //
 // Both sides move, in opposite directions, on purpose. Zooming only one leaves
 // the other looking pinned to the glass and the pair reads as a fade with an
-// artefact; moving both makes the depth the point.
+// artifact; moving both makes the depth the point.
 //
 // Geometry and texture coordinates coincide, so the samplers take uv directly.
 
@@ -38,7 +38,7 @@ vec4 pTransition(vec2 uv, float t) {
     // scale, so a scale above 1 reads a smaller region and magnifies it.
     float outScale = mix(1.0, 1.0 + amt, p);
     float inScale = mix(1.0 - amt, 1.0, p);
-    // Floors that can only ever be defence in depth: with amt capped at 0.6
+    // Floors that can only ever be defense in depth: with amt capped at 0.6
     // here and p clamped above, the smaller of the two never falls below 0.4.
     // Raise the cap past 1.0 without this and the divide becomes a NaN and
     // the column goes black.
