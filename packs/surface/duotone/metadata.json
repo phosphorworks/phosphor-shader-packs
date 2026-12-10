@@ -66,23 +66,23 @@
             "min": 0.25,
             "max": 4.0,
             "description": "How sharply the scene splits between the two colors, where 1.0 is linear",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "colorA",
-            "name": "Shadow colour",
+            "name": "Shadow color",
             "type": "color",
             "default": "#ff1a1030",
             "description": "Color for the darkest parts of the scene",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "colorB",
-            "name": "Highlight colour",
+            "name": "Highlight color",
             "type": "color",
             "default": "#ff89dceb",
             "description": "Color for the brightest parts of the scene",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "roundBottomCorners",
@@ -110,7 +110,7 @@
             "min": 0.0,
             "max": 0.2,
             "description": "Fine grain that hides color banding",
-            "group": "Colour"
+            "group": "Color"
         }
     ]
 }

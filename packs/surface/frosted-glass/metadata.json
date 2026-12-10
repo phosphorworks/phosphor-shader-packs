@@ -121,7 +121,7 @@
         },
         {
             "id": "colorA",
-            "name": "First colour",
+            "name": "First color",
             "type": "color",
             "default": "#ffcba6f7",
             "group": "Gradient",
@@ -129,7 +129,7 @@
         },
         {
             "id": "colorB",
-            "name": "Second colour",
+            "name": "Second color",
             "type": "color",
             "default": "#ff89dceb",
             "group": "Gradient",
@@ -170,7 +170,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "group": "Colour",
+            "group": "Color",
             "description": "Brightness of the scene behind the window, where 1.0 keeps it"
         },
         {
@@ -180,7 +180,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "group": "Colour",
+            "group": "Color",
             "description": "Contrast of the scene behind the window, where 1.0 keeps it"
         },
         {
@@ -190,7 +190,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "group": "Colour",
+            "group": "Color",
             "description": "Color saturation of the scene behind the window, where 0 is gray"
         },
         {
@@ -200,7 +200,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "group": "Colour",
+            "group": "Color",
             "description": "Extra saturation for bright, colorful areas, where 0 turns it off"
         },
         {
@@ -210,7 +210,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "group": "Colour",
+            "group": "Color",
             "description": "How far Vibrancy reaches into darker colors"
         }
     ]

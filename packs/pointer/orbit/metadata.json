@@ -85,14 +85,14 @@
         },
         {
             "id": "colorA",
-            "name": "First colour",
+            "name": "First color",
             "type": "color",
             "default": "#ff22d3ee",
             "description": "Color of the first dot"
         },
         {
             "id": "colorB",
-            "name": "Last colour",
+            "name": "Last color",
             "type": "color",
             "default": "#ffa855f7",
             "description": "Color that the other dots shade toward"

@@ -80,7 +80,7 @@
         },
         {
             "id": "fringing",
-            "name": "Colour fringing",
+            "name": "Color fringing",
             "type": "float",
             "default": 0.35,
             "min": 0.0,
@@ -152,7 +152,7 @@
             "min": 0.0,
             "max": 2.0,
             "description": "Color saturation of the scene behind the window, where 0 is gray",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "noiseStrength",
@@ -162,11 +162,11 @@
             "min": 0.0,
             "max": 0.2,
             "description": "Fine grain that hides color banding",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "tintColor",
-            "name": "Tint colour",
+            "name": "Tint color",
             "type": "color",
             "default": "#ffffffff",
             "description": "Tint color",
@@ -174,7 +174,7 @@
         },
         {
             "id": "rimColor",
-            "name": "Rim colour",
+            "name": "Rim color",
             "type": "color",
             "default": "#ffffffff",
             "description": "Color of the rim light",
@@ -206,7 +206,7 @@
             "min": 0.0,
             "max": 2.0,
             "description": "Brightness of the scene behind the window, where 1.0 keeps it",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "contrast",
@@ -216,7 +216,7 @@
             "min": 0.0,
             "max": 2.0,
             "description": "Contrast of the scene behind the window, where 1.0 keeps it",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "vibrancy",
@@ -226,7 +226,7 @@
             "min": 0.0,
             "max": 1.0,
             "description": "Extra saturation for bright, colorful areas, where 0 turns it off",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "vibrancyDarkness",
@@ -236,7 +236,7 @@
             "min": 0.0,
             "max": 1.0,
             "description": "How far Vibrancy reaches into darker colors",
-            "group": "Colour"
+            "group": "Color"
         },
         {
             "id": "edgeCurve",

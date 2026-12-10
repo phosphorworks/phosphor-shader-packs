@@ -36,7 +36,7 @@
         },
         {
             "id": "tintColor",
-            "name": "Tint colour",
+            "name": "Tint color",
             "type": "color",
             "default": "#ff704214",
             "description": "Tint color for unfocused windows, sepia by default"

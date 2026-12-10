@@ -1,6 +1,6 @@
 {
     "id": "colour-distance",
-    "name": "Colour Distance",
+    "name": "Color Distance",
     "description": "Pixels appear in order of brightness.",
     "author": "Phosphor Works (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",

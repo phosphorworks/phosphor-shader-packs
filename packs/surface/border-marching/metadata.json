@@ -72,14 +72,14 @@
         },
         {
             "id": "colorA",
-            "name": "Dash colour",
+            "name": "Dash color",
             "type": "color",
             "default": "#ff3daee9",
             "description": "Color of the dashes"
         },
         {
             "id": "colorB",
-            "name": "Gap colour",
+            "name": "Gap color",
             "type": "color",
             "default": "#00000000",
             "description": "Color between the dashes, transparent by default"

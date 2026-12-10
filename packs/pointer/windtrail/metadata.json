@@ -58,7 +58,7 @@
         },
         {
             "id": "color",
-            "name": "Colour",
+            "name": "Color",
             "type": "color",
             "default": "#ff22d3ee",
             "description": "Color of the ribbon"

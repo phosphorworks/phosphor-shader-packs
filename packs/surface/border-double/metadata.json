@@ -62,14 +62,14 @@
         },
         {
             "id": "colorA",
-            "name": "Outer colour",
+            "name": "Outer color",
             "type": "color",
             "default": "#ff3daee9",
             "description": "Color of the outer line"
         },
         {
             "id": "colorB",
-            "name": "Inner colour",
+            "name": "Inner color",
             "type": "color",
             "default": "#803daee9",
             "description": "Color of the inner line"

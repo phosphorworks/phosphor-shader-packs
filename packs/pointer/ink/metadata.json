@@ -58,7 +58,7 @@
         },
         {
             "id": "color",
-            "name": "Ink colour",
+            "name": "Ink color",
             "type": "color",
             "default": "#ff2f3566",
             "description": "Color of the ink"

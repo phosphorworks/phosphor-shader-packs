@@ -51,21 +51,21 @@
         },
         {
             "id": "useWindowAccent",
-            "name": "Use window identity colour",
+            "name": "Use window identity color",
             "type": "bool",
             "default": false,
             "description": "Use the identity color of the window when it has one"
         },
         {
             "id": "useSystemAccent",
-            "name": "Use system accent colour",
+            "name": "Use system accent color",
             "type": "bool",
             "default": true,
             "description": "Use the colors of the system color scheme"
         },
         {
             "id": "useThemeNeutral",
-            "name": "Use neutral theme colour",
+            "name": "Use neutral theme color",
             "type": "bool",
             "default": false,
             "description": "Use a neutral theme color instead of the accent"
@@ -81,14 +81,14 @@
         },
         {
             "id": "activeColor",
-            "name": "Active colour",
+            "name": "Active color",
             "type": "color",
             "default": "#ff3daee9",
             "description": "Border color of the focused window"
         },
         {
             "id": "inactiveColor",
-            "name": "Inactive colour",
+            "name": "Inactive color",
             "type": "color",
             "default": "#ff5c6370",
             "description": "Border color of an unfocused window"
