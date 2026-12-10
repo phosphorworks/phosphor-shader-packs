@@ -17,7 +17,7 @@
             "default": 56,
             "min": 16,
             "max": 128,
-            "description": "How far from the frame the dust travels before burning out (px)"
+            "description": "How far the dust moves from the window, in px"
         },
         {
             "id": "moteCount",
@@ -26,7 +26,7 @@
             "default": 12,
             "min": 1,
             "max": 24,
-            "description": "How many motes are in the air at once"
+            "description": "Number of motes at one time"
         },
         {
             "id": "moteSize",
@@ -35,7 +35,7 @@
             "default": 2.5,
             "min": 0.5,
             "max": 8.0,
-            "description": "Radius of each mote's glowing head (px)"
+            "description": "Radius of each mote, in px"
         },
         {
             "id": "driftSpeed",
@@ -44,7 +44,7 @@
             "default": 0.5,
             "min": 0.0,
             "max": 2.0,
-            "description": "How fast the dust drifts away from the frame, where 0 freezes the motes in place"
+            "description": "Speed of the dust, where 0 stops it"
         },
         {
             "id": "tailLength",
@@ -53,7 +53,7 @@
             "default": 30.0,
             "min": 4.0,
             "max": 120.0,
-            "description": "Length of the fading comet tail (px)"
+            "description": "Length of the mote tail, in px"
         },
         {
             "id": "sway",
@@ -62,7 +62,7 @@
             "default": 12.0,
             "min": 0.0,
             "max": 48.0,
-            "description": "How far each mote wanders along the edge as it drifts out (px)"
+            "description": "How far each mote moves along the edge, in px"
         },
         {
             "id": "dustAmount",
@@ -71,7 +71,7 @@
             "default": 0.5,
             "min": 0.0,
             "max": 1.0,
-            "description": "Density of the fine twinkling dust between the motes, 0 to disable"
+            "description": "Amount of fine dust, where 0 turns it off"
         },
         {
             "id": "intensity",
@@ -80,35 +80,35 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Overall brightness of the dust"
+            "description": "Brightness of the dust"
         },
         {
             "id": "colorCyan",
             "name": "Gradient cyan",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Colour of newborn motes at the frame"
+            "description": "Color of new motes"
         },
         {
             "id": "colorBlue",
             "name": "Gradient blue",
             "type": "color",
             "default": "#ff3b82f6",
-            "description": "Second stop of the drift"
+            "description": "Second color of the drift"
         },
         {
             "id": "colorPurple",
             "name": "Gradient purple",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Third stop of the drift"
+            "description": "Third color of the drift"
         },
         {
             "id": "colorRose",
             "name": "Gradient rose",
             "type": "color",
             "default": "#fff43f5e",
-            "description": "Burnout colour at the end of the drift"
+            "description": "Color of a mote at the end of its drift"
         }
     ]
 }

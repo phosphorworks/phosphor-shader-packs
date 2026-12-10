@@ -20,7 +20,7 @@
             "default": 1.0,
             "min": 0.2,
             "max": 3.0,
-            "description": "Overall amount of deflection, where higher values exaggerate the drape"
+            "description": "How far the window bends"
         },
         {
             "id": "sheetStiffness",
@@ -29,7 +29,7 @@
             "default": 0.15,
             "min": 0.005,
             "max": 0.3,
-            "description": "How rigidly the body holds its shape, where lower values drape more like loose cloth"
+            "description": "How well the window keeps its shape, where lower is looser"
         },
         {
             "id": "gripStiffness",
@@ -38,7 +38,7 @@
             "default": 0.15,
             "min": 0.03,
             "max": 0.5,
-            "description": "How tightly the grabbed point tracks the cursor, where higher values keep it pinned under the pointer"
+            "description": "How closely the grabbed point follows the pointer"
         },
         {
             "id": "springiness",
@@ -47,7 +47,7 @@
             "default": 0.8,
             "min": 0.6,
             "max": 0.97,
-            "description": "How much the sheet oscillates before settling, where lower values drift to rest and higher values bounce like jelly"
+            "description": "How much the window bounces before it stops"
         },
         {
             "id": "moveFactor",
@@ -56,7 +56,7 @@
             "default": 0.1,
             "min": 0.05,
             "max": 0.4,
-            "description": "How quickly the sheet reacts to the drag, where lower values feel heavier"
+            "description": "How fast the window reacts to a drag, where lower feels heavier"
         },
         {
             "id": "maxBend",
@@ -65,7 +65,7 @@
             "default": 400,
             "min": 32,
             "max": 800,
-            "description": "Cap on how far any part of the window may deflect (px)"
+            "description": "Maximum bend of the window, in px"
         }
     ]
 }

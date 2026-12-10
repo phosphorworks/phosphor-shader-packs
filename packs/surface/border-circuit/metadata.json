@@ -16,7 +16,7 @@
             "default": 4,
             "min": 2,
             "max": 20,
-            "description": "Thickness of the circuit band (px)"
+            "description": "Border width in px"
         },
         {
             "id": "cornerRadius",
@@ -25,14 +25,14 @@
             "default": 8,
             "min": 0,
             "max": 64,
-            "description": "Roundness of the corners (px, 0 for square)"
+            "description": "Corner rounding in px, where 0 gives square corners"
         },
         {
             "id": "roundBottomCorners",
             "name": "Round bottom corners",
             "type": "bool",
             "default": true,
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins."
+            "description": "Round the bottom corners too, on every pack in the chain"
         },
         {
             "id": "edgeSoftness",
@@ -41,7 +41,7 @@
             "default": 0.7,
             "min": 0.1,
             "max": 2.0,
-            "description": "Anti-alias feather of the border and the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper."
+            "description": "Edge anti-aliasing width in px, where lower is crisper"
         },
         {
             "id": "hexSize",
@@ -50,7 +50,7 @@
             "default": 7.0,
             "min": 3.0,
             "max": 24.0,
-            "description": "Size of the circuit cells (px)"
+            "description": "Size of the circuit cells, in px"
         },
         {
             "id": "pulseCount",
@@ -59,7 +59,7 @@
             "default": 3,
             "min": 1,
             "max": 6,
-            "description": "How many data pulses travel the band at once"
+            "description": "Number of data pulses at one time"
         },
         {
             "id": "pulseSpeed",
@@ -68,21 +68,21 @@
             "default": 0.12,
             "min": 0.02,
             "max": 1.0,
-            "description": "How many times per second each pulse travels around the border"
+            "description": "Pulse laps per second around the border"
         },
         {
             "id": "colorA",
             "name": "Grid colour",
             "type": "color",
             "default": "#803daee9",
-            "description": "Colour of the dim base circuit grid"
+            "description": "Color of the dim circuit grid"
         },
         {
             "id": "colorB",
             "name": "Pulse colour",
             "type": "color",
             "default": "#ff55aaff",
-            "description": "Colour of the travelling data pulses"
+            "description": "Color of the data pulses"
         }
     ]
 }

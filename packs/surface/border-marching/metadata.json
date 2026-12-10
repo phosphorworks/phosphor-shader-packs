@@ -16,7 +16,7 @@
             "default": 2,
             "min": 0,
             "max": 20,
-            "description": "Thickness of the dashed border (px). At 0 the pack draws nothing at all and the window keeps its own corners, so use a backdrop pack if you want rounding without a band."
+            "description": "Border width in px, where 0 turns the border off"
         },
         {
             "id": "cornerRadius",
@@ -25,14 +25,14 @@
             "default": 8,
             "min": 0,
             "max": 64,
-            "description": "Roundness of the corners (px, 0 for square)"
+            "description": "Corner rounding in px, where 0 gives square corners"
         },
         {
             "id": "roundBottomCorners",
             "name": "Round bottom corners",
             "type": "bool",
             "default": true,
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins."
+            "description": "Round the bottom corners too, on every pack in the chain"
         },
         {
             "id": "edgeSoftness",
@@ -41,7 +41,7 @@
             "default": 0.7,
             "min": 0.1,
             "max": 2.0,
-            "description": "Anti-alias feather of the border and the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper."
+            "description": "Edge anti-aliasing width in px, where lower is crisper"
         },
         {
             "id": "dashCount",
@@ -50,7 +50,7 @@
             "default": 24,
             "min": 4,
             "max": 96,
-            "description": "How many dashes fit around the border"
+            "description": "Number of dashes around the border"
         },
         {
             "id": "dashFill",
@@ -59,7 +59,7 @@
             "default": 0.55,
             "min": 0.1,
             "max": 0.9,
-            "description": "How much of each dash cell the dash occupies"
+            "description": "Length of each dash, as a share of its cell"
         },
         {
             "id": "marchSpeed",
@@ -68,21 +68,21 @@
             "default": 0.15,
             "min": 0.02,
             "max": 1.0,
-            "description": "How many times per second the dashes travel around the border"
+            "description": "Dash laps per second around the border"
         },
         {
             "id": "colorA",
             "name": "Dash colour",
             "type": "color",
             "default": "#ff3daee9",
-            "description": "Colour of the marching dashes"
+            "description": "Color of the dashes"
         },
         {
             "id": "colorB",
             "name": "Gap colour",
             "type": "color",
             "default": "#00000000",
-            "description": "Colour between dashes, transparent by default"
+            "description": "Color between the dashes, transparent by default"
         }
     ]
 }

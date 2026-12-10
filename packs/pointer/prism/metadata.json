@@ -12,20 +12,20 @@
     "trailWindowParam": "lifetime",
     "parameters": [
         { "id": "width", "name": "Width", "type": "float", "default": 9.0, "min": 2.0, "max": 30.0,
-          "description": "Width the spectrum is spread across (px)" },
+          "description": "Width of the spectrum, in px" },
         { "id": "lifetime", "name": "Lifetime", "type": "float", "default": 0.9, "min": 0.2, "max": 2.0,
-          "description": "How long a point on the path stays lit (seconds)" },
+          "description": "How long a point on the path stays lit, in seconds" },
         { "id": "dispersion", "name": "Dispersion", "type": "float", "default": 1.0, "min": 0.0, "max": 1.0,
-          "description": "How far the colours spread apart at full speed, 0 to keep one white filament" },
+          "description": "Color spread at full speed, where 0 keeps one white line" },
         { "id": "spreadSpeed", "name": "Spread speed", "type": "float", "default": 260.0, "min": 60.0, "max": 2000.0,
-          "description": "Pointer speed at which the colours are fully spread (px per second)" },
+          "description": "Pointer speed for full color spread, in px per second" },
         { "id": "glow", "name": "Glow", "type": "float", "default": 1.2, "min": 0.0, "max": 3.0,
-          "description": "Strength of the soft bloom around the stroke" },
+          "description": "Strength of the glow around the stroke" },
         { "id": "activationSpeed", "name": "Activation speed", "type": "float", "default": 0.0, "min": 0.0, "max": 2000.0,
-          "description": "Pointer speed that a stroke must reach before it is drawn (px per second), 0 to always draw" },
+          "description": "Pointer speed needed to draw, in px per second, where 0 always draws" },
         { "id": "smoothing", "name": "Smoothing", "type": "float", "default": 0.35, "min": 0.0, "max": 1.0,
-          "description": "How much the path is smoothed before it is drawn, 0 to follow it exactly" },
+          "description": "How much the path is smoothed, where 0 follows it exactly" },
         { "id": "clickFlare", "name": "Click flare", "type": "float", "default": 1.0, "min": 0.0, "max": 2.0,
-          "description": "How far a click throws the split open, 0 to disable" }
+          "description": "How far a click splits the colors, where 0 turns it off" }
     ]
 }

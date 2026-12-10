@@ -18,7 +18,7 @@
             "default": 48.0,
             "min": 8.0,
             "max": 256.0,
-            "description": "Radius of the glow around the pointer (px)"
+            "description": "Radius of the glow, in px"
         },
         {
             "id": "intensity",
@@ -36,7 +36,7 @@
             "default": 0.6,
             "min": 0.0,
             "max": 2.0,
-            "description": "How much brighter the glow gets when the pointer moves fast"
+            "description": "Extra brightness of the glow when the pointer moves fast"
         },
         {
             "id": "idleDim",
@@ -45,7 +45,7 @@
             "default": 0.5,
             "min": 0.0,
             "max": 1.0,
-            "description": "Brightness the glow settles to while the pointer rests, as a share of full"
+            "description": "Brightness of the glow at rest, as a share of full"
         },
         {
             "id": "activationSpeed",
@@ -54,7 +54,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 2000.0,
-            "description": "Pointer speed below which the glow is not drawn (px per second), 0 to always draw"
+            "description": "Pointer speed needed to draw, in px per second, where 0 always draws"
         },
         {
             "id": "clickSwell",
@@ -63,14 +63,14 @@
             "default": 0.8,
             "min": 0.0,
             "max": 2.0,
-            "description": "How much the glow swells on a click, 0 to disable"
+            "description": "How much the glow grows on a click, where 0 turns it off"
         },
         {
             "id": "color",
             "name": "Colour",
             "type": "color",
             "default": "#ff3b82f6",
-            "description": "Colour of the glow"
+            "description": "Color of the glow"
         }
     ]
 }

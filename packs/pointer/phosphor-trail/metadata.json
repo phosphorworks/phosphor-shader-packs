@@ -18,7 +18,7 @@
             "default": 6.0,
             "min": 1.0,
             "max": 24.0,
-            "description": "Width of the bright core of the stroke (px)"
+            "description": "Width of the bright core, in px"
         },
         {
             "id": "lifetime",
@@ -27,7 +27,7 @@
             "default": 0.9,
             "min": 0.2,
             "max": 2.0,
-            "description": "How long a point on the path stays lit (seconds)"
+            "description": "How long a point on the path stays lit, in seconds"
         },
         {
             "id": "glow",
@@ -36,7 +36,7 @@
             "default": 1.2,
             "min": 0.0,
             "max": 3.0,
-            "description": "Strength of the soft bloom around the core, 0 to leave only the core"
+            "description": "Strength of the glow around the stroke, where 0 turns it off"
         },
         {
             "id": "reach",
@@ -45,7 +45,7 @@
             "default": 96.0,
             "min": 16.0,
             "max": 256.0,
-            "description": "How far the glow may paint from the path (px). Lower it to shrink the area redrawn each frame, raise it if a wide stroke's bloom looks cut off"
+            "description": "How far the glow reaches from the path, in px"
         },
         {
             "id": "colorCycle",
@@ -54,7 +54,7 @@
             "default": 10.0,
             "min": 0.0,
             "max": 60.0,
-            "description": "Seconds the colour takes to travel once through the whole spectrum, 0 to hold one colour"
+            "description": "Seconds for one pass through the spectrum, where 0 keeps one color"
         },
         {
             "id": "activationSpeed",
@@ -63,7 +63,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 2000.0,
-            "description": "Pointer speed that a stroke must reach before it is drawn (px per second), 0 to always draw"
+            "description": "Pointer speed needed to draw, in px per second, where 0 always draws"
         },
         {
             "id": "smoothing",
@@ -72,7 +72,7 @@
             "default": 0.35,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much the path is smoothed before it is drawn, 0 to follow it exactly"
+            "description": "How much the path is smoothed, where 0 follows it exactly"
         },
         {
             "id": "clickFlare",
@@ -81,7 +81,7 @@
             "default": 0.9,
             "min": 0.0,
             "max": 2.0,
-            "description": "Brightness of the pulse a click sends along the stroke, 0 to disable"
+            "description": "Brightness of the click pulse, where 0 turns it off"
         }
     ]
 }

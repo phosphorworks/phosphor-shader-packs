@@ -15,7 +15,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How visible the surface stays, where 1.0 is fully opaque and 0.0 is invisible"
+            "description": "Opacity of the window, where 0 is invisible"
         },
         {
             "id": "tintStrength",
@@ -24,14 +24,14 @@
             "default": 0.0,
             "min": 0.0,
             "max": 1.0,
-            "description": "How strongly the tint colour blends over the surface, where 0 keeps it untinted"
+            "description": "Strength of the tint color, where 0 turns it off"
         },
         {
             "id": "tintColor",
             "name": "Tint colour",
             "type": "color",
             "default": "#ff3daee9",
-            "description": "Colour the surface is washed with when the tint strength is above zero"
+            "description": "Tint color"
         }
     ]
 }
