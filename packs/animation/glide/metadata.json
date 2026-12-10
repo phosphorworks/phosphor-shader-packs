@@ -1,7 +1,7 @@
 {
     "id": "glide",
     "name": "Glide",
-    "description": "Smooth slide-and-fade glide entrance/exit.",
+    "description": "The window slides and fades in or out.",
     "author": "Phosphor Works (ported from Burn-My-Windows by Simon Schneegans, https://github.com/Schneegans/Burn-My-Windows)",
     "version": "1.0",
     "category": "Slide",

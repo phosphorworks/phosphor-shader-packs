@@ -1,7 +1,7 @@
 {
     "id": "flow",
     "name": "Flow",
-    "description": "Geometry move and resize transition where the window streams into its destination zone instead of sliding across rigidly. The edge facing the target arrives first and the trailing rows lag and catch up, so the window looks like it is being poured into the slot, with the old frame cross-fading into the live content as each region settles.",
+    "description": "The window flows into its new zone. The edge nearest the target arrives first and the rest follows, as if poured into the slot.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Geometry",

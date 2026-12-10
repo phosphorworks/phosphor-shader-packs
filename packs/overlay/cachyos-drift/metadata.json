@@ -2,7 +2,7 @@
     "id": "cachyos-drift",
     "name": "CachyOS Drift",
     "category": "Branded",
-    "description": "Multiple procedural CachyOS logos drawn as SDF geometry drift independently through the scene. Each facet animates with per-segment audio reactivity, bass-driven facet scatter, shockwave rings, and faceted edge sparks",
+    "description": "CachyOS logos drift through the zones. Each logo reacts to audio with scattering facets, rings and sparks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

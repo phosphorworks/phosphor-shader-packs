@@ -1,7 +1,7 @@
 {
     "id": "honeycomb",
     "name": "Honeycomb",
-    "description": "A hexagonal-grid radial wipe where cells reveal and hide from the centre outward",
+    "description": "Hexagon cells show or hide the window from the center outward.",
     "author": "arch-disciple, ported by Phosphor Works",
     "version": "1.0",
     "category": "Tile",

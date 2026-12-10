@@ -1,7 +1,7 @@
 {
     "id": "strip-motion-blur",
     "name": "Strip Motion Blur",
-    "description": "Motion blur on the scrolling strip. The blur follows the scroll speed and fades out as the strip settles.",
+    "description": "The strip blurs in the direction of the scroll. The blur follows the scroll speed.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Distortion",

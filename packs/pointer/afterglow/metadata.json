@@ -1,7 +1,7 @@
 {
     "id": "afterglow",
     "name": "Afterglow",
-    "description": "The pointer leaves a glow on the screen that fades where it was, the way a phosphor screen keeps a faint image of what was just drawn. Wherever the pointer passes the glow is refreshed, and everywhere else it dims a little each frame until it is gone. The glow is kept on its own canvas from one frame to the next, so a long stroke fades along its whole length rather than being cut off behind the pointer.",
+    "description": "The pointer leaves a glow that fades slowly, like the image on an old screen. A long stroke fades along its full length.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Trail",

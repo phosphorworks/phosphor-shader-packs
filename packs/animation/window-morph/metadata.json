@@ -1,7 +1,7 @@
 {
     "id": "window-morph",
     "name": "Window Morph",
-    "description": "Geometry move and resize transition. The window jumps to its destination instantly, and this shader animates the drawn rect from the old geometry to the new one. The content is drawn at its final size the whole way, so a snap, tile or reflow slides and crops into place with the window's pixels staying exactly as sharp as they are when it settles.",
+    "description": "The window frame moves and resizes from the old position to the new position. The content stays sharp all the time.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Geometry",

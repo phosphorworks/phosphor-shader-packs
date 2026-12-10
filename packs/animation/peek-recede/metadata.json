@@ -1,7 +1,7 @@
 {
     "id": "peek-recede",
     "name": "Peek Recede",
-    "description": "Shrinks the windows toward a chosen point and fades them out as they darken, so they recede into depth and reveal the desktop behind them.",
+    "description": "The windows shrink toward a point, get darker and fade, and show the desktop.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Zoom",

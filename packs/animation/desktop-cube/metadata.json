@@ -1,7 +1,7 @@
 {
     "id": "desktop-cube",
     "name": "Desktop Cube",
-    "description": "Rotates the two desktops past each other like the faces of a spinning cube. This is the classic desktop switcher look.",
+    "description": "The two desktops turn past each other like the faces of a turning cube.",
     "author": "Phosphor Works (ported from GL-Transitions cube by gre, MIT)",
     "version": "1.0",
     "category": "3D",

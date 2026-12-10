@@ -1,7 +1,7 @@
 {
     "id": "arc",
     "name": "Arc",
-    "description": "Short lightning arcs snap between points the pointer has just passed through. Each arc is a crooked line with a hot white centre and a coloured glow around it, and the whole set is re-rolled many times a second so it crackles. Moving fast lights more arcs and brightens them. Slow down and one dim arc is left, and stopping puts it out. Clicking throws a fan of extra arcs out from the press point.",
+    "description": "Short lightning arcs crackle along the path of the pointer. Faster movement gives more and brighter arcs, and a click throws out extra arcs.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Electric",

@@ -1,7 +1,7 @@
 {
     "id": "border-rgb",
     "name": "RGB Cycle",
-    "description": "Rounded corners and a window border painted as a full colour wheel wrapped around the frame, slowly rotating. The classic gaming-rig ring. Set the speed to zero for a still rainbow.",
+    "description": "A rainbow border that turns slowly around the window. Set the speed to 0 for a still rainbow.",
     "author": "Phosphor Works",
     "version": "1.1",
     "category": "Borders",

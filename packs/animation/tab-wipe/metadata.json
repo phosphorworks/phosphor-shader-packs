@@ -1,7 +1,7 @@
 {
     "id": "tab-wipe",
     "name": "Tab Wipe",
-    "description": "Sweeps the tab you picked across the column over the one you left, with a soft edge you can widen into a gradient or tighten to a hard line. Neither tab moves, so the column stays put while its contents change.",
+    "description": "The new tab moves across the column over the old tab, with a soft or hard edge.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

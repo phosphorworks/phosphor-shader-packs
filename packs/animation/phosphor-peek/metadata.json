@@ -1,7 +1,7 @@
 {
     "id": "phosphor-peek",
     "name": "Phosphor Peek",
-    "description": "Reveals the desktop in the official Phosphor style. The windows de-energize like a circuit shutting down, a front sweeps across along glowing traces, and the pixels drain along them into the brand gradient as the desktop is left behind.",
+    "description": "The windows go dark like a circuit that turns off. A glowing front moves across and shows the desktop.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

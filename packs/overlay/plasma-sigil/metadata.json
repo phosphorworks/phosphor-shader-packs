@@ -2,7 +2,7 @@
     "id": "plasma-sigil",
     "name": "Plasma Sigil",
     "category": "Energy",
-    "description": "The PlasmaZones icon rendered as a glowing holographic energy sigil. Five zone rectangles from the app icon are recreated with signed distance fields and animated with gradient energy flow, racing perimeter pulses, and energy bridge connections through the layout dividers. Bass pulses the sigil and expands the glow, mids cycle the gradient palette, and treble spawns edge sparks along the icon strokes",
+    "description": "The PlasmaZones icon as a glowing sign. Energy flows through its five zones, and the bass, mids and treble change the glow, colors and sparks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

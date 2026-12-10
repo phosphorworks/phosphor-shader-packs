@@ -1,7 +1,7 @@
 {
     "id": "border-double",
     "name": "Double Border",
-    "description": "Rounded corners with two concentric border lines separated by a clear gap, each with its own width and colour. The lines dim when the surface loses focus.",
+    "description": "A border of two lines with a gap between them. Each line has its own width and color.",
     "author": "Phosphor Works",
     "version": "1.1",
     "category": "Borders",

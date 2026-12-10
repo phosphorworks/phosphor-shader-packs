@@ -1,7 +1,7 @@
 {
     "id": "dissolve",
     "name": "Dissolve",
-    "description": "Noise-based dissolve transition with configurable grain",
+    "description": "The window dissolves through a noise pattern.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Fade",

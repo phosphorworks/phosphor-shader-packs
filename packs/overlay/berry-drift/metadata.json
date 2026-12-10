@@ -2,7 +2,7 @@
     "id": "berry-drift",
     "name": "Berry Drift",
     "category": "Organic",
-    "description": "Organic metaball blobs in berry and violet tones with mint sparkles, bubblegum glow halos, and a deep purple-black backdrop",
+    "description": "Soft berry and violet blobs with mint sparkles and pink glows, on a dark purple background.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

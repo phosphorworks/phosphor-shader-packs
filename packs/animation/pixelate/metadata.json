@@ -1,7 +1,7 @@
 {
     "id": "pixelate",
     "name": "Pixelate",
-    "description": "Progressive pixelation transition that dissolves into blocks",
+    "description": "The window breaks into larger and larger pixel blocks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Pixelation",

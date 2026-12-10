@@ -1,7 +1,7 @@
 {
     "id": "hexagon",
     "name": "Hexagon",
-    "description": "A Tron-style hex-tile dissolve. The window splits into shrinking hexagonal tiles overlaid with glowing edge lines",
+    "description": "The window breaks into shrinking hexagon tiles with glowing edges.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Tile",

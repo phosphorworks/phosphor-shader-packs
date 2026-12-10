@@ -1,7 +1,7 @@
 {
     "id": "border-marching",
     "name": "Marching Ants",
-    "description": "Rounded corners and a dashed window border whose dashes march around the frame, the classic selection marquee. The motion dims when the surface loses focus.",
+    "description": "A dashed border with dashes that move around the window, like a selection marquee.",
     "author": "Phosphor Works",
     "version": "1.1",
     "category": "Borders",

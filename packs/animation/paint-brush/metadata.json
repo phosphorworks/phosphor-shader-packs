@@ -1,7 +1,7 @@
 {
     "id": "paint-brush",
     "name": "Paint Brush",
-    "description": "Paint-stroke wipe across the surface.",
+    "description": "Brush strokes paint the window on or off.",
     "author": "Phosphor Works (ported from Burn-My-Windows by Simon Schneegans, https://github.com/Schneegans/Burn-My-Windows)",
     "version": "1.0",
     "category": "Slide",

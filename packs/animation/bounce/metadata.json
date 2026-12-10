@@ -1,7 +1,7 @@
 {
     "id": "bounce",
     "name": "Bounce",
-    "description": "The window drops in from above the frame with a decaying bounce.",
+    "description": "The window drops in from above and bounces until it stops.",
     "author": "Phosphor Works (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",
     "category": "Slide",

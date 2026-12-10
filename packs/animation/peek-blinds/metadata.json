@@ -1,7 +1,7 @@
 {
     "id": "peek-blinds",
     "name": "Peek Blinds",
-    "description": "Splits the screen into venetian slats that tilt open one after another, so the windows collapse to thin bands and the desktop shows through as the reveal sweeps across.",
+    "description": "The windows tilt open like the slats of a blind, one after another, and show the desktop.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

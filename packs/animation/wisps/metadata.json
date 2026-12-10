@@ -1,7 +1,7 @@
 {
     "id": "wisps",
     "name": "Wisps",
-    "description": "Sparse animated noise trails dissipate the surface like smoke wisps.",
+    "description": "The window drifts away in thin wisps of smoke.",
     "author": "Phosphor Works (ported from Burn-My-Windows by Simon Schneegans, https://github.com/Schneegans/Burn-My-Windows)",
     "version": "1.0",
     "category": "Particle",

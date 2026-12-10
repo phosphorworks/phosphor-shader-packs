@@ -1,7 +1,7 @@
 {
     "id": "stretch",
     "name": "Stretch",
-    "description": "Geometry move and resize transition with an elastic, rubber-band feel. The leading edge springs into the destination zone first while the rest of the window lags and stretches taut behind it, thinning slightly as it travels, then snaps to fit with a single overshoot before settling.",
+    "description": "The window stretches like rubber into its new zone. The front edge arrives first, and the window snaps to fit.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Geometry",

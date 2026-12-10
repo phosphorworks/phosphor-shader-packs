@@ -1,7 +1,7 @@
 {
     "id": "burst",
     "name": "Burst",
-    "description": "Clicking throws a spray of small bits out of the pointer. They fan out from the press point, arc over under gravity and fade as they fall, and each button throws its own colour. Releasing the button throws a smaller, quicker spray after it. Nothing is drawn while the pointer is only moving.",
+    "description": "A click throws a spray of small bits that fall and fade. The release throws a smaller spray.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Click",

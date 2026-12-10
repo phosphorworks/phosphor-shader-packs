@@ -1,7 +1,7 @@
 {
     "id": "glitch",
     "name": "Glitch",
-    "description": "Digital glitch transition with RGB offset and block displacement",
+    "description": "A digital glitch with color offsets and moving blocks.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Glitch",
