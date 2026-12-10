@@ -11,6 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Added
 
 - The animation uniform contract declares `iLegSeed`, a random value in [0, 1) that the host draws again for each
@@ -76,5 +78,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 The first release. It holds the surface shader packs that the suite ships, in `packs/`. The tag `v0.1.0` is commit `572e2240`, which PlasmaZones and Lambent pin.
 
-[Unreleased]: https://git.phosphor-works.org/phosphor-works-archive/phosphor-shader-packs/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/phosphorworks/phosphor-shader-packs/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/phosphorworks/phosphor-shader-packs/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/phosphorworks/phosphor-shader-packs/releases/tag/v0.1.0
