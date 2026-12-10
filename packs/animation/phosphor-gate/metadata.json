@@ -16,7 +16,7 @@
             "min": 0.1,
             "max": 1.5,
             "step": 0.05,
-            "description": "Scroll speed at which the edge gates reach half strength. Lower values make the gates light up on gentler scrolls.",
+            "description": "Scroll speed for half-strength gates, where lower reacts sooner",
             "group": "Gates"
         },
         {
@@ -27,7 +27,7 @@
             "min": 0.05,
             "max": 0.22,
             "step": 0.01,
-            "description": "How far each edge gate reaches inward at full scroll speed, as a fraction of the strip's work area along the direction it scrolls.",
+            "description": "How far the gates reach in at full scroll speed",
             "group": "Gates"
         },
         {
@@ -38,7 +38,7 @@
             "min": 0.0,
             "max": 2.0,
             "step": 0.05,
-            "description": "Brightness of the gradient glow where content crosses the gates.",
+            "description": "Brightness of the glow where content crosses the gates",
             "group": "Gates"
         },
         {
@@ -49,7 +49,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "How dark content goes while it is still materializing at the arrival edge or draining out at the departure edge.",
+            "description": "How dark content is while it arrives or leaves",
             "group": "Gates"
         },
         {
@@ -60,7 +60,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "Length of the rose afterglow that departing content leaves at the trailing edge.",
+            "description": "Length of the glow that leaving content leaves behind",
             "group": "Gates"
         },
         {
@@ -71,7 +71,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "How raggedly the gate boundary wavers. Zero gives a perfectly straight gate.",
+            "description": "How much the gate edge wavers, where 0 keeps it straight",
             "group": "Boundary"
         },
         {
@@ -82,7 +82,7 @@
             "min": 0.2,
             "max": 3.0,
             "step": 0.1,
-            "description": "Scale of the gate waver across the boundary. Higher values give finer ripples.",
+            "description": "Scale of the gate ripples, where higher is finer",
             "group": "Boundary"
         },
         {
@@ -93,7 +93,7 @@
             "min": 0.0,
             "max": 1.0,
             "step": 0.05,
-            "description": "Strength of the small sparks that feed arriving content through the gate.",
+            "description": "Strength of the sparks on arriving content",
             "group": "Embers"
         },
         {
@@ -104,7 +104,7 @@
             "min": 8.0,
             "max": 60.0,
             "step": 1.0,
-            "description": "How many bands of ember sparks the arrival gate carries. More bands mean narrower sparks, since each one is sized to its band.",
+            "description": "Number of spark bands, where more bands give smaller sparks",
             "group": "Embers"
         },
         {
@@ -115,7 +115,7 @@
             "min": 0.0,
             "max": 0.2,
             "step": 0.01,
-            "description": "How softly the effect fades at the edges of the strip work area.",
+            "description": "How softly the effect fades at the edges of the strip",
             "group": "Boundary"
         },
         { "id": "colorCyan", "name": "Gradient Cyan", "type": "color", "default": "#22D3EE" },

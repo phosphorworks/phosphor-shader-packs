@@ -18,7 +18,7 @@
             "default": 14.0,
             "min": 4.0,
             "max": 48.0,
-            "description": "Width of the stroke where the pointer is moving slowly (px)"
+            "description": "Width of a slow stroke, in px"
         },
         {
             "id": "bleed",
@@ -27,7 +27,7 @@
             "default": 0.6,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much fresh ink spreads outward before it dries, 0 to keep one width"
+            "description": "How far fresh ink spreads, where 0 keeps one width"
         },
         {
             "id": "lifetime",
@@ -36,7 +36,7 @@
             "default": 1.5,
             "min": 0.3,
             "max": 2.5,
-            "description": "How long a point on the stroke lasts before it has dried away (seconds)"
+            "description": "How long the ink takes to dry, in seconds"
         },
         {
             "id": "smoothing",
@@ -45,7 +45,7 @@
             "default": 0.5,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much the path is smoothed before it is drawn, 0 to follow it exactly"
+            "description": "How much the path is smoothed, where 0 follows it exactly"
         },
         {
             "id": "blot",
@@ -54,14 +54,14 @@
             "default": 0.5,
             "min": 0.0,
             "max": 0.7,
-            "description": "Size of the blot a click leaves, as a share of the stroke width, 0 to disable"
+            "description": "Size of the blot on a click, where 0 turns it off"
         },
         {
             "id": "color",
             "name": "Ink colour",
             "type": "color",
             "default": "#ff2f3566",
-            "description": "Colour of the ink"
+            "description": "Color of the ink"
         }
     ]
 }

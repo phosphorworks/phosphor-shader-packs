@@ -18,7 +18,7 @@
             "default": 26.0,
             "min": 4.0,
             "max": 120.0,
-            "description": "Radius of the round bloom at the middle (px). It cannot grow past the spike length, which is the edge of the drawn area"
+            "description": "Radius of the round glow at the center, in px"
         },
         {
             "id": "spikeCount",
@@ -27,7 +27,7 @@
             "default": 4,
             "min": 0,
             "max": 12,
-            "description": "How many spikes radiate from the bloom, spread evenly around it"
+            "description": "Number of spikes"
         },
         {
             "id": "spikeLength",
@@ -36,7 +36,7 @@
             "default": 90.0,
             "min": 10.0,
             "max": 400.0,
-            "description": "How far a spike reaches from the middle before it tapers away (px)"
+            "description": "Length of a spike, in px"
         },
         {
             "id": "spikeWidth",
@@ -45,7 +45,7 @@
             "default": 3.0,
             "min": 0.5,
             "max": 12.0,
-            "description": "Thickness of a spike where it leaves the bloom (px)"
+            "description": "Width of a spike at its base, in px"
         },
         {
             "id": "spikeAngle",
@@ -54,7 +54,7 @@
             "default": 0.0,
             "min": 0.0,
             "max": 360.0,
-            "description": "Rotation of the whole set of spikes (degrees)"
+            "description": "Rotation of the spikes, in degrees"
         },
         {
             "id": "intensity",
@@ -63,7 +63,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 3.0,
-            "description": "Brightness of the flash. Set it to 0 to turn the pack off"
+            "description": "Brightness of the flash, where 0 turns the pack off"
         },
         {
             "id": "duration",
@@ -72,28 +72,28 @@
             "default": 0.2,
             "min": 0.05,
             "max": 0.5,
-            "description": "How long the flash lasts before it is gone (seconds)"
+            "description": "How long the flash lasts, in seconds"
         },
         {
             "id": "colorLeft",
             "name": "Left button",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Flash colour for the left button"
+            "description": "Color for the left button"
         },
         {
             "id": "colorRight",
             "name": "Right button",
             "type": "color",
             "default": "#fff43f5e",
-            "description": "Flash colour for the right button"
+            "description": "Color for the right button"
         },
         {
             "id": "colorMiddle",
             "name": "Middle button",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Flash colour for the middle button"
+            "description": "Color for the middle button"
         }
     ]
 }

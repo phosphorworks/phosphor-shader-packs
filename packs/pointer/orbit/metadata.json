@@ -18,7 +18,7 @@
             "default": 3,
             "min": 1,
             "max": 6,
-            "description": "How many dots circle the pointer"
+            "description": "Number of dots around the pointer"
         },
         {
             "id": "dotSize",
@@ -27,7 +27,7 @@
             "default": 3.0,
             "min": 1.0,
             "max": 10.0,
-            "description": "Radius of each dot (px)"
+            "description": "Radius of each dot, in px"
         },
         {
             "id": "radius",
@@ -36,7 +36,7 @@
             "default": 34.0,
             "min": 8.0,
             "max": 160.0,
-            "description": "Radius of the ring of dots, before the dots' own size is taken out of it so they stay inside the drawn area (px)"
+            "description": "Radius of the ring of dots, in px"
         },
         {
             "id": "speedGrowth",
@@ -45,7 +45,7 @@
             "default": 0.7,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much faster movement widens the ring, 0 to hold it at the full radius"
+            "description": "How much speed widens the ring, where 0 keeps the full radius"
         },
         {
             "id": "orbitRate",
@@ -54,7 +54,7 @@
             "default": 0.8,
             "min": 0.05,
             "max": 4.0,
-            "description": "Turns per second the dots make around the pointer"
+            "description": "Turns per second of the dots around the pointer"
         },
         {
             "id": "lag",
@@ -63,7 +63,7 @@
             "default": 0.06,
             "min": 0.0,
             "max": 0.25,
-            "description": "How far behind the cursor the ring hangs while moving (seconds), 0 to keep it centred"
+            "description": "Delay of the ring behind the pointer, in seconds"
         },
         {
             "id": "smear",
@@ -72,7 +72,7 @@
             "default": 0.35,
             "min": 0.0,
             "max": 1.0,
-            "description": "How much each dot stretches along its direction of travel at speed, 0 to keep it round"
+            "description": "How much the dots stretch at speed, where 0 keeps them round"
         },
         {
             "id": "clickPush",
@@ -81,21 +81,21 @@
             "default": 18.0,
             "min": 0.0,
             "max": 80.0,
-            "description": "How far a click throws the dots outward before they spring back (px), 0 to disable"
+            "description": "How far a click pushes the dots out, in px, where 0 turns it off"
         },
         {
             "id": "colorA",
             "name": "First colour",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Colour of the first dot"
+            "description": "Color of the first dot"
         },
         {
             "id": "colorB",
             "name": "Last colour",
             "type": "color",
             "default": "#ffa855f7",
-            "description": "Colour the remaining dots shade toward"
+            "description": "Color that the other dots shade toward"
         }
     ]
 }

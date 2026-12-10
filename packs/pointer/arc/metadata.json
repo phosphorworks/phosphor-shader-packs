@@ -18,7 +18,7 @@
             "default": 5,
             "min": 1,
             "max": 8,
-            "description": "How many arcs a fast-moving pointer lights at once"
+            "description": "Number of arcs at one time"
         },
         {
             "id": "reach",
@@ -27,7 +27,7 @@
             "default": 90.0,
             "min": 16.0,
             "max": 256.0,
-            "description": "How far an arc may stretch from where it starts (px)"
+            "description": "Maximum arc length from its start, in px"
         },
         {
             "id": "jaggedness",
@@ -36,7 +36,7 @@
             "default": 0.55,
             "min": 0.0,
             "max": 1.0,
-            "description": "How far each arc kinks away from a straight line, 0 for straight bolts"
+            "description": "How much each arc kinks, where 0 gives straight arcs"
         },
         {
             "id": "crackleRate",
@@ -45,7 +45,7 @@
             "default": 20.0,
             "min": 1.0,
             "max": 30.0,
-            "description": "How many times a second the arcs are re-rolled to new points"
+            "description": "How many times per second the arcs change"
         },
         {
             "id": "intensity",
@@ -54,7 +54,7 @@
             "default": 1.0,
             "min": 0.0,
             "max": 2.0,
-            "description": "Overall brightness of the arcs"
+            "description": "Brightness of the arcs"
         },
         {
             "id": "clickBurst",
@@ -63,7 +63,7 @@
             "default": 6,
             "min": 0,
             "max": 8,
-            "description": "How many extra arcs a click throws out from the press point, 0 to disable"
+            "description": "Extra arcs on a click, where 0 turns them off"
         },
         {
             "id": "activationSpeed",
@@ -72,14 +72,14 @@
             "default": 0.0,
             "min": 0.0,
             "max": 2000.0,
-            "description": "Pointer speed that a stroke must reach before arcs are drawn (px per second), 0 to always draw them"
+            "description": "Pointer speed needed to draw, in px per second, where 0 always draws"
         },
         {
             "id": "color",
             "name": "Arc colour",
             "type": "color",
             "default": "#ff22d3ee",
-            "description": "Colour of the glow around each arc"
+            "description": "Color of the glow around each arc"
         }
     ]
 }

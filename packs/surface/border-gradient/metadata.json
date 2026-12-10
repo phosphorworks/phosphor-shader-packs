@@ -15,7 +15,7 @@
             "default": 2,
             "min": 0,
             "max": 20,
-            "description": "Thickness of the gradient border (px). At 0 the pack draws nothing at all and the window keeps its own corners, so use a backdrop pack if you want rounding without a band."
+            "description": "Border width in px, where 0 turns the border off"
         },
         {
             "id": "cornerRadius",
@@ -24,14 +24,14 @@
             "default": 8,
             "min": 0,
             "max": 64,
-            "description": "Roundness of the corners (px, 0 for square)"
+            "description": "Corner rounding in px, where 0 gives square corners"
         },
         {
             "id": "roundBottomCorners",
             "name": "Round bottom corners",
             "type": "bool",
             "default": true,
-            "description": "Round the bottom corners as well as the top. Turn off to round only the top two, for a pane that sits against a panel or the screen edge. Every pack in the chain that offers this setting follows one answer, so their bottom corners are all rounded or all square. Set it on any pack and the whole chain follows. Where two packs have it set differently, the one earliest in the chain wins."
+            "description": "Round the bottom corners too, on every pack in the chain"
         },
         {
             "id": "edgeSoftness",
@@ -40,7 +40,7 @@
             "default": 0.7,
             "min": 0.1,
             "max": 2.0,
-            "description": "Anti-alias feather of the border and the pane edge, in device pixels, so it does not grow with display scaling. Lower is crisper."
+            "description": "Edge anti-aliasing width in px, where lower is crisper"
         },
         {
             "id": "gradientAngle",
@@ -49,21 +49,21 @@
             "default": 45.0,
             "min": 0.0,
             "max": 359.0,
-            "description": "Direction of the gradient across the frame (degrees), measured across the pane rather than on screen. On a diagonal the ramp finishes about 71 per cent of the way to each corner, so the outer stretch beyond that is flat colour."
+            "description": "Direction of the gradient, in degrees"
         },
         {
             "id": "colorA",
             "name": "First colour",
             "type": "color",
             "default": "#ff3daee9",
-            "description": "Gradient start colour"
+            "description": "Gradient start color"
         },
         {
             "id": "colorB",
             "name": "Second colour",
             "type": "color",
             "default": "#ff9b59b6",
-            "description": "Gradient end colour"
+            "description": "Gradient end color"
         }
     ]
 }
