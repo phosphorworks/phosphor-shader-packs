@@ -72,14 +72,14 @@
         },
         {
             "id": "colorA",
-            "name": "Grid colour",
+            "name": "Grid color",
             "type": "color",
             "default": "#803daee9",
             "description": "Color of the dim circuit grid"
         },
         {
             "id": "colorB",
-            "name": "Pulse colour",
+            "name": "Pulse color",
             "type": "color",
             "default": "#ff55aaff",
             "description": "Color of the data pulses"

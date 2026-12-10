@@ -50,7 +50,7 @@
         },
         {
             "id": "tintColor",
-            "name": "Tint colour",
+            "name": "Tint color",
             "type": "color",
             "default": "#ff1d1d2e",
             "description": "Tint color",

@@ -55,21 +55,21 @@
         },
         {
             "id": "activeColor",
-            "name": "Active colour",
+            "name": "Active color",
             "type": "color",
             "default": "#ff3daee9",
             "description": "Border color of the focused window"
         },
         {
             "id": "inactiveColor",
-            "name": "Inactive colour",
+            "name": "Inactive color",
             "type": "color",
             "default": "#ff5c6370",
             "description": "Border color of an unfocused window"
         },
         {
             "id": "pulseColor",
-            "name": "Pulse colour",
+            "name": "Pulse color",
             "type": "color",
             "default": "#fff67400",
             "description": "Color of the border on a beat"

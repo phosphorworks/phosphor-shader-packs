@@ -61,7 +61,7 @@
         },
         {
             "id": "activeColor",
-            "name": "Focused colour",
+            "name": "Focused color",
             "type": "color",
             "default": "#e63daee9",
             "description": "Rail color at the ends, on the focused window"
@@ -75,7 +75,7 @@
         },
         {
             "id": "inactiveColor",
-            "name": "Unfocused colour",
+            "name": "Unfocused color",
             "type": "color",
             "default": "#735c6370",
             "description": "Rail color of an unfocused window"

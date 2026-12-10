@@ -76,7 +76,7 @@
         },
         {
             "id": "carry",
-            "name": "Colour Carry",
+            "name": "Color Carry",
             "type": "float",
             "default": 0.35,
             "min": 0.0,
