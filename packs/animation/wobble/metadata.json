@@ -1,7 +1,7 @@
 {
     "id": "wobble",
     "name": "Wobbly Move",
-    "description": "Drag transition that turns the window into a sheet of fabric held at the point you grab, so the rest drapes and trails behind, driven by a neighbour-coupled spring simulation. Every physics knob is exposed so the feel can be dialled from taut cloth to loose jelly.",
+    "description": "While you drag a window, it moves like cloth held at the point that you grab. You can set it from tight cloth to loose jelly.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Physics",

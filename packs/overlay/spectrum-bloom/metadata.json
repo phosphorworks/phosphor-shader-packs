@@ -2,7 +2,7 @@
     "id": "spectrum-bloom",
     "name": "Spectrum Bloom",
     "category": "Audio Visualizer",
-    "description": "A polar spectrum contour seen through the zone, morphing with the full frequency spectrum. Bass to treble maps around the circle, and every bar defines the shape. Works best with 256 spectrum bars. Enable CAVA audio visualization in settings.",
+    "description": "A round audio spectrum changes shape with the music. It works best with 256 spectrum bars.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

@@ -1,7 +1,7 @@
 {
     "id": "ink",
     "name": "Ink",
-    "description": "The pointer draws with a brush. The stroke is opaque and matte with a clean edge, and it is broad where you moved slowly and thins to a hairline where you moved quickly, the way a brush answers to the speed of the hand. Fresh ink spreads a little for a moment, the way it soaks into paper, then it stops spreading and dries. Because the drying follows the age of the ink, the far end of the stroke lifts away first and the part next to the pointer is the last to go. A click leaves a round blot at the spot.",
+    "description": "The pointer draws with a brush. The stroke is wide when you move slowly and thin when you move fast, and it dries from the far end.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Trail",

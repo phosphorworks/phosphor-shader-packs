@@ -1,7 +1,7 @@
 {
     "id": "flash",
     "name": "Flash",
-    "description": "Clicking sets off a short snap of light at the pointer. A soft round bloom lights up with thin bright spikes radiating from it, the way a lens flare does, and it is gone again in a fifth of a second. Each button has its own colour. Nothing is drawn while the pointer is only moving.",
+    "description": "A click makes a short flash of light with thin spikes, like a lens flare. Each button has its own color.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Click",

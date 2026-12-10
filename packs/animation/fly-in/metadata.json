@@ -1,7 +1,7 @@
 {
     "id": "fly-in",
     "name": "Fly-In",
-    "description": "Translates the surface in from the closest horizontal screen edge.",
+    "description": "The window moves in from the nearest side of the screen.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

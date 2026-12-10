@@ -1,7 +1,7 @@
 {
     "id": "pixel-wheel",
     "name": "Pixel Wheel",
-    "description": "A pixelated clockwise spoke dissolve. Pixels fade away in spinning wedge sectors around the window centre",
+    "description": "Pixel wedges turn around the center of the window and fade away.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Pixelation",

@@ -1,7 +1,7 @@
 {
     "id": "phosphor-iris",
     "name": "Phosphor Iris",
-    "description": "A ring of plasma opens from the centre of a scrolling column and swaps its tabs, in the Phosphor style. Inside the ring the tab you picked has already formed, while outside it the tab you left drains toward a dark navy silhouette as the ring closes on it. The rim is turbulent and carries the brand gradient from cyan at the centre to rose at the corners, with soft tendrils reaching ahead of it and ember sparks shed in its wake. Once the ring clears the corners the swap is done and nothing glows.",
+    "description": "A ring of light opens from the center of a column and changes the tab. The ring glows in the brand gradient and drops embers behind it.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

@@ -1,7 +1,7 @@
 {
     "id": "phosphor-transfer",
     "name": "Phosphor Transfer",
-    "description": "Switching tabs in a scrolling column breaks the old tab up into embers that re-settle as the new one. A ragged frontier climbs the column and the material comes apart along it, brightest right where the handover is happening, with the brand gradient from cyan to rose riding the sparks. Both tabs stay fully covered the whole way, so the column never shows the desktop behind it.",
+    "description": "The old tab breaks into embers that settle into the new tab. A ragged front moves up the column, and the column stays covered the whole time.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Particle",

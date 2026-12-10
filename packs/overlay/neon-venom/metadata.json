@@ -2,7 +2,7 @@
     "id": "neon-venom",
     "name": "Neon Venom",
     "category": "Cyberpunk",
-    "description": "Organic bioluminescent venom veins pulse through toxic pools with rising acid bubbles and venomous mist, inspired by Neon Venom",
+    "description": "Glowing veins pulse through toxic pools, with acid bubbles and mist.",
     "author": "Phosphor Works",
     "version": "1.1",
     "fragmentShader": "effect.frag",

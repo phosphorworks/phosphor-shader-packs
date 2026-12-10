@@ -1,7 +1,7 @@
 {
     "id": "slidefade",
     "name": "Slide Fade",
-    "description": "Combined slide and opacity fade transition with soft edge",
+    "description": "The window slides and fades, with a soft edge.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

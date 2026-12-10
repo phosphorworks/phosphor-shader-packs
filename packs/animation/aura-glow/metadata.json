@@ -1,7 +1,7 @@
 {
     "id": "aura-glow",
     "name": "Aura Glow",
-    "description": "The window crops into a colour-shifting glowing orb that fades out, using a square-to-circle gradient with a hue-cycling rim",
+    "description": "The window shrinks into a glowing orb with a rim that changes color, and the orb fades out.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Fade",

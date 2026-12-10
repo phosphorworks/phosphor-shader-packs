@@ -1,7 +1,7 @@
 {
     "id": "popin",
     "name": "Pop In",
-    "description": "Scale-from-center pop-in with overshoot and opacity fade",
+    "description": "The window grows from its center, goes slightly too far and settles, as it fades in.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

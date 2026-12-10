@@ -1,7 +1,7 @@
 {
     "id": "tab-fade",
     "name": "Tab Fade",
-    "description": "Cross-fade between the two tabs of a scrolling column. The tab you left dissolves into the one you picked, both at the same size in the same place, so the column reads as one surface changing its contents rather than two windows swapping.",
+    "description": "The old tab fades into the new tab in the same place.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Fade",

@@ -1,7 +1,7 @@
 {
     "id": "prism",
     "name": "Prism",
-    "description": "The pointer draws a stroke of light that splits into its colours. Move slowly and it is a single white filament. As the pointer speeds up the filament spreads across the width of the stroke into the full spectrum, cyan along one edge and rose along the other, and it draws back together as the hand slows again. A click throws the split wide open for an instant.",
+    "description": "The pointer draws a white line of light. At speed, the line spreads into a full spectrum from cyan to rose.",
     "author": "Phosphor Works",
     "version": "0.1",
     "category": "Trail",

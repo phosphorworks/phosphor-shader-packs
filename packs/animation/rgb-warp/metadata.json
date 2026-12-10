@@ -1,7 +1,7 @@
 {
     "id": "rgb-warp",
     "name": "RGB Warp",
-    "description": "A vertical chromatic-aberration ripple. The RGB channels lift off the top of the window at slightly different speeds",
+    "description": "The red, green and blue channels lift off the top of the window at different speeds.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Glitch",

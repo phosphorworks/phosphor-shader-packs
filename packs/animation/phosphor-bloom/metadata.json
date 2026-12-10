@@ -1,7 +1,7 @@
 {
     "id": "phosphor-bloom",
     "name": "Phosphor Bloom",
-    "description": "The window fills with light along a diagonal sweep in the official Phosphor style. Ahead of the front the surface is a dark navy silhouette, and the front itself carries the brand gradient from cyan to rose with a soft shimmering glow.",
+    "description": "Light fills the window along a diagonal sweep. Ahead of the front the window is a dark navy shape, and the front glows in the brand gradient.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

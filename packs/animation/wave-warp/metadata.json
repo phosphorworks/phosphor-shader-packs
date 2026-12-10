@@ -1,7 +1,7 @@
 {
     "id": "wave-warp",
     "name": "Wave Warp",
-    "description": "A soft directional wave wipe with scale-warp. The surface contracts inward as it sweeps across. A Front Speed of 1 or higher lets the wipe complete early and hold revealed. This subsumes the former crosswarp shader.",
+    "description": "A soft wave moves across the window and pulls it inward.",
     "author": "Phosphor Works (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",
     "category": "Slide",

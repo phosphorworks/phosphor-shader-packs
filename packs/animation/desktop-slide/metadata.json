@@ -1,7 +1,7 @@
 {
     "id": "desktop-slide",
     "name": "Desktop Slide",
-    "description": "Slides the incoming desktop in as the outgoing one slides out.",
+    "description": "The new desktop slides in as the old desktop slides out.",
     "author": "Phosphor Works (ported from GL-Transitions directional by gre, MIT)",
     "version": "1.0",
     "category": "Slide",

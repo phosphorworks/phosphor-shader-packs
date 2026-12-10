@@ -1,7 +1,7 @@
 {
     "id": "tv",
     "name": "TV Effect",
-    "description": "An old-CRT power-off. The window collapses vertically to a horizontal line, then horizontally to a point, then flashes",
+    "description": "The window turns off like an old TV. It collapses to a line, then to a point, then flashes.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

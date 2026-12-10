@@ -1,7 +1,7 @@
 {
     "id": "border",
     "name": "Border",
-    "description": "Rounded corners and a window border. Clips the surface to a rounded rectangle and lays a configurable border band over the desktop, so a translucent border blends with what is behind the surface rather than its own content.",
+    "description": "Rounded corners and a border. A translucent border shows the desktop behind it.",
     "author": "Phosphor Works",
     "version": "1.3",
     "category": "Borders",

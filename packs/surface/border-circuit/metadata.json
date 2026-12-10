@@ -1,7 +1,7 @@
 {
     "id": "border-circuit",
     "name": "Circuit Border",
-    "description": "Rounded corners and a window border textured as a hex circuit, with bright data pulses travelling around the band over a dim base grid. The cells flicker faintly and the whole band dims when the surface loses focus.",
+    "description": "A border with a hexagon circuit pattern and bright pulses that move around it. The border dims when the window loses focus.",
     "author": "Phosphor Works",
     "version": "1.1",
     "category": "Borders",

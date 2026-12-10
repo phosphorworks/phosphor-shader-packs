@@ -1,7 +1,7 @@
 {
     "id": "desktop-slidefade",
     "name": "Desktop Slide & Fade",
-    "description": "Slides the desktops a short way while cross-fading between them, the way Hyprland's slidefade switches workspaces.",
+    "description": "The desktops slide a short distance and fade into each other.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Slide",

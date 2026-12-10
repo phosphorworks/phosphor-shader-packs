@@ -1,7 +1,7 @@
 {
     "id": "desktop-phosphor",
     "name": "Desktop Phosphor",
-    "description": "Switches desktops over a circuit of light in the official Phosphor style. Signal pulses race along glowing traces in the switch direction, nodes flare as each pulse arrives, and the new desktop floods outward from every lit node behind a thin front carrying the brand gradient.",
+    "description": "Light pulses run along glowing traces in the direction of the switch. The new desktop spreads out from each lit node behind a thin front in the brand gradient.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

@@ -1,7 +1,7 @@
 {
     "id": "filament",
     "name": "Filament",
-    "description": "A tube of light of one steady width, with bright nodes running along inside it. The nodes travel toward the pointer and speed up as the hand does, so the stroke reads as something carrying current rather than something fading. A click fires a single bright packet down the whole length. The colour drifts through the spectrum as the seconds pass.",
+    "description": "A tube of light with bright nodes that move toward the pointer. A click sends a bright pulse along the tube.",
     "author": "Phosphor Works",
     "version": "0.1",
     "category": "Trail",

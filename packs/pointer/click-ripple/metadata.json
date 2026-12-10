@@ -1,7 +1,7 @@
 {
     "id": "click-ripple",
     "name": "Click Ripple",
-    "description": "Every click sends a ring rippling out from the pointer. Pressing a button launches a ring that eases outward and fades as it grows, and releasing it sends a thinner second ring after the first. Each button has its own ring colour. The rings draw over the cursor so they stay visible on top of it.",
+    "description": "Each click sends a ring out from the pointer, and the release sends a thinner ring. Each button has its own color.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Click",

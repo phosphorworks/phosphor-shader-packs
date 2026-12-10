@@ -2,7 +2,7 @@
     "id": "nixos-drift",
     "name": "NixOS Drift",
     "category": "Branded",
-    "description": "A procedural NixOS snowflake logo with 6-fold SDF geometry and a two-tone twilight gradient fill drifts through a crystal field. Aurora curtains, constellation particles, crystal growth lines, and a border of hexagonal cells that light up in a wave travelling round the zone all animate with per-arm audio reactivity",
+    "description": "A NixOS snowflake logo drifts through a field of crystals and aurora. A wave of light moves around the zone border, and each part reacts to audio.",
     "author": "Phosphor Works",
     "version": "1.0",
     "fragmentShader": "effect.frag",

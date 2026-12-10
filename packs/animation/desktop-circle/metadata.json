@@ -1,7 +1,7 @@
 {
     "id": "desktop-circle",
     "name": "Desktop Circle",
-    "description": "Reveals the incoming desktop through a growing circle, or closes the outgoing one into a shrinking circle.",
+    "description": "A growing circle shows the new desktop, or a shrinking circle closes the old desktop.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",

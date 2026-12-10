@@ -1,7 +1,7 @@
 {
     "id": "broken-glass",
     "name": "Broken Glass",
-    "description": "Surface shatters into glass shards that fly apart.",
+    "description": "The window breaks into glass shards that fly apart.",
     "author": "Phosphor Works (ported from Burn-My-Windows by Simon Schneegans, https://github.com/Schneegans/Burn-My-Windows)",
     "version": "1.0",
     "category": "Particle",

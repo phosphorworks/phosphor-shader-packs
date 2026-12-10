@@ -1,7 +1,7 @@
 {
     "id": "phosphor-trail",
     "name": "Phosphor Trail",
-    "description": "A single smooth tube of light follows the recent path of the pointer. A thin bright core sits inside a soft bloom and the stroke keeps the same width from end to end, dimming with age rather than narrowing to a point. The whole tube is one colour at any moment, drawn from the cyan to rose spectrum, and that colour drifts slowly along the spectrum as the seconds pass. A click sends a bright pulse running outward along the stroke. It can be set to appear only once the pointer passes a chosen speed, and to follow a smoothed path so an unsteady hand still gets a clean curve.",
+    "description": "A tube of light follows the path of the pointer. Its color moves slowly through the spectrum, and a click sends a pulse along it.",
     "author": "Phosphor Works",
     "version": "3.0",
     "category": "Trail",

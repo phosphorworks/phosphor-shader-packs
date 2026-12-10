@@ -1,7 +1,7 @@
 {
     "id": "circle",
     "name": "Circle",
-    "description": "Circular reveal expanding from a slightly randomized center, with soft edge falloff.",
+    "description": "A circle grows from near the center and shows the window, with a soft edge.",
     "author": "Phosphor Works (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",
     "category": "Fade",

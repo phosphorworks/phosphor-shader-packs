@@ -1,7 +1,7 @@
 {
     "id": "strip-jelly",
     "name": "Strip Jelly",
-    "description": "The strip wobbles like a soft body while it scrolls. The rows to either side of the strip's middle lag behind it, so the content bows in the direction of travel and relaxes straight as the strip settles.",
+    "description": "The strip bends like jelly while it scrolls, and goes straight again when it stops.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Physics",

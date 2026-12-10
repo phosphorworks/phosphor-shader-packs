@@ -1,7 +1,7 @@
 {
     "id": "charge",
     "name": "Charge",
-    "description": "Moving the pointer builds up a charge in the stroke behind it. A slow drift leaves a thin cyan line, and the longer and faster you move the hotter and wider it runs, climbing the spectrum toward rose. Stopping spends it. A bright pulse travels back down the whole stroke and leaves it quiet again, and a click spends it the same way wherever the pointer happens to be.",
+    "description": "Movement charges the stroke behind the pointer, and it gets wider and hotter. When you stop or click, a bright pulse runs down the stroke.",
     "author": "Phosphor Works",
     "version": "0.1",
     "category": "Trail",

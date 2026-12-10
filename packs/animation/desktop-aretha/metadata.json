@@ -1,7 +1,7 @@
 {
     "id": "desktop-aretha",
     "name": "Desktop Aretha",
-    "description": "Switches desktops hexagon by hexagon along a diagonal data sweep, with a glowing cyan leading edge and pink glitch flashes in the Aretha style.",
+    "description": "The desktop changes hexagon by hexagon along a diagonal sweep. A glowing cyan edge leads, with pink glitch flashes.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Glitch",

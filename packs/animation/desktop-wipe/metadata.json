@@ -1,7 +1,7 @@
 {
     "id": "desktop-wipe",
     "name": "Desktop Wipe",
-    "description": "Sweeps the incoming desktop across the screen behind a soft edge.",
+    "description": "The new desktop moves across the screen behind a soft edge.",
     "author": "Phosphor Works",
     "version": "1.0",
     "category": "Reveal",
