@@ -68,8 +68,8 @@
 // the SPIR-V bake tests cover them. On the kwin branch the two samplers are
 // declared unguarded — KWin's GLShader binds them by uniform location +
 // glActiveTexture, so no layout(binding) qualifier is needed. On the UBO
-// branch they alias user-texture slots 1 and 2 (uStrip = uTexture1, fed via
-// ShaderEffect::setUserTexture; uBelow = uTexture2, deliberately unfed) and
+// branch they alias user-texture slots 1 and 2 (uStrip = uTexture1;
+// uBelow = uTexture2, fed by UBO compositors or left unfed in previews) and
 // the iStrip* scalars come from the AnimationUniforms block's transition
 // tail.
 //
@@ -121,13 +121,10 @@ uniform sampler2D uStrip;
 uniform sampler2D uBelow;
 #else
 #define uStrip uTexture1
-// Slot 2 is never fed on the UBO branch (the preview plays the pack against
-// a stand-in scene that IS the strip layer), and an unfed sampler reads as
-// transparent black there — which makes every use of uBelow below the
-// identity, exactly as intended. That rests on two facts: the preview's
-// bindClassTextures feeds slot 1 only for the strip class, and no strip
-// pack declares textures (a declared texture would land on these slots).
-// Feeding slot 2 turns the subtraction and the compensation on.
+// Slot 2 holds the below-strip backdrop on UBO compositors. Previews leave
+// slot 2 unfed so the 1x1 transparent dummy sampler makes subtraction and
+// re-compositing act as an identity passthrough. No strip pack declares user
+// textures, so slots 1 and 2 stay free.
 #define uBelow uTexture2
 #endif
 
@@ -226,8 +223,8 @@ vec2 stripSampleUv(vec2 uv) {
 // The below-strip content on its own, sampled UNDISPLACED at uv. The
 // strip-layer subtraction and the entry point's re-composite both read it,
 // and a pack that recombines channels from different taps needs it to
-// compensate each channel (see strip-chromatic). On the UBO branch uBelow is
-// unfed and this returns zero.
+// compensate each channel (see strip-chromatic). When a UBO preview leaves
+// uBelow unfed, this returns transparent black.
 vec4 stripBelowColor(vec2 uv) {
     return texture(uBelow, stripSampleUv(uv));
 }
@@ -250,28 +247,24 @@ vec4 getStripColor(vec2 uv) {
     return vec4(max(c.rgb - below.rgb * (1.0 - c.a), vec3(0.0)), c.a);
 }
 
-// The strip pass's final-color hook: put the below-strip content back,
+// The strip pass final-color hook puts the below-strip content back,
 // UNDISPLACED, under whatever the pack produced from the strip layer. This
-// is what makes the wallpaper stand still while a pack warps the columns
-// over it. Overrides the identity default from animation_uniforms.glsl
-// (included by the prologue, so it is already defined here) for the kwin
-// branch only; the UBO branch keeps the identity and its unfed uBelow. The
-// output is opaque: the quad replaces the frame. Alpha is clamped because
-// it is coverage and has no headroom meaning: a third-party pack that let
-// it stray past [0, 1] would add a second wallpaper into the frame or
-// subtract one, both very hard to diagnose. rgb stays unclamped so HDR
-// captures keep their headroom. The center below texel is fetched once
-// more here rather than threaded out of the pack's own fetch; the taps are
-// cache-adjacent and the contract stays a plain vec4 in, vec4 out.
-#ifdef PHOSPHOR_KWIN
+// makes the wallpaper stand still while a pack warps the columns over it.
+// KWin draws with GL_BLEND disabled and requires opaque 1.0 alpha even with
+// no wallpaper; UBO hosts use Porter-Duff src-over alpha so opaque backdrops
+// output 1.0 and unfed transparent dummy textures stay identity passthrough.
 vec4 stripComposite(vec4 packColor) {
-    vec3 below = stripBelowColor(vTexCoord).rgb;
+    vec4 below = stripBelowColor(vTexCoord);
     float a = clamp(packColor.a, 0.0, 1.0);
-    return vec4(packColor.rgb + below * (1.0 - a), 1.0);
+#ifdef PHOSPHOR_KWIN
+    return vec4(packColor.rgb + below.rgb * (1.0 - a), 1.0);
+#else
+    float ba = clamp(below.a, 0.0, 1.0);
+    return vec4(packColor.rgb + below.rgb * (1.0 - a), a + ba * (1.0 - a));
+#endif
 }
 #undef PHOSPHOR_FINALIZE_COLOR
 #define PHOSPHOR_FINALIZE_COLOR(c) stripComposite(c)
-#endif
 
 // 1.0 inside the strip work area, 0.0 outside, with a soft edge of
 // `feather` uv units (of the shorter output axis) so a masked effect fades

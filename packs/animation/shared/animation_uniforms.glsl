@@ -9,7 +9,7 @@
 //     pipeline mandates UBO-bound uniforms; default-block uniforms aren't
 //     supported. The UBO branch below is std140-aligned with
 //     `PhosphorShaders::BaseUniforms` for its 672-byte base, extended to
-//     1344 bytes by `AnimationUniformExtension`.
+//     1376 bytes by `AnimationUniformExtension`.
 //
 //   • Compositor window-content execution (kwin-effect → KWin::GLShader,
 //     classic OpenGL). KWin's `GLShader::setUniform(loc, val)` API
@@ -54,7 +54,7 @@
 // with `PhosphorShaders::BaseUniforms`. The C++ side enforces that via
 // `static_assert(offsetof(...))` in `<PhosphorShaders/BaseUniforms.h>`
 // for every BASE field declared below (through iLegSeed at 664). The
-// extension tail (iSurfaceScreenPos .. iMoveMesh, bytes 672-1343, 1344
+// extension tail (iSurfaceScreenPos .. _animPad0, bytes 672-1375, 1376
 // total) is supplied by AnimationUniformExtension and
 // pinned by the size static_asserts in
 // `<PhosphorAnimation/AnimationUniformExtension.h>`.
@@ -234,10 +234,9 @@ uniform vec2 iAnchorPosInFbo;
 // and the composite the transition samples carries the dim baked in. Applying
 // it again here would dim twice.
 //
-// Daemon-only animations have no window-rule opacity, so the UBO branch
-// supplies it as a `#define` of 1.0 rather than a block member: a pack that
-// reads it still compiles on both branches, which is the parity promise this
-// header makes.
+// UBO hosts declare iWindowOpacity in the AnimationUniforms tail (offset
+// 1360) with a default of 1.0, so daemon and preview paths keep a no-op dim
+// while QRhi compositors push rule-resolved opacity identically to KWin.
 uniform float iWindowOpacity;
 
 // Card's UV sub-rect within `uTexture0`, as (x, y, width, height) in
@@ -351,8 +350,8 @@ uniform vec4 iLayerRectInTexture;
 // below is a vec4, so std140 rule 3 aligns it to a 16-byte boundary. That
 // bridges the 4 bytes that the C struct's `_pad_after_iLegSeed` owns after
 // `iLegSeed` at 664, and lands the base block at 672 bytes. The
-// iSurfaceScreenPos .. iMoveMesh tail then extends the AnimationUniforms
-// UBO block to 1344 bytes (it is supplied by AnimationUniformExtension,
+// iSurfaceScreenPos .. _animPad0 tail then extends the AnimationUniforms
+// UBO block to 1376 bytes (it is supplied by AnimationUniformExtension,
 // not BaseUniforms, which stays pinned at 672).
 layout(std140, binding = 0) uniform AnimationUniforms {
     mat4 qt_Matrix;              // offset 0   (64 bytes) — Qt scene-graph transform; daemon-only
@@ -451,17 +450,18 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              (0,0,1,1) identity. Populated by
                                  //              SurfaceAnimator per leg attach + on
                                  //              every geometry change.
-    // ── Transition-class tail (offsets 720..1343) ──────────────────────
+    // ── Transition-class tail (offsets 720..1375) ──────────────────────
     // The scalars the compositor's transition passes push as default-block
     // uniforms (desktop_transition / strip_transition / old_content /
     // the geometry family's from-to rects, the minimize icon rect, the
-    // move-class history arrays), mirrored into the UBO so the same pack
-    // sources compile and run under the Qt-RHI path. The kwin branch never
-    // declares the pass scalars — each pass declares its own default-
-    // block uniforms exactly as before. Zero when a host does not drive
-    // them, which every shared helper treats as "not driven". C mirror:
-    // PhosphorAnimation::AnimationUniformExtension (bytes 48..671 of the
-    // extension; block total 1344).
+    // move-class history arrays, and the surface-layer / color-space tail),
+    // mirrored into the UBO so the same pack sources compile and run under
+    // the Qt-RHI path. The kwin branch never declares the pass scalars — each
+    // pass declares its own default-block uniforms exactly as before. Zero
+    // (or identity/1.0 for the surface-layer rect and opacity) when a host
+    // does not drive them. C mirror:
+    // PhosphorAnimation::AnimationUniformExtension (bytes 48..703 of the
+    // extension; block total 1376).
     vec4 iSwitchDelta;           // offset 720 — see desktop_transition.glsl
     vec4 iStripMotion;           // offset 736 — see strip_transition.glsl
     vec4 iStripRect;             // offset 752 — see strip_transition.glsl
@@ -489,29 +489,33 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              newest first, ~15 ms apart.
     vec2 iMoveMesh[16];          // offset 1088 (256 bytes) — wobble lattice
                                  //              deflections, node (i,j) =
-                                 //              [i + 4*j], row 0 top. Total
-                                 //              block size 1344 bytes.
+                                 //              [i + 4*j], row 0 top.
+    vec4 iLayerRectInTexture;    // offset 1344 (16 bytes) — card's UV sub-rect
+                                 //              within padded uSurfaceLayer;
+                                 //              defaults to (0, 0, 1, 1).
+    float iWindowOpacity;        // offset 1360 (4 bytes) — per-window opacity
+                                 //              multiplier; defaults to 1.0.
+    int iHasSurfaceLayer;        // offset 1364 (4 bytes) — 1 when uTexture0
+                                 //              holds a composited surface-layer
+                                 //              stack with outer padding.
+    int iOutputLinearColor;      // offset 1368 (4 bytes) — 1 when targeting a
+                                 //              linear HDR output framebuffer.
+    int _animPad0;               // offset 1372 (4 bytes) — std140 tail pad;
+                                 //              total block size 1376 bytes.
 };
 
-// UBO-branch stand-ins for the kwin-only per-window uniforms, so a pack
-// that reads them directly (phosphor-transfer's ember opacity clamp,
-// phosphor-vortex's layer-rect pick) compiles unchanged here. Their values
-// are the kwin path's own "nothing special" defaults: no SetOpacity rule
-// (opacity 1), no composited surface-layer stack (so the layer rect is
-// never read, and the identity keeps any arithmetic on it finite).
-#define iWindowOpacity 1.0
-#define iHasSurfaceLayer 0
-#define iLayerRectInTexture vec4(0.0, 0.0, 1.0, 1.0)
-// The layer SAMPLER needs a stand-in too, and it is the one name on the kwin
-// branch that had none. `#define iHasSurfaceLayer 0` does not save a pack that
-// writes the idiomatic guard, because a #define is a constant rather than a
-// compile-time branch: the body of `if (iHasSurfaceLayer != 0) { texture(
-// uSurfaceLayer, uv); }` is still compiled here, and an undeclared sampler
-// inside it fails the bake on the daemon, the preview and the SPIR-V path
-// while compiling fine on the compositor. Aliasing it is also what it MEANS:
-// with no layer stack the layered surface IS the unlayered one, which is the
-// same aliasing old_content.glsl does for uOldWindow.
+// On the UBO branch the host binds either the bare window texture or the
+// pre-composited surface-layer stack into uTexture0 (binding 11), so
+// uSurfaceLayer aliases uTexture0 without consuming an extra sampler slot.
 #define uSurfaceLayer uTexture0
+
+// Active card UV sub-rect within uTexture0 on the UBO branch. Selects
+// iLayerRectInTexture when uTexture0 holds a padded surface-layer composite,
+// and iAnchorRectInTexture otherwise. Vertex stages use this to map quad
+// texCoords into card space [0, 1].
+vec4 phosphorSurfaceRect() {
+    return (iHasSurfaceLayer != 0) ? iLayerRectInTexture : iAnchorRectInTexture;
+}
 // The move-class history arrays (iMoveTrail / iMoveMesh) are REAL block
 // members on this branch these days — see the transition tail above. A
 // host with no drag to report leaves them zero, which reads as "no motion
@@ -595,10 +599,14 @@ vec4 surfaceColor(vec2 uv) {
     }
     return texture(uTexture0, fc) * iWindowOpacity;
 #else
-    // The daemon's Qt-RHI texture is top-origin (Y-down) — no flip. The
-    // daemon path has no window-rule opacity (SetOpacity is a compositor
-    // window-rule feature), so there is no iWindowOpacity multiply here.
-    return texture(uTexture0, t);
+    // The Qt-RHI texture is top-origin (Y-down), so no Y flip is needed.
+    // Apply the same surface-layer sub-rect remap and per-window opacity scale
+    // as the KWin branch when a compositor provides them in the UBO tail.
+    if (iHasSurfaceLayer != 0) {
+        vec2 tl = iLayerRectInTexture.xy + uv * iLayerRectInTexture.zw;
+        return texture(uSurfaceLayer, tl) * iWindowOpacity;
+    }
+    return texture(uTexture0, t) * iWindowOpacity;
 #endif
 }
 
@@ -643,7 +651,6 @@ vec4 surfaceColor(vec2 uv) {
 // anchor-extent pack's card already spans the shadow and only the chain
 // padding lies past it.
 vec2 surfacePadRel() {
-#ifdef PHOSPHOR_KWIN
     // No layer means no composited canvas, so `iLayerRectInTexture` carries
     // nothing to measure; the mask stays at the bare card edge.
     if (iHasSurfaceLayer == 0) {
@@ -654,10 +661,6 @@ vec2 surfacePadRel() {
     // canvas below the frame, and a negative band would eat INTO the card
     // rather than extend past it.
     return max(0.5 * (1.0 / layerSpan - 1.0), vec2(0.0));
-#else
-    // Daemon path: the padded decoration chain is a compositor-side fold.
-    return vec2(0.0);
-#endif
 }
 
 // NOTE on the pad-widened card mask. Several geometry packs hand-inline the
@@ -817,14 +820,39 @@ vec2 resolutionSafe() {
 // conversion), so without the override HDR outputs render every window
 // animation dim and desaturated.
 //
-// Everything else keeps identity: the daemon RHI runtime (Qt color-
-// manages the scene graph output), shadervalidate, the bake tests, and
-// the two screen-level passes — desktop-switch and the scrolling strip.
-// Both capture into FBOs that inherit the output's colorDescription, so
-// their inputs already live in the blending space and converting again
-// would be wrong.
+// On the UBO branch, phosphorFinalizeColor() returns c unchanged while
+// iOutputLinearColor is 0 (daemon RHI, previews, desktop and strip captures
+// already in output blending space) and decodes premultiplied sRGB into
+// premultiplied linear when iOutputLinearColor is non-zero (HDR linear output
+// targets).
 #ifndef PHOSPHOR_FINALIZE_COLOR
+#ifdef PHOSPHOR_KWIN
 #define PHOSPHOR_FINALIZE_COLOR(c) (c)
+#else
+vec3 phosphorSrgbToLinear(vec3 srgb) {
+    vec3 clamped = max(srgb, vec3(0.0));
+    vec3 low = clamped / 12.92;
+    vec3 high = pow((clamped + 0.055) / 1.055, vec3(2.4));
+    return mix(high, low, lessThanEqual(clamped, vec3(0.04045)));
+}
+vec4 phosphorFinalizeColor(vec4 c) {
+    if (iOutputLinearColor == 0) {
+        return c;
+    }
+    // Decode premultiplied sRGB pack output into premultiplied linear for HDR
+    // linear output targets. Decompose into covered premultiplied color (base)
+    // and super-alpha emissive / purely additive light (add) so glow above
+    // alpha and alpha-zero additive sparks survive without clipping or 1/a
+    // blowup.
+    float a = clamp(c.a, 0.0, 1.0);
+    vec3 base = clamp(c.rgb, vec3(0.0), vec3(a));
+    vec3 add = max(c.rgb - vec3(a), vec3(0.0));
+    vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
+    vec3 addLin = phosphorSrgbToLinear(add);
+    return vec4(baseLin + addLin, a);
+}
+#define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
+#endif
 #endif
 
 #endif // PHOSPHOR_ANIMATION_UNIFORMS_GLSL

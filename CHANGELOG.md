@@ -11,6 +11,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed
+
+- The animation UBO block (`animation_uniforms.glsl`) grows from 1344 to 1376 bytes. The new 32-byte tail adds
+  `iLayerRectInTexture`, `iWindowOpacity`, `iHasSurfaceLayer`, and `iOutputLinearColor`. Breaking ABI change: UBO
+  hosts must update `phosphor-libs` (`AnimationUniformExtension`) in lockstep so `iWindowOpacity` defaults to `1.0`.
+- `strip_transition.glsl` runs `stripComposite()` on the UBO branch as well as KWin, using Porter-Duff src-over alpha
+  on UBO hosts.
+- `animation_uniforms.glsl` provides `phosphorFinalizeColor()` on the UBO branch to decode premultiplied sRGB and
+  emissive glow into linear output when `iOutputLinearColor` is non-zero.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added

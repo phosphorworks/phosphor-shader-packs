@@ -69,7 +69,8 @@ void main() {
     // space with the halo band outside [0,1], matching the kwin
     // window-quad convention above. Identity rect (a bare-card capture)
     // makes this a passthrough.
-    vec2 cuv = (texCoord - iAnchorRectInTexture.xy) / max(iAnchorRectInTexture.zw, vec2(1.0e-5));
+    vec4 activeRect = phosphorSurfaceRect();
+    vec2 cuv = (texCoord - activeRect.xy) / max(activeRect.zw, vec2(1.0e-5));
 #endif
 
     // Clamp the mesh sample to the frame so halo vertices (cuv past [0,1]
