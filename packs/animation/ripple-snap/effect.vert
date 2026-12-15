@@ -59,7 +59,8 @@ void main() {
     // The Qt-RHI quad's texCoord is Y-down already — no re-flip.
     // ...and spans the captured canvas: fold the anchor sub-rect so cuv is
     // card space (identity rect on a bare-card capture = passthrough).
-    vec2 cuv = (texCoord - iAnchorRectInTexture.xy) / max(iAnchorRectInTexture.zw, vec2(1.0e-5));
+    vec4 activeRect = phosphorSurfaceRect();
+    vec2 cuv = (texCoord - activeRect.xy) / max(activeRect.zw, vec2(1.0e-5));
 #endif
 
     float tt = legProgress();

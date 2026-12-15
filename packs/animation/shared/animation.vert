@@ -37,8 +37,9 @@ void main() {
     // appear before SurfaceAnimator's first geometry sync, but the
     // extension already defaults to the (0, 0, 1, 1) identity — the
     // max() is belt-and-braces against a NaN reaching the rasterizer.
-    vec2 rectSize = max(iAnchorRectInTexture.zw, vec2(1.0e-5));
-    vTexCoord = (texCoord - iAnchorRectInTexture.xy) / rectSize;
+    vec4 activeRect = phosphorSurfaceRect();
+    vec2 rectSize = max(activeRect.zw, vec2(1.0e-5));
+    vTexCoord = (texCoord - activeRect.xy) / rectSize;
     // Daemon animation shaders render DIRECT-TO-WINDOW (SurfaceAnimator's
     // shaderItem is not layer-enabled), so nothing absorbs the per-backend
     // NDC Y difference: OpenGL is Y-up-in-NDC, Vulkan is Y-down, and Qt-RHI
