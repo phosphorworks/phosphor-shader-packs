@@ -11,15 +11,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `phosphorSurfaceRect()` in `animation_uniforms.glsl` gives the UV sub-rect of the card in `uTexture0` on the UBO
+  branch. It returns `iLayerRectInTexture` when `iHasSurfaceLayer` is non-zero, and `iAnchorRectInTexture` if not.
+
 ### Changed
 
-- The animation UBO block (`animation_uniforms.glsl`) grows from 1344 to 1376 bytes. The new 32-byte tail adds
-  `iLayerRectInTexture`, `iWindowOpacity`, `iHasSurfaceLayer`, and `iOutputLinearColor`. Breaking ABI change: UBO
-  hosts must update `phosphor-libs` (`AnimationUniformExtension`) in lockstep so `iWindowOpacity` defaults to `1.0`.
-- `strip_transition.glsl` runs `stripComposite()` on the UBO branch as well as KWin, using Porter-Duff src-over alpha
-  on UBO hosts.
-- `animation_uniforms.glsl` provides `phosphorFinalizeColor()` on the UBO branch to decode premultiplied sRGB and
-  emissive glow into linear output when `iOutputLinearColor` is non-zero.
+- **Breaking:** The `AnimationUniforms` UBO block of `animation_uniforms.glsl` grows from 1344 to 1376 bytes. Its new
+  32-byte tail at offset 1344 holds `iLayerRectInTexture`, `iWindowOpacity`, `iHasSurfaceLayer`, `iOutputLinearColor`
+  and a pad. Before, the UBO branch defined the first three as the constants (0, 0, 1, 1), 1.0 and 0. A UBO host
+  must update to a phosphor-libs whose `AnimationUniformExtension` is 1376 bytes. That extension sets
+  `iLayerRectInTexture` to (0, 0, 1, 1) and `iWindowOpacity` to 1.0 by default.
+  ([workspace#110](https://github.com/phosphorworks/workspace/issues/110))
+- The shared vertex stage `animation.vert` and the vertex stages of flow, fold, phosphor-stream, ripple-snap, stretch
+  and wobble use `phosphorSurfaceRect()` on the UBO branch. When a host binds a padded surface-layer stack, they map
+  the quad to the card in that stack.
+- `surfaceColor()` on the UBO branch reads the surface layer through `iLayerRectInTexture` when `iHasSurfaceLayer`
+  is non-zero. It multiplies the color by `iWindowOpacity`, as the KWin branch does. `surfacePadRel()` gives the
+  padding of the surface layer on the UBO branch too. Before, it gave 0 there.
+- `strip_transition.glsl` applies `stripComposite()` on the UBO branch too. It puts the below-strip content of
+  `uTexture2` back under the pack output with Porter-Duff source-over alpha. The KWin branch keeps its opaque output.
+  When a host does not feed `uTexture2`, the pack output does not change.
+- On the UBO branch, the default `PHOSPHOR_FINALIZE_COLOR` calls the new `phosphorFinalizeColor()` of
+  `animation_uniforms.glsl`. While `iOutputLinearColor` is 0, it returns the color unchanged. When
+  `iOutputLinearColor` is non-zero, it decodes premultiplied sRGB into premultiplied linear color for a linear HDR
+  output. Color above the alpha decodes as additive light, so emissive glow does not clip. A host that defines
+  `PHOSPHOR_FINALIZE_COLOR` keeps its own hook.
 
 ## [0.2.0] - 2026-12-10
 
