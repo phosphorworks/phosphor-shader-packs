@@ -26,7 +26,8 @@
 // must avoid slot 3 (uTexture3) on the preview branch, because the alias above
 // takes it. The C++ that feeds the slot states the same thing; this module was
 // the one that did not. Include AFTER the
-// animation uniform block so iHasOldWindow / iAnchorRectInTexture / iWindowOpacity
+// animation uniform block so iHasOldWindow / iAnchorRectInTexture /
+// iOldAnchorRectInTexture / iWindowOpacity
 // and surfaceColor() are in scope.
 #ifndef PHOSPHOR_OLD_CONTENT_GLSL
 #define PHOSPHOR_OLD_CONTENT_GLSL
@@ -62,7 +63,11 @@ vec4 oldColor(vec2 uv) {
     if (iHasOldWindow == 0) {
         return surfaceColor(uv);
     }
-    vec2 t = iAnchorRectInTexture.xy + uv * iAnchorRectInTexture.zw;
+    // The snapshot has a canvas of its own, so the card has its own sub-rect in
+    // it. A host that sets no old anchor leaves a zero width: the snapshot then
+    // shares the live canvas, as before the old anchor existed.
+    vec4 oldAnchor = (iOldAnchorRectInTexture.z > 0.0) ? iOldAnchorRectInTexture : iAnchorRectInTexture;
+    vec2 t = oldAnchor.xy + uv * oldAnchor.zw;
 #ifdef PHOSPHOR_KWIN
     // This compositor-created snapshot FBO is bottom-origin (Y-up) on both
     // KWin versions, unlike the 6.8 redirected live texture.

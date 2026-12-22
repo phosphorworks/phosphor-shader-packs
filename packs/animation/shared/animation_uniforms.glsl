@@ -9,7 +9,7 @@
 //     pipeline mandates UBO-bound uniforms; default-block uniforms aren't
 //     supported. The UBO branch below is std140-aligned with
 //     `PhosphorShaders::BaseUniforms` for its 672-byte base, extended to
-//     1376 bytes by `AnimationUniformExtension`.
+//     1392 bytes by `AnimationUniformExtension`.
 //
 //   • Compositor window-content execution (kwin-effect → KWin::GLShader,
 //     classic OpenGL). KWin's `GLShader::setUniform(loc, val)` API
@@ -54,8 +54,8 @@
 // with `PhosphorShaders::BaseUniforms`. The C++ side enforces that via
 // `static_assert(offsetof(...))` in `<PhosphorShaders/BaseUniforms.h>`
 // for every BASE field declared below (through iLegSeed at 664). The
-// extension tail (iSurfaceScreenPos .. _animPad0, bytes 672-1375, 1376
-// total) is supplied by AnimationUniformExtension and
+// extension tail (iSurfaceScreenPos .. iOldAnchorRectInTexture, bytes
+// 672-1391, 1392 total) is supplied by AnimationUniformExtension and
 // pinned by the size static_asserts in
 // `<PhosphorAnimation/AnimationUniformExtension.h>`.
 // If any assert fails after a C++-side change, this header has to move
@@ -331,6 +331,12 @@ uniform vec2 iMoveMesh[16];
 // sampled with uTexture0's mapping; surfaceColor() remaps through this
 // instead. An unpadded layer carries the same value as iAnchorRectInTexture.
 uniform vec4 iLayerRectInTexture;
+// The animated card's [0,1] sub-rect within the captured old-content snapshot
+// (uOldWindow). The snapshot has a canvas of its own: client shadows and
+// decorations can reach past the card by other amounts than in uTexture0.
+// oldColor() reads it. A host that does not set it leaves (0, 0, 0, 0), and
+// oldColor() then uses iAnchorRectInTexture.
+uniform vec4 iOldAnchorRectInTexture;
 
 #else
 
@@ -350,8 +356,8 @@ uniform vec4 iLayerRectInTexture;
 // below is a vec4, so std140 rule 3 aligns it to a 16-byte boundary. That
 // bridges the 4 bytes that the C struct's `_pad_after_iLegSeed` owns after
 // `iLegSeed` at 664, and lands the base block at 672 bytes. The
-// iSurfaceScreenPos .. _animPad0 tail then extends the AnimationUniforms
-// UBO block to 1376 bytes (it is supplied by AnimationUniformExtension,
+// iSurfaceScreenPos .. iOldAnchorRectInTexture tail then extends the
+// AnimationUniforms UBO block to 1392 bytes (it is supplied by AnimationUniformExtension,
 // not BaseUniforms, which stays pinned at 672).
 layout(std140, binding = 0) uniform AnimationUniforms {
     mat4 qt_Matrix;              // offset 0   (64 bytes) — Qt scene-graph transform; daemon-only
@@ -461,7 +467,7 @@ layout(std140, binding = 0) uniform AnimationUniforms {
     // (or identity/1.0 for the surface-layer rect and opacity) when a host
     // does not drive them. C mirror:
     // PhosphorAnimation::AnimationUniformExtension (bytes 48..703 of the
-    // extension; block total 1376).
+    // extension; block total 1392).
     vec4 iSwitchDelta;           // offset 720 — see desktop_transition.glsl
     vec4 iStripMotion;           // offset 736 — see strip_transition.glsl
     vec4 iStripRect;             // offset 752 — see strip_transition.glsl
@@ -500,8 +506,11 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              stack with outer padding.
     int iOutputLinearColor;      // offset 1368 (4 bytes) — 1 when targeting a
                                  //              linear HDR output framebuffer.
-    int _animPad0;               // offset 1372 (4 bytes) — std140 tail pad;
-                                 //              total block size 1376 bytes.
+    int _animPad0;               // offset 1372 (4 bytes) — std140 pad.
+    vec4 iOldAnchorRectInTexture; // offset 1376 (16 bytes) — card's UV sub-rect
+                                 //              within uOldWindow; (0, 0, 0, 0)
+                                 //              means "use iAnchorRectInTexture".
+                                 //              Total block size 1392 bytes.
 };
 
 // On the UBO branch the host binds either the bare window texture or the
