@@ -11,6 +11,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `iOldAnchorRectInTexture` in `animation_uniforms.glsl` gives the UV sub-rect of the card within the old-content
+  snapshot (`uOldWindow`). `oldColor()` of `old_content.glsl` samples the snapshot through it, so the old content of
+  a morph or tab transition lands where it was when the snapshot has another canvas than the live texture (client
+  shadows). When a host leaves it at (0, 0, 0, 0), `oldColor()` uses `iAnchorRectInTexture` as before. On the
+  default-block (KWin) branch it is a new uniform that a host can leave unset.
+  ([workspace#162](https://github.com/phosphorworks/workspace/issues/162))
+
+### Changed
+
+- **Breaking:** The `AnimationUniforms` UBO block of `animation_uniforms.glsl` grows from 1376 to 1392 bytes, with
+  `iOldAnchorRectInTexture` at offset 1376. A UBO host must update to a phosphor-libs whose
+  `AnimationUniformExtension` is 720 bytes, which leaves the field at (0, 0, 0, 0) by default.
+
 ## [0.3.0] - 2026-12-19
 
 ### Added
