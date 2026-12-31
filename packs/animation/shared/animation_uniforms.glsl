@@ -548,6 +548,21 @@ layout(binding = 14) uniform sampler2D uTexture3;
 
 #endif // PHOSPHOR_KWIN
 
+#ifndef PHOSPHOR_KWIN
+// 0.0 for a point of the card that its texture does not hold, else 1.0. A
+// client that is late for a larger size has a texture smaller than its card,
+// so the anchor rect reaches past the texture. The sampler clamps, and would
+// draw the last row and column of the window as streaks there. A `uv` outside
+// the card is not changed: a pack that samples there masks it itself. The
+// small margin keeps the last pixel when the anchor ends at the edge.
+float cardIsInTexture(vec2 uv, vec2 t) {
+    const float margin = 1.0e-4;
+    bool inCard = all(greaterThanEqual(uv, vec2(0.0))) && all(lessThanEqual(uv, vec2(1.0)));
+    bool inTexture = all(greaterThanEqual(t, vec2(-margin))) && all(lessThanEqual(t, vec2(1.0 + margin)));
+    return (inCard && !inTexture) ? 0.0 : 1.0;
+}
+#endif
+
 // ─── Surface sampling helper ───────────────────────────────────────────
 // Read the transitioning surface (the redirected window / popup
 // content) through this helper instead of sampling `uTexture0`
@@ -613,9 +628,9 @@ vec4 surfaceColor(vec2 uv) {
     // as the KWin branch when a compositor provides them in the UBO tail.
     if (iHasSurfaceLayer != 0) {
         vec2 tl = iLayerRectInTexture.xy + uv * iLayerRectInTexture.zw;
-        return texture(uSurfaceLayer, tl) * iWindowOpacity;
+        return texture(uSurfaceLayer, tl) * (iWindowOpacity * cardIsInTexture(uv, tl));
     }
-    return texture(uTexture0, t) * iWindowOpacity;
+    return texture(uTexture0, t) * (iWindowOpacity * cardIsInTexture(uv, t));
 #endif
 }
 

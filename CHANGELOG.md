@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   `iOldAnchorRectInTexture` at offset 1376. A UBO host must update to a phosphor-libs whose
   `AnimationUniformExtension` is 720 bytes, which leaves the field at (0, 0, 0, 0) by default.
 
+### Fixed
+
+- On the UBO (Qt RHI) branch, `surfaceColor()` and `oldColor()` give transparent for a part of the card that the
+  texture does not hold. A client that is late for a larger size showed its last pixels as streaks there.
+
 ## [0.3.0] - 2026-12-19
 
 ### Added
