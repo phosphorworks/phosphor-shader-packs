@@ -74,7 +74,7 @@ vec4 oldColor(vec2 uv) {
     return texture(uOldWindow, vec2(t.x, 1.0 - t.y)) * iOldWindowOpacity;
 #else
     // A Qt-RHI uploaded snapshot is top-origin (Y-down) — no flip.
-    return texture(uOldWindow, t) * (iOldWindowOpacity * cardIsInTexture(uv, t));
+    return phosphorNoteContent(texture(uOldWindow, t) * (iOldWindowOpacity * cardIsInTexture(uv, t)));
 #endif
 }
 

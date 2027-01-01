@@ -148,6 +148,11 @@ uniform vec4 uPointerFlags;
 // uPointerState.w are zero.
 uniform vec4 uPointerTrail[32];
 
+// .y = the brightest white of the output relative to SDR white. Read it
+// through outputPeak(). .x is for the UBO branch, where the final-color hook
+// of this header converts the color.
+uniform vec4 uOutputInfo;
+
 // The cursor sprite, bound only when the pack declares `needsCursor`.
 uniform sampler2D uCursorSprite;
 
@@ -188,7 +193,7 @@ layout(std140, binding = 0) uniform PointerUniforms {
     // base member iLegSeed (offset 664) is in this pad. Pointer packs do not
     // declare it, and the pointer host keeps it at 0.
 
-    // ── pointer tail (PointerUniformsTail, 608 bytes) ──
+    // ── pointer tail (PointerUniformsTail, 672 bytes) ──
     vec4 uPointerVelocity;       // offset 672 (16)  — .xy device px/s, .z speed, .w filtered speed
     vec4 uPointerPress;          // offset 688 (16)  — .xy canvas px, .z seconds since (1e6 = none), .w button
     vec4 uPointerRelease;        // offset 704 (16)  — same shape as uPointerPress
@@ -196,7 +201,9 @@ layout(std140, binding = 0) uniform PointerUniforms {
     vec4 uCursorRect;            // offset 736 (16)  — cursor sprite rect, canvas px (x, y, w, h)
     vec4 uPointerFlags;          // offset 752 (16)  — .x has cursor sprite; .y reach in device px; .z press seed; .w release seed
     vec4 uPointerTrail[32];      // offset 768 (512) — newest first: .xy px, .z age s, .w speed
-};                               // total 1280 bytes, no trailing pad
+    vec4 uOutputInfo;            // offset 1280 (16) — .x target holds linear light; .y peak of the output relative to SDR white
+    mat3 uOutputColorMatrix;     // offset 1296 (48) — linear sRGB primaries to the primaries of a linear target
+};                               // total 1344 bytes, no trailing pad
 
 // The cursor sprite (metadata `needsCursor`), binding 11 — the slot the surface
 // family gives uTexture0, which pointer packs do not have.
@@ -214,10 +221,18 @@ layout(binding = 14) uniform sampler2D uTexture3;
 
 #endif // PHOSPHOR_KWIN
 
+// The brightest white that the output can show, relative to the white of SDR
+// content. It is 1.0 on an SDR output, and also when a host does not set it.
+float outputPeak() {
+    return max(uOutputInfo.y, 1.0);
+}
+
 // ─── Final-color hook (HDR color management) ─────────────────────────
 // The generated entry main() routes its fragColor write through
-// PHOSPHOR_FINALIZE_COLOR(...). The guarded default below is identity, which is
-// right for the preview and for every buffer stage (an intermediate target
+// PHOSPHOR_FINALIZE_COLOR(...). On the UBO branch the guarded default below
+// converts the sRGB color into the linear light of an HDR scene when
+// uOutputInfo.x is set. Otherwise it is identity, which is right for an SDR
+// output, for the preview and for every buffer stage (an intermediate target
 // stays in the pack's own color space).
 //
 // The compositor's MAIN pass overrides it before this header is included:
@@ -230,7 +245,30 @@ layout(binding = 14) uniform sampler2D uTexture3;
 // deliberately do NOT convert because their inputs are captures that already
 // live in the blending space.
 #ifndef PHOSPHOR_FINALIZE_COLOR
+#ifdef PHOSPHOR_KWIN
 #define PHOSPHOR_FINALIZE_COLOR(c) (c)
+#else
+vec3 phosphorSrgbToLinear(vec3 srgb) {
+    vec3 v = max(srgb, vec3(0.0));
+    vec3 low = v / 12.92;
+    vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
+    return mix(high, low, lessThanEqual(v, vec3(0.04045)));
+}
+vec4 phosphorFinalizeColor(vec4 c) {
+    if (uOutputInfo.x < 0.5) {
+        return c;
+    }
+    // Split the color into covered light (base) and light that the pack adds on
+    // top (add), so a glow above alpha and sparks with alpha zero survive
+    // without clipping or a 1/a blowup.
+    float a = clamp(c.a, 0.0, 1.0);
+    vec3 base = clamp(c.rgb, vec3(0.0), vec3(a));
+    vec3 add = max(c.rgb - vec3(a), vec3(0.0));
+    vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
+    return vec4(max(uOutputColorMatrix * (baseLin + phosphorSrgbToLinear(add)), vec3(0.0)), a);
+}
+#define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
+#endif
 #endif
 
 #endif // PHOSPHOR_POINTER_UNIFORMS_GLSL
