@@ -66,10 +66,10 @@ vec4 pTransition(vec2 uv, float t) {
     // and replaces the screen, so alpha is a constant 1. NO clamp on the rgb:
     // a pure blend of the two captures cannot exceed their range, and an HDR
     // capture legitimately carries values above 1.0 that a pre-clamp would
-    // crush at the endpoints. Nothing runs after this return to normalize it:
-    // the desktop pass keeps PHOSPHOR_FINALIZE_COLOR at its identity default,
-    // because the capture FBOs already inherit the output's colorDescription
+    // crush at the endpoints. On the UBO branch, PHOSPHOR_FINALIZE_COLOR converts
+    // the result for the output. On KWin, nothing runs after this return: the
+    // desktop pass keeps the identity default, because the capture FBOs already inherit the output's colorDescription
     // and converting again would double-transform (see the kFinalizeColorBlock
-    // note in shader_textures.cpp). What this returns is written out as-is.
+    // note in shader_textures.cpp).
     return vec4(col, 1.0);
 }

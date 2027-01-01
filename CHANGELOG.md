@@ -30,8 +30,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - **Breaking:** The UBO blocks get the colors of the output. `AnimationUniforms` grows from 1392 to 1440 bytes,
   `PointerUniforms` from 1280 to 1344 bytes, and `SurfaceUniforms` from 672 to 736 bytes. A UBO host must update
   phosphor-libs at the same time. ([workspace#328](https://github.com/phosphorworks/workspace/issues/328))
-- On an HDR output, the glow of eight animation packs, four pointer packs and Fireflies can be brighter than SDR white.
-  Nothing changes on an SDR output.
+- On an HDR output, the glow of animation packs, four pointer packs and Fireflies can be brighter than SDR white. It is
+  never brighter than the peak of the output. Nothing changes on an SDR output.
 - **Breaking:** The `AnimationUniforms` UBO block of `animation_uniforms.glsl` grows from 1376 to 1392 bytes, with
   `iOldAnchorRectInTexture` at offset 1376. A UBO host must update to a phosphor-libs whose
   `AnimationUniformExtension` is 720 bytes, which leaves the field at (0, 0, 0, 0) by default.
@@ -42,6 +42,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   and surface packs use it too. Before, their colors were wrong there.
   ([workspace#328](https://github.com/phosphorworks/workspace/issues/328))
 - The packs keep the highlights and the wide colors of an HDR window. Before, they cut them off at SDR white.
+- Energize A and Energize B take no power of a negative number at the end of their animation.
 - On the UBO (Qt RHI) branch, `surfaceColor()` and `oldColor()` give transparent for a part of the card that the
   texture does not hold. A client that is late for a larger size showed its last pixels as streaks there.
 

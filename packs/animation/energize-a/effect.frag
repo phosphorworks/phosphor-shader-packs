@@ -73,7 +73,7 @@ vec4 pTransition(vec2 uv, float t)
     // shower lingers across mid-leg rather than spiking and immediately
     // collapsing. Raising this exponent toward 1 makes the shower more
     // peaked / momentary; lowering it toward 0.4 makes it linger longer.
-    float energy = pow(sin(v * 3.14159265), 0.65);
+    float energy = pow(max(sin(v * 3.14159265), 0.0), 0.65);
 
     // Heart bloom — Gaussian centered at v=0.2, σ≈0.1. On show this
     // fires as the window first emerges; on hide this is the final

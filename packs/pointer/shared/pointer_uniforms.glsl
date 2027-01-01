@@ -222,7 +222,12 @@ layout(binding = 14) uniform sampler2D uTexture3;
 #endif // PHOSPHOR_KWIN
 
 float phosphorEncodeLight(float v) {
+#ifdef PHOSPHOR_KWIN
+    // KWin decodes sRGB with a gamma of 2.2, not with the curve of the standard.
+    return pow(max(v, 0.0), 1.0 / 2.2);
+#else
     return v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+#endif
 }
 // The brightest channel that a glow can have on this output without a clipped
 // color, as the sRGB value that a pack works with. The final-color hook adds the
@@ -284,6 +289,13 @@ vec3 phosphorSrgbToLinear(vec3 srgb) {
     vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
     return sign(srgb) * mix(high, low, lessThanEqual(v, vec3(0.04045)));
 }
+// The light of @p add, an sRGB color that a pack adds to content with the coverage
+// @p a. The two together are at most at the peak of the output. Else the output cuts
+// off each channel, and the glow loses its hue.
+vec3 phosphorAddedLight(vec3 add, float a) {
+    vec3 room = vec3(max(uOutputInfo.y, 1.0)) - a * phosphorSrgbToLinear(vec3(phosphorContentRange.y));
+    return min(phosphorSrgbToLinear(add), max(room, vec3(0.0)));
+}
 vec4 phosphorFinalizeColor(vec4 c) {
     if (uOutputInfo.x < 0.5) {
         return c;
@@ -296,7 +308,7 @@ vec4 phosphorFinalizeColor(vec4 c) {
     vec3 base = clamp(c.rgb, vec3(a * phosphorContentRange.x), vec3(a * phosphorContentRange.y));
     vec3 add = max(c.rgb - vec3(a * phosphorContentRange.y), vec3(0.0));
     vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
-    return vec4(max(uOutputColorMatrix * (baseLin + phosphorSrgbToLinear(add)), vec3(0.0)), a);
+    return vec4(max(uOutputColorMatrix * (baseLin + phosphorAddedLight(add, a)), vec3(0.0)), a);
 }
 #define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
 #endif
