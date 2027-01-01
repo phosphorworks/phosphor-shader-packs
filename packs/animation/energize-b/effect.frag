@@ -66,7 +66,7 @@ vec4 pTransition(vec2 uv, float t)
     // Energy envelope drives streaks and atoms. sin(πv) peaks at
     // v=0.5; pow 0.55 broadens the peak more than Energize A so the
     // streaks linger across most of the leg.
-    float energy = pow(sin(v * 3.14159265), 0.55);
+    float energy = pow(max(sin(v * 3.14159265), 0.0), 0.55);
 
     // Shower wave envelope: brief Gaussian peaking at v=0.18 so the
     // beam happens early on show / late on hide. Width σ≈0.08 keeps

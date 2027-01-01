@@ -238,7 +238,12 @@ layout(binding = 14) uniform sampler2D uTexture3;
 // ── Shared helpers (runtime-agnostic; packs use these, not raw uniforms) ─────
 
 float phosphorEncodeLight(float v) {
+#ifdef PHOSPHOR_KWIN
+    // KWin decodes sRGB with a gamma of 2.2, not with the curve of the standard.
+    return pow(max(v, 0.0), 1.0 / 2.2);
+#else
     return v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+#endif
 }
 // The brightest channel that a glow can have on this output without a clipped
 // color, as the sRGB value that a pack works with. The final-color hook adds the
@@ -330,6 +335,13 @@ vec3 phosphorLinearToSrgb(vec3 light) {
     vec3 v = abs(light);
     return sign(light) * mix(1.055 * pow(v, vec3(1.0 / 2.4)) - 0.055, v * 12.92, lessThanEqual(v, vec3(0.0031308)));
 }
+// The light of @p add, an sRGB color that a pack adds to content with the coverage
+// @p a. The two together are at most at the peak of the output. Else the output cuts
+// off each channel, and the glow loses its hue.
+vec3 phosphorAddedLight(vec3 add, float a) {
+    vec3 room = vec3(max(uOutputInfo.y, 1.0)) - a * phosphorSrgbToLinear(vec3(phosphorContentRange.y));
+    return min(phosphorSrgbToLinear(add), max(room, vec3(0.0)));
+}
 vec4 phosphorFinalizeColor(vec4 c) {
     bool isLinear = uOutputInfo.x >= 0.5;
     if (!isLinear && uOutputInfo.y <= 1.0) {
@@ -345,7 +357,7 @@ vec4 phosphorFinalizeColor(vec4 c) {
     if (!isLinear && add == vec3(0.0)) {
         return c;
     }
-    vec3 light = (a > 1.0e-5 ? phosphorSrgbToLinear(base / a) * a : vec3(0.0)) + phosphorSrgbToLinear(add);
+    vec3 light = (a > 1.0e-5 ? phosphorSrgbToLinear(base / a) * a : vec3(0.0)) + phosphorAddedLight(add, a);
     if (isLinear) {
         return vec4(max(uOutputColorMatrix * light, vec3(0.0)), a);
     }
