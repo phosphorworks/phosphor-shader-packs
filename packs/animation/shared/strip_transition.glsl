@@ -226,7 +226,7 @@ vec2 stripSampleUv(vec2 uv) {
 // compensate each channel (see strip-chromatic). When a UBO preview leaves
 // uBelow unfed, this returns transparent black.
 vec4 stripBelowColor(vec2 uv) {
-    return texture(uBelow, stripSampleUv(uv));
+    return phosphorNoteContent(texture(uBelow, stripSampleUv(uv)));
 }
 
 // The strip layer alone, premultiplied. uStrip holds the columns composited
@@ -239,12 +239,14 @@ vec4 stripBelowColor(vec2 uv) {
 // the quantization of an 8-bit capture, and the bilinear cross-term at a
 // displaced tap along a column edge where the below content varies across
 // the texel (both textures are GL_LINEAR, and the subtraction is a product
-// of two filtered values). Otherwise rgb <= a holds by construction.
+// of two filtered values). A sample that is below zero itself is a color that
+// sRGB cannot hold, and it stays. On an SDR output rgb <= a holds by
+// construction.
 vec4 getStripColor(vec2 uv) {
     vec2 suv = stripSampleUv(uv);
     vec4 c = texture(uStrip, suv);
     vec4 below = texture(uBelow, suv);
-    return vec4(max(c.rgb - below.rgb * (1.0 - c.a), vec3(0.0)), c.a);
+    return phosphorNoteContent(vec4(max(c.rgb - below.rgb * (1.0 - c.a), min(c.rgb, vec3(0.0))), c.a));
 }
 
 // The strip pass final-color hook puts the below-strip content back,
@@ -260,7 +262,7 @@ vec4 stripComposite(vec4 packColor) {
     return vec4(packColor.rgb + below.rgb * (1.0 - a), 1.0);
 #else
     float ba = clamp(below.a, 0.0, 1.0);
-    return vec4(packColor.rgb + below.rgb * (1.0 - a), a + ba * (1.0 - a));
+    return phosphorFinalizeColor(vec4(packColor.rgb + below.rgb * (1.0 - a), a + ba * (1.0 - a)));
 #endif
 }
 #undef PHOSPHOR_FINALIZE_COLOR

@@ -116,7 +116,7 @@ vec4 getFromColor(vec2 uv) {
 #ifdef PHOSPHOR_KWIN
     return texture(uFromDesktop, vec2(uv.x, 1.0 - uv.y));
 #else
-    return texture(uFromDesktop, uv);
+    return phosphorNoteContent(texture(uFromDesktop, uv));
 #endif
 }
 
@@ -124,7 +124,7 @@ vec4 getToColor(vec2 uv) {
 #ifdef PHOSPHOR_KWIN
     return texture(uToDesktop, vec2(uv.x, 1.0 - uv.y));
 #else
-    return texture(uToDesktop, uv);
+    return phosphorNoteContent(texture(uToDesktop, uv));
 #endif
 }
 

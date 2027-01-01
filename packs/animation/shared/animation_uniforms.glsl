@@ -9,7 +9,7 @@
 //     pipeline mandates UBO-bound uniforms; default-block uniforms aren't
 //     supported. The UBO branch below is std140-aligned with
 //     `PhosphorShaders::BaseUniforms` for its 672-byte base, extended to
-//     1392 bytes by `AnimationUniformExtension`.
+//     1440 bytes by `AnimationUniformExtension`.
 //
 //   • Compositor window-content execution (kwin-effect → KWin::GLShader,
 //     classic OpenGL). KWin's `GLShader::setUniform(loc, val)` API
@@ -239,6 +239,10 @@ uniform vec2 iAnchorPosInFbo;
 // while QRhi compositors push rule-resolved opacity identically to KWin.
 uniform float iWindowOpacity;
 
+// The brightest white that the output can show, relative to the white of SDR
+// content. Read it through outputPeak().
+uniform float iOutputPeak;
+
 // Card's UV sub-rect within `uTexture0`, as (x, y, width, height) in
 // the texture's [0, 1] space. Both runtimes capture more than the bare
 // card: KWin's OffscreenEffect redirects the whole window item —
@@ -456,7 +460,7 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              (0,0,1,1) identity. Populated by
                                  //              SurfaceAnimator per leg attach + on
                                  //              every geometry change.
-    // ── Transition-class tail (offsets 720..1375) ──────────────────────
+    // ── Transition-class tail (offsets 720..1439) ──────────────────────
     // The scalars the compositor's transition passes push as default-block
     // uniforms (desktop_transition / strip_transition / old_content /
     // the geometry family's from-to rects, the minimize icon rect, the
@@ -467,7 +471,7 @@ layout(std140, binding = 0) uniform AnimationUniforms {
     // (or identity/1.0 for the surface-layer rect and opacity) when a host
     // does not drive them. C mirror:
     // PhosphorAnimation::AnimationUniformExtension (bytes 48..703 of the
-    // extension; block total 1392).
+    // extension; block total 1440).
     vec4 iSwitchDelta;           // offset 720 — see desktop_transition.glsl
     vec4 iStripMotion;           // offset 736 — see strip_transition.glsl
     vec4 iStripRect;             // offset 752 — see strip_transition.glsl
@@ -506,11 +510,16 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              stack with outer padding.
     int iOutputLinearColor;      // offset 1368 (4 bytes) — 1 when targeting a
                                  //              linear HDR output framebuffer.
-    int _animPad0;               // offset 1372 (4 bytes) — std140 pad.
+    float iOutputPeak;           // offset 1372 (4 bytes) — the brightest white of
+                                 //              the output relative to SDR white;
+                                 //              1.0 on an SDR output.
     vec4 iOldAnchorRectInTexture; // offset 1376 (16 bytes) — card's UV sub-rect
                                  //              within uOldWindow; (0, 0, 0, 0)
                                  //              means "use iAnchorRectInTexture".
-                                 //              Total block size 1392 bytes.
+    mat3 iOutputColorMatrix;     // offset 1392 (48 bytes) — from linear light with
+                                 //              sRGB primaries to the primaries of
+                                 //              a linear target.
+                                 //              Total block size 1440 bytes.
 };
 
 // On the UBO branch the host binds either the bare window texture or the
@@ -562,6 +571,26 @@ float cardIsInTexture(vec2 uv, vec2 t) {
     return (inCard && !inTexture) ? 0.0 : 1.0;
 }
 #endif
+
+// ─── Range of the content ──────────────────────────────────────────────
+// On an HDR output the pictures that a pack reads can hold highlights above
+// white. A glow is above white too, but it is light that the pack adds, and the
+// two need different math in phosphorFinalizeColor(). So each helper that reads
+// a picture passes its sample through phosphorNoteContent(), which notes the
+// darkest and the brightest channel of the content. SDR content stays at 0..1.
+#ifndef PHOSPHOR_KWIN
+vec2 phosphorContentRange = vec2(0.0, 1.0);
+#endif
+vec4 phosphorNoteContent(vec4 c) {
+#ifndef PHOSPHOR_KWIN
+    if (iOutputLinearColor != 0 && c.a > 1.0e-3) {
+        vec3 straight = c.rgb / c.a;
+        phosphorContentRange.x = min(phosphorContentRange.x, min(straight.r, min(straight.g, straight.b)));
+        phosphorContentRange.y = max(phosphorContentRange.y, max(straight.r, max(straight.g, straight.b)));
+    }
+#endif
+    return c;
+}
 
 // ─── Surface sampling helper ───────────────────────────────────────────
 // Read the transitioning surface (the redirected window / popup
@@ -628,9 +657,9 @@ vec4 surfaceColor(vec2 uv) {
     // as the KWin branch when a compositor provides them in the UBO tail.
     if (iHasSurfaceLayer != 0) {
         vec2 tl = iLayerRectInTexture.xy + uv * iLayerRectInTexture.zw;
-        return texture(uSurfaceLayer, tl) * (iWindowOpacity * cardIsInTexture(uv, tl));
+        return phosphorNoteContent(texture(uSurfaceLayer, tl) * (iWindowOpacity * cardIsInTexture(uv, tl)));
     }
-    return texture(uTexture0, t) * (iWindowOpacity * cardIsInTexture(uv, t));
+    return phosphorNoteContent(texture(uTexture0, t) * (iWindowOpacity * cardIsInTexture(uv, t)));
 #endif
 }
 
@@ -829,6 +858,13 @@ vec2 resolutionSafe() {
     return max(iResolution, vec2(1.0));
 }
 
+// The brightest white that the output can show, relative to the white of SDR
+// content. It is 1.0 on an SDR output, and also when a host does not set it. A
+// glow can be this bright without a clipped color.
+float outputPeak() {
+    return max(iOutputPeak, 1.0);
+}
+
 // ─── Final-color hook (HDR color management) ─────────────────────────
 // Every final `fragColor` write in the animation pipeline routes through
 // `PHOSPHOR_FINALIZE_COLOR(...)`: the entry scaffold's generated main()s
@@ -845,35 +881,37 @@ vec2 resolutionSafe() {
 // animation dim and desaturated.
 //
 // On the UBO branch, phosphorFinalizeColor() returns c unchanged while
-// iOutputLinearColor is 0 (daemon RHI, previews, desktop and strip captures
-// already in output blending space) and decodes premultiplied sRGB into
-// premultiplied linear when iOutputLinearColor is non-zero (HDR linear output
-// targets).
+// iOutputLinearColor is 0 (daemon RHI, previews and SDR outputs). Otherwise the
+// target is the linear scene of an HDR output, and the function converts
+// premultiplied sRGB into premultiplied linear light with the primaries of the
+// output. The pictures that a pack reads can hold extended sRGB there: values
+// above 1.0 are highlights, and values below 0.0 are colors that sRGB cannot
+// hold. See phosphorNoteContent() for how the two stay apart from a glow.
 #ifndef PHOSPHOR_FINALIZE_COLOR
 #ifdef PHOSPHOR_KWIN
 #define PHOSPHOR_FINALIZE_COLOR(c) (c)
 #else
 vec3 phosphorSrgbToLinear(vec3 srgb) {
-    vec3 clamped = max(srgb, vec3(0.0));
-    vec3 low = clamped / 12.92;
-    vec3 high = pow((clamped + 0.055) / 1.055, vec3(2.4));
-    return mix(high, low, lessThanEqual(clamped, vec3(0.04045)));
+    // The curve continues as a mirror image below zero, as extended sRGB says.
+    vec3 v = abs(srgb);
+    vec3 low = v / 12.92;
+    vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
+    return sign(srgb) * mix(high, low, lessThanEqual(v, vec3(0.04045)));
 }
 vec4 phosphorFinalizeColor(vec4 c) {
     if (iOutputLinearColor == 0) {
         return c;
     }
-    // Decode premultiplied sRGB pack output into premultiplied linear for HDR
-    // linear output targets. Decompose into covered premultiplied color (base)
-    // and super-alpha emissive / purely additive light (add) so glow above
-    // alpha and alpha-zero additive sparks survive without clipping or 1/a
-    // blowup.
+    // Split the color into covered light (base) and light that the pack adds on
+    // top (add), so a glow above alpha and sparks with alpha zero survive
+    // without clipping or a 1/a blowup. The covered light can be as bright as
+    // the brightest content that the pack read.
     float a = clamp(c.a, 0.0, 1.0);
-    vec3 base = clamp(c.rgb, vec3(0.0), vec3(a));
-    vec3 add = max(c.rgb - vec3(a), vec3(0.0));
+    vec3 base = clamp(c.rgb, vec3(a * phosphorContentRange.x), vec3(a * phosphorContentRange.y));
+    vec3 add = max(c.rgb - vec3(a * phosphorContentRange.y), vec3(0.0));
     vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
     vec3 addLin = phosphorSrgbToLinear(add);
-    return vec4(baseLin + addLin, a);
+    return vec4(max(iOutputColorMatrix * (baseLin + addLin), vec3(0.0)), a);
 }
 #define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
 #endif
