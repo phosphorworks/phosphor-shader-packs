@@ -89,6 +89,6 @@ vec4 pTransition(vec2 uv, float t) {
     // they leave it on restore).
     float alpha = 1.0 - smoothstep(0.7, 1.0, e);
 
-    col.rgb = clamp(col.rgb, 0.0, 1.0);
+    col.rgb = clampLight(col.rgb);
     return col * (mask * alpha);
 }

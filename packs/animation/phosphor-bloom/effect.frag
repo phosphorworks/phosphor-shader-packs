@@ -101,7 +101,7 @@ vec4 pTransition(vec2 uv, float t)
     // Same bounds as aretha-materialize: the harness writes this straight to
     // fragColor with no clamp pass, so bound the additive emissive here, and
     // never let a pixel be more opaque than the window is at that point.
-    rgb = clamp(rgb, 0.0, 1.0);
+    rgb = clampLight(rgb);
     float outA = clamp(a + glow * 0.4, 0.0, s.a);
 
     return vec4(rgb, outA);

@@ -188,7 +188,7 @@ vec4 pTransition(vec2 uv, float t) {
         // Fold those in so the cut is below one 8-bit step of real output.
         float peakFall = exp(-nearR * nearR * 1.4) * 1.30 + exp(-nearR * nearR * 8.0) * 0.9;
         if (peakFall * 2.56 * cloudGain * 0.45 < 1.0 / 255.0) {
-            outC.rgb = clamp(outC.rgb, 0.0, 1.0);
+            outC.rgb = clampLight(outC.rgb);
             return outC;
         }
         vec3 cloudC = vec3(0.0);
@@ -226,6 +226,6 @@ vec4 pTransition(vec2 uv, float t) {
         outC.a = clamp(outC.a + cloudA, 0.0, 1.0);
     }
 
-    outC.rgb = clamp(outC.rgb, 0.0, 1.0);
+    outC.rgb = clampLight(outC.rgb);
     return outC;
 }

@@ -102,7 +102,7 @@ vec4 backdropTexel(vec2 uv) {
     vec2 lo = uBackdropRect.xy + halfTexel;
     vec2 hi = max(uBackdropRect.xy + uBackdropRect.zw - halfTexel, lo);
     td = clamp(td, lo, hi);
-    return texture(uBackdrop, vec2(td.x, 1.0 - td.y));
+    return phosphorNoteContent(texture(uBackdrop, vec2(td.x, 1.0 - td.y)));
 #else
     // Transparent when nothing is bound, so a pack that samples without
     // checking uHasBackdrop first degrades to "no backdrop" rather than to the
@@ -120,7 +120,7 @@ vec4 backdropTexel(vec2 uv) {
     // No flip: the daemon delivers a Y-down vTexCoord against Qt-RHI's
     // top-origin texture, and the rect is expressed in that same top-down
     // space, so the wallpaper lands upright the way surfaceTexel does.
-    return texture(uBackdrop, uBackdropRect.xy + uv * uBackdropRect.zw);
+    return phosphorNoteContent(texture(uBackdrop, uBackdropRect.xy + uv * uBackdropRect.zw));
 #endif
 }
 

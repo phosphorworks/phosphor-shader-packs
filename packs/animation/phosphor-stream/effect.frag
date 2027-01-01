@@ -95,6 +95,6 @@ vec4 pTransition(vec2 uv, float t) {
         col.a = min(col.a + spark * 0.2 * col.a, 1.0);
     }
 
-    col.rgb = clamp(col.rgb, 0.0, 1.0);
+    col.rgb = clampLight(col.rgb);
     return col * mask;
 }

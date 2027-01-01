@@ -19,15 +19,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   shadows). When a host leaves it at (0, 0, 0, 0), `oldColor()` uses `iAnchorRectInTexture` as before. On the
   default-block (KWin) branch it is a new uniform that a host can leave unset.
   ([workspace#162](https://github.com/phosphorworks/workspace/issues/162))
+- On an HDR output, `outputPeak()` of the animation, pointer and surface families gives the brightest white that the
+  output can show, relative to SDR white. It is 1.0 on an SDR output. `clampLight()` (animation) and `premulLight()`
+  (pointer) limit a glow to it. `surfaceClampContent()` (surface) limits a color that came from a picture, and keeps the
+  highlights of the picture. ([workspace#332](https://github.com/phosphorworks/workspace/issues/332))
+- The metadata key `usesHighlights` of a surface pack says that the pack draws light above SDR white. Fireflies uses it.
 
 ### Changed
 
+- **Breaking:** The UBO blocks get the colors of the output. `AnimationUniforms` grows from 1392 to 1440 bytes,
+  `PointerUniforms` from 1280 to 1344 bytes, and `SurfaceUniforms` from 672 to 736 bytes. A UBO host must update
+  phosphor-libs at the same time. ([workspace#328](https://github.com/phosphorworks/workspace/issues/328))
+- On an HDR output, the glow of eight animation packs, four pointer packs and Fireflies can be brighter than SDR white.
+  Nothing changes on an SDR output.
 - **Breaking:** The `AnimationUniforms` UBO block of `animation_uniforms.glsl` grows from 1376 to 1392 bytes, with
   `iOldAnchorRectInTexture` at offset 1376. A UBO host must update to a phosphor-libs whose
   `AnimationUniformExtension` is 720 bytes, which leaves the field at (0, 0, 0, 0) by default.
 
 ### Fixed
 
+- On the UBO (Qt RHI) branch, `PHOSPHOR_FINALIZE_COLOR` writes the primaries of the HDR output, and the strip, pointer
+  and surface packs use it too. Before, their colors were wrong there.
+  ([workspace#328](https://github.com/phosphorworks/workspace/issues/328))
+- The packs keep the highlights and the wide colors of an HDR window. Before, they cut them off at SDR white.
 - On the UBO (Qt RHI) branch, `surfaceColor()` and `oldColor()` give transparent for a part of the card that the
   texture does not hold. A client that is late for a larger size showed its last pixels as streaks there.
 

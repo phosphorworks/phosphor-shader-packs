@@ -36,18 +36,18 @@ vec3 hsv2rgb(vec3 c) {
 
 // sRGB <-> linear.
 //
-// The pow() inputs are floored at 0 because BOTH arms of mix() are evaluated:
-// mix(x, y, a) is x * (1 - a) + y * a, so the pow runs on every component,
-// including the ones step() is about to discard. GLSL leaves pow(x, y)
-// undefined for x < 0, and a NaN multiplied by a zero weight is still a NaN, so
-// a single negative component poisoned the channel and spread through the
-// premultiplied composite. The floor cannot change a component step() actually
-// selects, since every selected one is already above its threshold.
+// The curves continue as a mirror image below zero, as extended sRGB says. The
+// pow() runs on the absolute value, because BOTH arms of mix() are evaluated:
+// GLSL leaves pow(x, y) undefined for x < 0, and a NaN multiplied by a zero
+// weight is still a NaN, so a single negative component would poison the channel
+// and spread through the premultiplied composite.
 vec3 srgbToLinear(vec3 c) {
-    return mix(c / 12.92, pow(max((c + 0.055) / 1.055, 0.0), vec3(2.4)), step(0.04045, c));
+    vec3 v = abs(c);
+    return sign(c) * mix(v / 12.92, pow((v + 0.055) / 1.055, vec3(2.4)), step(0.04045, v));
 }
 vec3 linearToSrgb(vec3 c) {
-    return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+    vec3 v = abs(c);
+    return sign(c) * mix(v * 12.92, 1.055 * pow(v, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, v));
 }
 
 // linear <-> OKLab (Ottosson reference matrices).
@@ -79,9 +79,9 @@ vec3 oklabSaturate(vec3 srgb, float saturation) {
     if (abs(saturation - 1.0) < 0.001) {
         return srgb;
     }
-    vec3 lab = linearToOklab(srgbToLinear(clamp(srgb, 0.0, 1.0)));
+    vec3 lab = linearToOklab(srgbToLinear(surfaceClampContent(srgb, 1.0)));
     lab.gb *= saturation;
-    return linearToSrgb(clamp(oklabToLinear(lab), 0.0, 1.0));
+    return surfaceClampContent(linearToSrgb(oklabToLinear(lab)), 1.0);
 }
 
 // Brightness / contrast / saturation on an UN-premultiplied sRGB colour, the
@@ -102,8 +102,8 @@ vec3 oklabSaturate(vec3 srgb, float saturation) {
 // mapping would change every pack's tuned look for a hue error nobody has
 // reported seeing.
 vec3 surfaceColorAdjust(vec3 c, float brightness, float contrast, float saturation) {
-    c = clamp(c * max(brightness, 0.0), 0.0, 1.0);
-    c = clamp((c - 0.5) * max(contrast, 0.0) + 0.5, 0.0, 1.0);
+    c = surfaceClampContent(c * max(brightness, 0.0), 1.0);
+    c = surfaceClampContent((c - 0.5) * max(contrast, 0.0) + 0.5, 1.0);
     return oklabSaturate(c, max(saturation, 0.0));
 }
 
@@ -203,14 +203,17 @@ vec3 surfaceVibrancy(vec3 color, float vibrancy, float darkness) {
     // read the clamped one, so an out-of-gamut sample (a wide-gamut or HDR
     // backdrop, or an earlier grade stage pushing past 1) gated the boost on a
     // brightness the saturation term could not see.
-    vec3 base = clamp(color, 0.0, 1.0);
+    // HSL holds no value above 1, so a highlight is scaled down to white for the
+    // boost and back up after it. `peak` is 1 for every SDR color.
+    float peak = max(1.0, max(color.r, max(color.g, color.b)));
+    vec3 base = clamp(color / peak, 0.0, 1.0);
     vec3 hsl = surfaceRgb2hsl(base);
     float perceived = surfaceDoubleCircleSigmoid(sqrt(dot(base * base, kSurfaceVibrancyHsp)), 0.8 * darkness1);
     float b1 = b * darkness1;
     float gate = 1.0 - (pow(1.0 - hsl.y * cos(a), 2.0) + pow(1.0 - perceived * sin(a), 2.0));
     float boostBase = hsl.y > 0.0 ? smoothstep(b1 - c * 0.5, b1 + c * 0.5, gate) : 0.0;
     float saturation = clamp(hsl.y + boostBase * vibrancy, 0.0, 1.0);
-    return surfaceHsl2rgb(vec3(hsl.x, saturation, hsl.z));
+    return surfaceHsl2rgb(vec3(hsl.x, saturation, hsl.z)) * peak;
 }
 
 // The blur family's shared colour grade on a PREMULTIPLIED backdrop sample:
@@ -230,7 +233,7 @@ vec4 surfaceBackdropGrade(vec4 premul, float brightness, float contrast, float s
     vec3 c = premul.rgb / premul.a;
     c = surfaceColorAdjust(c, brightness, contrast, saturation);
     c = surfaceVibrancy(c, vibrancy, vibrancyDarkness);
-    return vec4(clamp(c, 0.0, 1.0) * premul.a, premul.a);
+    return vec4(surfaceClampContent(c, 1.0) * premul.a, premul.a);
 }
 
 #endif // PHOSPHOR_SURFACE_COLOR_GLSL

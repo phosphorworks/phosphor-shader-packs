@@ -443,6 +443,14 @@ vec4 premul(vec3 rgb, float a) {
     return vec4(clamp(rgb, 0.0, 1.0) * a, a);
 }
 
+// premul() for a color that is light, such as a spark or a flare. On an HDR output
+// it can be as bright as the output. On an SDR output the result is the same as
+// the one of premul().
+vec4 premulLight(vec3 rgb, float a) {
+    a = clamp(a, 0.0, 1.0);
+    return vec4(clamp(rgb, vec3(0.0), vec3(outputPeak())) * a, a);
+}
+
 // Premultiplied output from an ADDITIVE accumulation: `rgb` is the sum of
 // color times coverage over every shape and `alpha` the sum of coverages.
 // Overlaps push the sum past 1; the coverage is clamped and the color kept

@@ -8,6 +8,7 @@
     "animated": true,
     "fragmentShader": "effect.frag",
     "interiorOpaque": true,
+    "usesHighlights": true,
     "paddingParam": "flyRange",
     "parameters": [
         {
