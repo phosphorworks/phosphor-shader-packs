@@ -23,10 +23,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   that a glow can have without a clipped color. It is 1.0 on an SDR output. `clampLight()` (animation) and
   `premulLight()` (pointer) limit a glow to it. `clampContent()` (animation) and `surfaceClampContent()` (surface) limit a color
   that came from a picture, and keep the highlights of the picture. ([workspace#332](https://github.com/phosphorworks/workspace/issues/332))
+- The include `covers.glsl` of the animation family is for a pack that handles the covered parts of a window itself, for
+  example a pack that is built from tiles. It gives the pack the windows that covered its window when the transition
+  started (`iCoverCount` and `iCoverRects`), and `coverTouchesPolygon()` tells if a cover overlaps a tile. A host does not
+  mask the output of a pack that reads `iCoverCount`. The count is 0 on a host that does not fill it, and the pack then
+  plays on the whole window.
+  ([workspace#318](https://github.com/phosphorworks/workspace/issues/318))
 - The metadata key `usesHighlights` of a surface pack says that the pack draws light above SDR white. Fireflies uses it.
 
 ### Changed
 
+- **Breaking:** The `AnimationUniforms` UBO block of `animation_uniforms.glsl` grows from 1440 to 1520 bytes, with
+  `iCoverCount` at offset 1440 and `iCoverRects` at 1456. A UBO host must update to a phosphor-libs whose
+  `AnimationUniformExtension` is 848 bytes.
+  ([workspace#318](https://github.com/phosphorworks/workspace/issues/318))
 - **Breaking:** The UBO blocks get the colors of the output. `AnimationUniforms` grows from 1392 to 1440 bytes,
   `PointerUniforms` from 1280 to 1344 bytes, and `SurfaceUniforms` from 672 to 736 bytes. A UBO host must update
   phosphor-libs at the same time. ([workspace#328](https://github.com/phosphorworks/workspace/issues/328))
