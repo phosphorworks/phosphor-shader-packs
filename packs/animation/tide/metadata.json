@@ -1,0 +1,59 @@
+{
+    "id": "tide",
+    "name": "Tide",
+    "description": "A sheet of water with a foam edge runs over the covered part, and the window becomes clear behind it.",
+    "author": "Evan Hawman",
+    "version": "1.0",
+    "category": "Reveal",
+    "fragmentShader": "effect.frag",
+    "parameters": [
+        {
+            "id": "waves",
+            "name": "Waves",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.05,
+            "description": "Height of the waves, where 0 gives flat water"
+        },
+        {
+            "id": "tint",
+            "name": "Water Color Strength",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "description": "Strength of the water color, where 0 gives clear water"
+        },
+        {
+            "id": "light",
+            "name": "Light",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.5,
+            "step": 0.01,
+            "description": "Brightness of the light on the water, where 0 turns it off"
+        },
+        {
+            "id": "foam",
+            "name": "Foam",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.5,
+            "step": 0.01,
+            "description": "Amount of foam at the edge of the water, where 0 gives none"
+        },
+        {
+            "id": "waterColor",
+            "name": "Water Color",
+            "type": "color",
+            "default": "#1B7C8C",
+            "description": "Color of the water"
+        }
+    ],
+    "fboExtent": "surface"
+}

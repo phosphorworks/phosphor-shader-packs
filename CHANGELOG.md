@@ -30,6 +30,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   plays on the whole window.
   ([workspace#318](https://github.com/phosphorworks/workspace/issues/318))
 - The metadata key `usesHighlights` of a surface pack says that the pack draws light above SDR white. Fireflies uses it.
+- The include `covered_area.glsl` of the animation family is for a pack that plays on the covered part of a window and
+  draws on the whole output. It gives the pack the part that changes, the old window, and what shows at a pixel that the
+  transition did not reach yet.
+- The animation pack Tide runs a sheet of water with a foam edge over the covered part of a window. The window becomes
+  clear behind the water. On a maximize, a restore or a snap, the water also takes the old window away.
+- The animation pack Large Format prints the covered part of a window in bands of white, cyan, magenta, yellow and
+  black, as a large format printer does.
 
 ### Changed
 

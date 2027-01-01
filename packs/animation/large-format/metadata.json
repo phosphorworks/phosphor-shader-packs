@@ -1,0 +1,42 @@
+{
+    "id": "large-format",
+    "name": "Large Format",
+    "description": "A printer prints the window in bands of white, cyan, magenta, yellow and black, which add up to the real colors. Show Carriage adds the print carriage. Inspired by a real large format printer.",
+    "author": "Evan Hawman",
+    "version": "1.0",
+    "category": "Reveal",
+    "fragmentShader": "effect.frag",
+    "parameters": [
+        {
+            "id": "bands",
+            "name": "Bands",
+            "type": "float",
+            "default": 4.0,
+            "min": 2.0,
+            "max": 16.0,
+            "step": 1,
+            "description": "Number of bands that the window is printed in, where more bands are thinner"
+        },
+        {
+            "id": "carriage",
+            "name": "Show Carriage",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "description": "How clearly the print carriage shows as it moves across, where 0 hides it"
+        },
+        {
+            "id": "nozzles",
+            "name": "Nozzle Lines",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "description": "Strength of the fine lines in fresh ink, where 0 gives smooth ink"
+        }
+    ],
+    "fboExtent": "surface"
+}
