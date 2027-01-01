@@ -8,8 +8,8 @@
 //   • hash13 / hash23 — Dave-Hoskins integer hashes, driver-stable (no sin()),
 //     the default for grain that must look identical across GPUs.
 //   • hashSin / hashSin1 — the classic sin()-based hashes. These vary per
-//     driver; they are kept as SEPARATE symbols because a few packs (glass
-//     grain, firefly placement) are visually tuned to their specific output and
+//     driver; they are kept as SEPARATE symbols because a few packs (firefly
+//     and mote placement) are visually tuned to their specific output and
 //     must NOT be silently swapped onto the integer hash.
 //
 // INPUT DOMAIN, which these helpers do not enforce and a third-party pack has
@@ -124,23 +124,21 @@ float hashSin1(float n) {
 // The family's grain term: driver-stable noise in [-1, 1] scaled by @p strength,
 // which is clamped to the 0.2 ceiling every pack's Noise parameter declares.
 //
-// Written out identically in five packs (blur, duotone, phosphor-glass,
-// rain-glass, rippled-glass), each repeating that 0.2. The ceiling is the thing
+// Six packs use it (blur, duotone, glass, phosphor-glass, rain-glass,
+// rippled-glass). The ceiling is the thing
 // worth having in one place: it is a rendering decision about how much grain is
-// too much, and five copies of it drift one at a time.
+// too much, and six copies of it drift one at a time.
 //
-// GLASS DELIBERATELY DOES NOT USE THIS. Its grain is tuned to hashSin's specific
-// per-driver output, which the header above keeps as a separate symbol precisely
-// so it cannot be silently swapped onto the integer hash. It keeps its own line
-// and its own comment saying why.
+// The hash reads the center of the pixel, because it magnifies a rounding error
+// of @p px, and the grain would change with the driver and the target format.
 //
 // Returns the UN-weighted term. A pack over a premultiplied backdrop multiplies
-// by that alpha itself, which four of the five do and DUOTONE does not need to,
-// since it grains an un-premultiplied color and re-premultiplies after. (blur
+// by that alpha itself. DUOTONE and GLASS do not need to, since they grain an
+// un-premultiplied color and re-premultiply after. (blur
 // weights by alpha like the other three; it moved into premultiplied space when
 // it adopted surfaceBackdropGrade, and says so at its own call.)
 float surfaceGrain(vec2 px, float strength) {
-    return (hash13(px) - 0.5) * 2.0 * clamp(strength, 0.0, 0.2);
+    return (hash13(floor(px) + 0.5) - 0.5) * 2.0 * clamp(strength, 0.0, 0.2);
 }
 
 #endif // PHOSPHOR_SURFACE_NOISE_GLSL

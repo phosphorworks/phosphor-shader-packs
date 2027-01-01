@@ -30,10 +30,9 @@
 //
 // uOldWindow holds the OUTGOING tab, not this window's own earlier content.
 // The tab class is the one place the shared old-content sampler is fed from a
-// different window; oldColor()'s fold and Y-flip still apply unchanged, because
-// the capture is taken over the arriving window's expanded rect translated to
-// the outgoing tab's position, so the two share a frame-relative coordinate
-// system.
+// different window. oldColor() maps the arriving window's card to the place that
+// the old picture has in it, so both take the same uv, also when the two tabs
+// have different sizes.
 //
 // Tab-only pack, hence compositor-only (shaderEffectIsCompositorOnly): the
 // daemon never bakes it, so the binding-less uOldWindow declaration in
@@ -176,15 +175,13 @@ vec4 pTransition(vec2 uv, float t) {
     // coherent across the quad away from the ring, so the branch is nearly
     // free where it matters; with shimmer at zero it removes the doubled
     // fetch over the whole surface for the whole leg.
-    vec4 newS;
-    vec4 oldS;
-    if (rim * clamp(p_shimmer, 0.0, 1.0) < 1.0e-4) {
-        newS = surfaceColor(uv);
-        oldS = oldColor(uv);
-    } else {
+    vec2 uvWidth = fwidth(uv);
+    vec4 newS = surfaceColor(uv);
+    vec4 oldS = oldColor(uv, uvWidth);
+    if (rim * clamp(p_shimmer, 0.0, 1.0) >= 1.0e-4) {
         float bm = boundaryMask(suv);
-        newS = mix(surfaceColor(uv), surfaceColor(suv), bm);
-        oldS = mix(oldColor(uv), oldColor(suv), bm);
+        newS = mix(newS, surfaceColor(suv), bm);
+        oldS = mix(oldS, oldColor(suv, uvWidth), bm);
     }
 
     // ── Drain: the outgoing tab sinks toward the family's navy silhouette as

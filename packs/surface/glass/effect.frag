@@ -416,12 +416,11 @@ vec4 pSurface(vec2 uv) {
         lit = surfaceColorAdjust(lit, p_brightness, p_contrast, 1.0);
         lit = oklabSaturate(lit, clamp(p_saturation, 0.0, 2.0));
         lit = surfaceVibrancy(lit, p_vibrancy, p_vibrancyDarkness);
-        lit += (hashSin(px) - 0.5) * 2.0 * clamp(p_noiseStrength, 0.0, 0.2);
+        lit += surfaceGrain(px, p_noiseStrength);
 
         // Re-premultiply once, clamped in straight space first so the result
         // satisfies rgb <= a by construction rather than by hoping the terms
-        // above stayed in range. hashSin here rather than hash13 is deliberate
-        // and surface_noise.glsl says why.
+        // above stayed in range.
         pane = vec4(surfaceClampContent(lit, 1.0) * pane.a, pane.a) * mask;
     } else {
         pane = faintTintSlab(tint, tintStrength, mask);

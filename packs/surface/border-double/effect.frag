@@ -69,18 +69,16 @@ vec4 pSurface(vec2 uv) {
     // guard. Without these two tests: at wOuter 0 the outer term becomes
     // smoothstep(-aa, +aa, d) and insideMask its exact complement, so their product
     // peaks at 0.25 on the frame edge and paints a band about two feathers wide at a
-    // quarter of the color's alpha. At wInner 0 the two inner smoothsteps collapse
-    // onto identical edges and (1 - S) * S peaks at the same 0.25, one gap in. The
-    // user turns a line off and still sees it. Same defect, same remedy, as the six
-    // controls standardBorderBandSplit covers.
+    // quarter of the color's alpha. The user turns a line off and still sees it. Same
+    // defect, same remedy, as the six controls standardBorderBandSplit covers.
     float outerLine = wOuter > 0.0 ? smoothstep(-wOuter - aa, -wOuter + aa, d) : 0.0;
-    float innerLine = wInner > 0.0
-        ? (1.0 - smoothstep(-(wOuter + wGap) - aa, -(wOuter + wGap) + aa, d))
-            * smoothstep(-total - aa, -total + aa, d)
-        : 0.0;
     // Content is clipped inside the whole stack; the gap band between the
     // lines carries neither line nor content, showing what is behind.
     float stackEdge = smoothstep(-total - aa, -total + aa, d);
+    // The inner line has what the stack covers and the gap does not. The shares
+    // of the two lines and of the content then add up to 1 at most.
+    float gapEdge = smoothstep(-(wOuter + wGap) - aa, -(wOuter + wGap) + aa, d);
+    float innerLine = wInner > 0.0 ? max(stackEdge - gapEdge, 0.0) : 0.0;
 
     // Focus cue: full-strength lines on the focused surface, dimmed otherwise.
     float dim = focusDim(0.55);
@@ -94,7 +92,5 @@ vec4 pSurface(vec2 uv) {
     // translucent band, blending with whatever is behind the surface.
     float oa = outerLine * insideMask * outerCol.a;
     float ia = innerLine * innerCol.a;
-    vec4 contentPx = tex * (1.0 - stackEdge);
-    vec4 lines = vec4(outerCol.rgb * oa, oa) + vec4(innerCol.rgb * ia, ia) * (1.0 - oa);
-    return lines + contentPx * (1.0 - lines.a);
+    return vec4(outerCol.rgb * oa, oa) + vec4(innerCol.rgb * ia, ia) + tex * (1.0 - stackEdge);
 }

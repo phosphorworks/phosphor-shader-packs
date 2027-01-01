@@ -49,7 +49,26 @@ uniform sampler2D uOldWindow;
 uniform float iOldWindowOpacity;
 #endif
 
-vec4 oldColor(vec2 uv) {
+// 0.0 for a point that the snapshot does not hold, else 1.0. A pack also draws
+// the margin of the NEW window, where its glow or its shadow is. The old window
+// can have a smaller margin (a maximized window has no shadow), and the sampler
+// clamps, so its last row and column would fill that margin.
+//
+// The step is one pixel wide and its middle is the edge, so an edge that a pack
+// bends is smooth. A pixel center beside an edge on the pixel grid gets exactly
+// 0.0 or 1.0. The limit of four texels is for a pack that samples with a jump in
+// its `uv`, where the derivative says nothing about the edge. Because of the
+// derivative, a pack calls oldColor() before a return or a branch that is not
+// the same for all pixels.
+float isInOldWindow(vec2 t, vec2 tWidth) {
+    vec2 width = clamp(tWidth, vec2(1.0e-6), 4.0 / vec2(textureSize(uOldWindow, 0)));
+    vec2 inside = clamp(min(t, 1.0 - t) / width + 0.5, 0.0, 1.0);
+    return inside.x * inside.y;
+}
+
+// `uvWidth` is fwidth(uv). A pack that samples inside a branch takes it before
+// the branch.
+vec4 oldColor(vec2 uv, vec2 uvWidth) {
     // No captured old frame (snapshot-less lifecycle transitions, e.g.
     // window.move at drag start): fall back to the live decorated surface so
     // the cross-fade runs decorated-to-decorated. Sampling the unit-0 alias
@@ -68,14 +87,19 @@ vec4 oldColor(vec2 uv) {
     // shares the live canvas, as before the old anchor existed.
     vec4 oldAnchor = (iOldAnchorRectInTexture.z > 0.0) ? iOldAnchorRectInTexture : iAnchorRectInTexture;
     vec2 t = oldAnchor.xy + uv * oldAnchor.zw;
+    float inside = isInOldWindow(t, uvWidth * oldAnchor.zw);
 #ifdef PHOSPHOR_KWIN
     // This compositor-created snapshot FBO is bottom-origin (Y-up) on both
     // KWin versions, unlike the 6.8 redirected live texture.
-    return texture(uOldWindow, vec2(t.x, 1.0 - t.y)) * iOldWindowOpacity;
+    return texture(uOldWindow, vec2(t.x, 1.0 - t.y)) * (iOldWindowOpacity * inside);
 #else
     // A Qt-RHI uploaded snapshot is top-origin (Y-down) — no flip.
-    return phosphorNoteContent(texture(uOldWindow, t) * (iOldWindowOpacity * cardIsInTexture(uv, t)));
+    return phosphorNoteContent(texture(uOldWindow, t) * (iOldWindowOpacity * inside));
 #endif
+}
+
+vec4 oldColor(vec2 uv) {
+    return oldColor(uv, fwidth(uv));
 }
 
 // The old→new blend, `a` running 0 (all old) to 1 (all new) — the sibling of

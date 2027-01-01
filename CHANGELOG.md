@@ -45,6 +45,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 - Energize A and Energize B take no power of a negative number at the end of their animation.
 - On the UBO (Qt RHI) branch, `surfaceColor()` and `oldColor()` give transparent for a part of the card that the
   texture does not hold. A client that is late for a larger size showed its last pixels as streaks there.
+- `oldColor()` gives transparent for every point that the snapshot of the old window does not hold, also outside the
+  card. Before, the edge of a maximized window smeared into the place of the shadow when the user restored it.
+  ([workspace#355](https://github.com/phosphorworks/workspace/issues/355))
+- On the UBO (Qt RHI) branch, Genie and Phosphor Siphon keep the size of a window whose picture has a margin for a
+  shadow or a glow. Before, the window filled the margin while it came back. The margin of Genie also stays in its
+  place while the window is at rest.
+  ([workspace#359](https://github.com/phosphorworks/workspace/issues/359))
+- `borderComposite()` and Double Border add the shares of the border and the content. Before, the smooth inner edge of a
+  round border was partly transparent. ([workspace#363](https://github.com/phosphorworks/workspace/issues/363))
+- The grain of Glass uses the hash without `sin()`, as the other glass packs do, so it looks the same on each driver and
+  target format. ([workspace#365](https://github.com/phosphorworks/workspace/issues/365))
+- Genie, Phosphor Siphon, Flow, Fold, Stretch, Ripple Snap, Phosphor Stream and Window Morph keep the outer pixel row of
+  a window without a margin. Before, that row was half transparent during the whole animation.
+  ([workspace#368](https://github.com/phosphorworks/workspace/issues/368))
 
 ## [0.3.0] - 2026-12-19
 

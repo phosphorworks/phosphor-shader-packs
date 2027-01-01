@@ -19,11 +19,8 @@
 // Geometry and texture coordinates coincide, so both samplers take uv directly.
 
 // The harness supplies #version, <animation_uniforms.glsl>, the in/out and
-// main(). old_content.glsl carries uOldWindow / oldColor; noise.glsl carries
-// boundaryMask, which is what keeps a displaced sample from smearing its edge
-// texel across the rest of the column.
+// main(). old_content.glsl carries uOldWindow / oldColor.
 #include <old_content.glsl>
-#include <noise.glsl>
 
 // p_dirX / p_dirY (customParams[0].xy) are generated from metadata.json.
 
@@ -82,6 +79,9 @@ vec4 pTransition(vec2 uv, float t) {
     // plus shadow), deliberately: each card carries its own shadow band with
     // it, which is what two passing cards would really do. Cropping at the
     // frame instead would shear the shadows off mid-flight.
-    float c = boundaryMask(outUv);
-    return oldColor(outUv) * c + surfaceColor(inUv) * (1.0 - c);
+    //
+    // oldColor() is transparent outside the old card, with a step that is one
+    // pixel wide. `c` is the same step, so no band between the cards is empty.
+    vec2 c = clamp(min(outUv, 1.0 - outUv) / max(fwidth(uv), vec2(1.0e-6)) + 0.5, 0.0, 1.0);
+    return oldColor(outUv) + surfaceColor(inUv) * (1.0 - c.x * c.y);
 }

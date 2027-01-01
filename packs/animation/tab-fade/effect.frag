@@ -13,9 +13,9 @@
 //
 // uOldWindow holds the OUTGOING tab, not this window's own earlier content —
 // the one place the shared old-content sampler is fed from a different window.
-// oldColor()'s fold and Y-flip still apply unchanged, because the capture is
-// taken over the arriving window's expanded rect translated to the outgoing
-// tab's position, so the two share a frame-relative coordinate system.
+// oldColor() maps the arriving window's card to the place that the old picture
+// has in it, so both take the same uv, also when the two tabs have different
+// sizes.
 //
 // Tab-only pack, hence compositor-only (shaderEffectIsCompositorOnly): the
 // daemon never bakes it, so the binding-less uOldWindow declaration in

@@ -62,8 +62,11 @@ void main() {
     // Card uv with y = 0 at the window top on both KWin versions.
     vec2 cuv = animationScreenUv(texCoord);
 #else
-    // The Qt-RHI quad's texCoord is Y-down already — no re-flip.
-    vec2 cuv = texCoord;
+    // The Qt-RHI quad's texCoord is Y-down already, so it needs no flip. It spans
+    // the whole canvas with the margin, so the anchor sub-rect makes it card
+    // space, as in flow.
+    vec4 activeRect = phosphorSurfaceRect();
+    vec2 cuv = (texCoord - activeRect.xy) / max(activeRect.zw, vec2(1.0e-5));
 #endif
 
     // Window frame rect in global logical px — the same space iIconRect

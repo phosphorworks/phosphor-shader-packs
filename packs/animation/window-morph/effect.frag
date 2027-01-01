@@ -42,6 +42,8 @@ uniform vec4 iFromRect;
 uniform vec4 iToRect;
 #endif
 
+#include <noise.glsl>
+
 vec4 pTransition(vec2 uv, float t) {
     // `t` is the raw (possibly flipped) iTime the pTransition entry contract
     // hands every symmetric pack — NOT legProgress(). That is correct here:
@@ -90,12 +92,7 @@ vec4 pTransition(vec2 uv, float t) {
     // over-widened on a shrink. The cuv mask below is already in final-frame
     // units and takes pad unscaled.
     vec2 rpad = pad * iToRect.zw / max(rect.zw, vec2(1.0));
-    vec2 fw = max(fwidth(ruv), vec2(1.0e-4));
-    vec2 edge = min(smoothstep(vec2(0.0), fw, ruv + rpad), smoothstep(vec2(0.0), fw, 1.0 + rpad - ruv));
-    float mask = edge.x * edge.y;
-    if (mask <= 0.0) {
-        return vec4(0.0);
-    }
+    float mask = cardEdgeMask(ruv, rpad);
 
     // Content coordinate: normalized against the FINAL size, not the morphing
     // one, and anchored at the morphing rect's origin. That is the whole
@@ -114,10 +111,12 @@ vec4 pTransition(vec2 uv, float t) {
     // traveling to its new home, which is the honest vertex-only answer: there
     // are no pixels for that band, and inventing them by scaling is what this
     // pack is here to avoid.
-    // Its OWN fwidth: cuv's derivative is 1 / iToRect.zw while ruv's is
-    // 1 / rect.zw, so reusing `fw` would feather this edge by the wrong number
-    // of pixels by exactly the ratio the morph is mid-way through.
-    vec2 cfw = max(fwidth(cuv), vec2(1.0e-4));
-    vec2 cedge = min(smoothstep(vec2(0.0), cfw, cuv + pad), smoothstep(vec2(0.0), cfw, 1.0 + pad - cuv));
-    return surfaceColor(cuv) * mask * cedge.x * cedge.y;
+    // The two edges can lie on each other, so the smaller mask counts and not the
+    // product, which would fade that edge twice. Both masks come before the
+    // return, because a GPU gives no derivative beside a pixel that has returned.
+    mask = min(mask, cardEdgeMask(cuv, pad));
+    if (mask <= 0.0) {
+        return vec4(0.0);
+    }
+    return surfaceColor(cuv) * mask;
 }
