@@ -35,6 +35,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   transition did not reach yet.
 - The animation pack Tide runs a sheet of water with a foam edge over the covered part of a window. The window becomes
   clear behind the water. On a maximize, a restore or a snap, the water also takes the old window away.
+- The animation pack Large Format prints the covered part of a window in bands of white, cyan, magenta, yellow and
+  black, as a large format printer does.
 
 ### Changed
 
