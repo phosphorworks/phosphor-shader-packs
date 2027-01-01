@@ -19,6 +19,8 @@
 // iFromRect / iToRect are consumed in the vertex stage.
 layout(location = 1) in vec3 vFlow;
 
+#include <noise.glsl>
+
 // uOldWindow + oldColor(): the shared captured-old-frame sampler.
 #include <old_content.glsl>
 
@@ -35,12 +37,9 @@ vec4 pTransition(vec2 uv, float t) {
     // surfaceColor() resolves through its layer remap, so the mask includes
     // it and the halo flows with the window. Zero pad reduces to [0, 1].
     vec2 pad = surfacePadRel();
-    vec2 fw = max(fwidth(cuv), vec2(1.0e-4));
-    vec2 edge = min(smoothstep(vec2(0.0), fw, cuv + pad), smoothstep(vec2(0.0), fw, 1.0 + pad - cuv));
-    float mask = edge.x * edge.y;
-    if (mask <= 0.0) {
-        return vec4(0.0);
-    }
+    float mask = cardEdgeMask(cuv, pad);
+    // No early return: oldColor() takes a derivative, and a GPU gives none beside
+    // a pixel that has returned.
 
     vec4 oldC = oldColor(cuv);     // captured old frame, native aspect
     vec4 newC = surfaceColor(cuv); // live new content, native aspect

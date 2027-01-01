@@ -56,8 +56,11 @@ void main() {
     // top-down card uv, as flow and the shared vertex stage do.
     vec2 cuv = animationScreenUv(texCoord);
 #else
-    // The Qt-RHI quad's texCoord is Y-down already — no re-flip.
-    vec2 cuv = texCoord;
+    // The Qt-RHI quad's texCoord is Y-down already, so it needs no flip. It spans
+    // the whole canvas with the margin, so the anchor sub-rect makes it card
+    // space, as in flow.
+    vec4 activeRect = phosphorSurfaceRect();
+    vec2 cuv = (texCoord - activeRect.xy) / max(activeRect.zw, vec2(1.0e-5));
 #endif
 
     // Window frame rect in global logical px — the same space iIconRect
@@ -91,6 +94,9 @@ void main() {
     } else {
         lead = (d.x >= 0.0) ? cuv.x : 1.0 - cuv.x;
     }
+    // The margin around the card moves with the nearest edge. Without this, the
+    // margin that faces the icon is on its way while the window is at rest.
+    lead = clamp(lead, 0.0, 1.0);
     const float SPREAD = 0.45;
     float pv = clamp((p - (1.0 - lead) * SPREAD) / max(1.0 - SPREAD, 1.0e-3), 0.0, 1.0);
     pv = pv * pv * (3.0 - 2.0 * pv);

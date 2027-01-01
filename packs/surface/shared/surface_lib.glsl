@@ -139,15 +139,18 @@ float focusDim(float lo) {
 // it is not: it computes the coverage and then multiplies col.rgb by it, which
 // would double-apply the alpha on a premultiplied input.
 //
-// `edge` and `insideMask` are coverages in [0,1] and the product is clamped,
-// because above 1 the `1 - ba` term goes NEGATIVE and the composite starts
-// subtracting the content it is supposed to cover. marginComposite two helpers
-// down was hardened for exactly this and says so; this one stated no domain at
-// all, and a third-party pack passing a raw unclamped mask is legal input.
+// The band and the content cover different parts of a pixel, so their shares
+// ADD. `edge` is the share of the band and `1 - edge` the share of the content.
+// A source-over here would also dim the content by the band, and the smooth
+// inner edge of an opaque border would let the background through.
+//
+// `edge` and `insideMask` are coverages in [0,1]. Both are clamped, because a
+// third-party pack can pass a raw mask, and an `edge` above 1 would subtract
+// the content.
 vec4 borderComposite(vec4 tex, vec4 col, float edge, float insideMask) {
-    float ba = clamp(edge * insideMask * col.a, 0.0, 1.0);
-    vec4 contentPx = tex * (1.0 - edge);
-    return vec4(col.rgb * ba, ba) + contentPx * (1.0 - ba);
+    float band = clamp(edge, 0.0, 1.0);
+    float ba = band * clamp(insideMask * col.a, 0.0, 1.0);
+    return vec4(col.rgb * ba, ba) + tex * (1.0 - band);
 }
 
 // WINDOW-over-slab composite: the (already opacity-dimmed) window over `pane`.

@@ -730,24 +730,9 @@ vec2 surfacePadRel() {
     return max(0.5 * (1.0 / layerSpan - 1.0), vec2(0.0));
 }
 
-// NOTE on the pad-widened card mask. Several geometry packs hand-inline the
-// same four lines against this pad:
-//     vec2 pad = surfacePadRel();
-//     vec2 fw = max(fwidth(cuv), vec2(1.0e-4));
-//     vec2 edge = min(smoothstep(vec2(0.0), fw, cuv + pad),
-//                     smoothstep(vec2(0.0), fw, 1.0 + pad - cuv));
-//     float mask = edge.x * edge.y;
-// A shared helper does NOT belong in this header: `fwidth()` is a
-// fragment-stage function, and this header is included by the VERTEX stage
-// too (shared/animation.vert and nearly every per-pack effect.vert), so a
-// file-scope helper calling fwidth() here fails those vertex compiles.
-//
-// The fragment-only home already exists: `boundaryMaskAA(uv, pad)` in
-// shared/noise.glsl, which no vertex shader includes. bounce and fly-in use
-// it. It differs from the inline form only in where the AA band sits — it
-// centers the band on the geometric edge, the inline form biases it inside —
-// so packs that gate on `mask <= 0.0` would drop a slightly different set of
-// fragments if migrated. Migrate deliberately, not mechanically.
+// The mask of a card with this pad is cardEdgeMask(uv, pad) in shared/noise.glsl.
+// It is not here because it needs fwidth(), which only the fragment stage has,
+// and the vertex stage includes this header too.
 
 // ─── Direction helpers (T1.5) ──────────────────────────────────────────
 // A transition plays forward (in: window.open / placeIn / show) or reverse

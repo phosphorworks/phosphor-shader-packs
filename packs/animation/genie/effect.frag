@@ -18,6 +18,8 @@
 // iIconRect is consumed in the vertex stage.
 layout(location = 1) in vec3 vGenie;
 
+#include <noise.glsl>
+
 vec4 pTransition(vec2 uv, float t) {
     vec2 cuv = vGenie.xy;
     float p = clamp(vGenie.z, 0.0, 1.0);
@@ -29,9 +31,7 @@ vec4 pTransition(vec2 uv, float t) {
     // the out-of-range cuv into the band. Zero pad reduces to the bare
     // [0, 1] card edge.
     vec2 pad = surfacePadRel();
-    vec2 fw = max(fwidth(cuv), vec2(1.0e-4));
-    vec2 edge = min(smoothstep(vec2(0.0), fw, cuv + pad), smoothstep(vec2(0.0), fw, 1.0 + pad - cuv));
-    float mask = edge.x * edge.y;
+    float mask = cardEdgeMask(cuv, pad);
     if (mask <= 0.0) {
         return vec4(0.0);
     }

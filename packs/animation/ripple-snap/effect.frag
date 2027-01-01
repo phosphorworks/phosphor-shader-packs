@@ -13,6 +13,8 @@
 // .xy = sampling card uv, .z = ripple shade, .w = old->new cross-fade.
 layout(location = 1) in vec4 vRip;
 
+#include <noise.glsl>
+
 // uOldWindow + oldColor(): the shared captured-old-frame sampler.
 #include <old_content.glsl>
 
@@ -26,12 +28,9 @@ vec4 pTransition(vec2 uv, float t) {
     // into the padded canvas ripples with the window instead of being
     // cropped at the frame edge. Zero pad reduces to the bare card edge.
     vec2 pad = surfacePadRel();
-    vec2 fw = max(fwidth(cuv), vec2(1.0e-4));
-    vec2 edge = min(smoothstep(vec2(0.0), fw, cuv + pad), smoothstep(vec2(0.0), fw, 1.0 + pad - cuv));
-    float mask = edge.x * edge.y;
-    if (mask <= 0.0) {
-        return vec4(0.0);
-    }
+    float mask = cardEdgeMask(cuv, pad);
+    // No early return: oldColor() takes a derivative, and a GPU gives none beside
+    // a pixel that has returned.
 
     vec4 oldC = oldColor(cuv);     // captured old frame, native aspect
     vec4 newC = surfaceColor(cuv); // live new content, native aspect

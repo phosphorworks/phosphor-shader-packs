@@ -218,6 +218,19 @@ float boundaryMaskAA(vec2 uv, vec2 pad) {
     return lo.x * lo.y * hi.x * hi.y;
 }
 
+// The mask of a card that is drawn up to its own edge. Full from the first
+// pixel center inside the edge, so a card whose edge lies on the pixel grid
+// keeps its outer row, and at rest the window looks as it does without the
+// pack. The half pixel before it smooths an edge that the pack bends.
+//
+// boundaryMaskAA() centers its band on the edge, which needs a canvas that goes
+// on outside the card. The quad of a window without a margin ends at the edge.
+float cardEdgeMask(vec2 uv, vec2 pad) {
+    vec2 band = 0.5 * max(fwidth(uv), vec2(1.0e-5));
+    vec2 edge = min(smoothstep(vec2(0.0), band, uv + pad), smoothstep(vec2(0.0), band, 1.0 + pad - uv));
+    return edge.x * edge.y;
+}
+
 // Pointy-top hex-grid helpers shared by the Aretha packs (aretha-materialize
 // and desktop-aretha), ported from data/overlays/aretha-shell. `hexDist`
 // returns 0 at a cell center rising to ~0.5 at the edge; `hexLocal` returns
