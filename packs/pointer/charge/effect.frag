@@ -304,5 +304,5 @@ vec4 pPointer(vec2 uv) {
     rgb = mix(rgb, vec3(1.0), clamp(hot * (0.35 + 0.5 * held) + 0.75 * burst, 0.0, 1.0));
 
     float alpha = clamp(cover * (1.0 + 0.9 * burst), 0.0, 1.0) * gate;
-    return premul(min(rgb * (1.0 + 1.1 * burst), vec3(1.0)), alpha);
+    return premulLight(rgb * (1.0 + 1.1 * burst), alpha);
 }

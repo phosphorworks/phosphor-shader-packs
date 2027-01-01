@@ -34,7 +34,7 @@ vec4 pSurface(vec2 uv) {
     // alpha so the result stays valid premultiplied color.
     float tint = clamp(p_tintStrength, 0.0, 1.0);
     if (tint > 0.001) {
-        vec3 washed = min(p_tintColor.rgb * luma * 1.15, vec3(c.a));
+        vec3 washed = min(p_tintColor.rgb * luma * 1.15, vec3(c.a * phosphorContentRange.y));
         faded = mix(faded, washed, tint);
     }
 

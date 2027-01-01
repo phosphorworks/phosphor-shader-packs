@@ -583,7 +583,7 @@ vec2 phosphorContentRange = vec2(0.0, 1.0);
 #endif
 vec4 phosphorNoteContent(vec4 c) {
 #ifndef PHOSPHOR_KWIN
-    if (iOutputLinearColor != 0 && c.a > 1.0e-3) {
+    if ((iOutputLinearColor != 0 || iOutputPeak > 1.0) && c.a > 1.0e-3) {
         vec3 straight = c.rgb / c.a;
         phosphorContentRange.x = min(phosphorContentRange.x, min(straight.r, min(straight.g, straight.b)));
         phosphorContentRange.y = max(phosphorContentRange.y, max(straight.r, max(straight.g, straight.b)));
@@ -863,6 +863,18 @@ vec2 resolutionSafe() {
 // glow can be this bright without a clipped color.
 float outputPeak() {
     return max(iOutputPeak, 1.0);
+}
+
+// The bound for a premultiplied color that has a glow added. Use it in place of
+// clamp(rgb, 0.0, 1.0), which gives the same result on an SDR output. On an HDR
+// output it keeps the highlights of the content, and the glow can be as bright
+// as the output.
+vec3 clampLight(vec3 rgb) {
+#ifdef PHOSPHOR_KWIN
+    return clamp(rgb, vec3(0.0), vec3(outputPeak()));
+#else
+    return clamp(rgb, vec3(phosphorContentRange.x), vec3(max(phosphorContentRange.y, outputPeak())));
+#endif
 }
 
 // ─── Final-color hook (HDR color management) ─────────────────────────

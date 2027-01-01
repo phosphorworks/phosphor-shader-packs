@@ -90,7 +90,7 @@ layout(binding = 9) uniform sampler2D iChannel7;
 // that wants to be robust should treat a fully transparent chain result as the
 // no-backdrop case too, rather than trusting the flag alone.
 vec4 surfaceBlurTexel(vec2 uv) {
-    return texture(iChannel6, uv);
+    return phosphorNoteContent(texture(iChannel6, uv));
 }
 
 #endif // PHOSPHOR_SURFACE_MULTIPASS_GLSL

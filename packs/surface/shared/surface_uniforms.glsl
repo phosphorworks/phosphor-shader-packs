@@ -175,6 +175,11 @@ uniform sampler2D uTexture2;
 uniform sampler2D uTexture3;
 uniform vec4 iTextureResolution[4];
 
+// .y = the brightest white of the output relative to SDR white. Read it
+// through outputPeak(). .x is for the UBO branch, where the final-color hook of
+// this header converts the color.
+uniform vec4 uOutputInfo;
+
 #else
 
 // ── Daemon branch — std140 UBO at binding 0 ─────────────────────────────────
@@ -210,7 +215,11 @@ layout(std140, binding = 0) uniform SurfaceUniforms {
                                  //   normalized texture coords (xy = min,
                                  //   zw = size). (0,0,1,1) means the whole
                                  //   texture. See surface_backdrop.glsl.
-};                               // total 672 bytes, no trailing pad
+    vec4 uOutputInfo;            // offset 672 (16) — .x target holds linear light;
+                                 //   .y peak of the output relative to SDR white
+    mat3 uOutputColorMatrix;     // offset 688 (48) — linear sRGB primaries to the
+                                 //   primaries of a linear target
+};                               // total 736 bytes, no trailing pad
 
 layout(binding = 11) uniform sampler2D uTexture0;
 // User-declared image textures (metadata `textures`), bindings 12-14 — the
@@ -227,6 +236,40 @@ layout(binding = 14) uniform sampler2D uTexture3;
 #endif // PHOSPHOR_KWIN
 
 // ── Shared helpers (runtime-agnostic; packs use these, not raw uniforms) ─────
+
+// The brightest white that the output can show, relative to the white of SDR
+// content. It is 1.0 on an SDR output, and also when a host does not set it. A
+// glow can be this bright without a clipped color.
+float outputPeak() {
+    return max(uOutputInfo.y, 1.0);
+}
+
+// ── Range of the content ─────────────────────────────────────────────────────
+// On an HDR output the pictures that a pack reads can hold extended sRGB. Values
+// above 1.0 are highlights, and values below 0.0 are colors that sRGB cannot
+// hold. Each helper that reads a picture passes its sample through
+// phosphorNoteContent(), which notes the darkest and the brightest channel of
+// the content. SDR content stays at 0..1.
+//
+// A pack that limits a color which came from a picture uses
+// surfaceClampContent() in place of clamp(c, 0.0, a), so that the limit does not
+// cut off the highlights of the content.
+vec2 phosphorContentRange = vec2(0.0, 1.0);
+vec4 phosphorNoteContent(vec4 c) {
+#ifndef PHOSPHOR_KWIN
+    if ((uOutputInfo.x >= 0.5 || uOutputInfo.y > 1.0) && c.a > 1.0e-3) {
+        vec3 straight = c.rgb / c.a;
+        phosphorContentRange.x = min(phosphorContentRange.x, min(straight.r, min(straight.g, straight.b)));
+        phosphorContentRange.y = max(phosphorContentRange.y, max(straight.r, max(straight.g, straight.b)));
+    }
+#endif
+    return c;
+}
+// Limits a premultiplied color with the alpha `a` to the range of the content.
+vec3 surfaceClampContent(vec3 premul, float a) {
+    float cover = max(a, 0.0);
+    return clamp(premul, vec3(cover * phosphorContentRange.x), vec3(cover * phosphorContentRange.y));
+}
 
 // This fragment's position in the surface texture, TOP-DOWN device pixels, with
 // the content/frame rect occupying [uSurfaceFrameTopLeft, +uSurfaceFrameSize].
@@ -249,10 +292,46 @@ vec2 surfacePixel(vec2 uv) {
 // carry the per-backend NDC correction, mirroring animation_uniforms.glsl's
 // surfaceColor daemon branch, rather than flipping here).
 vec4 surfaceTexel(vec2 uv) {
-    return texture(uTexture0, uv);
+    return phosphorNoteContent(texture(uTexture0, uv));
 }
 
 // backdropTexel() (the scene behind the surface) moved to the opt-in
 // surface_backdrop.glsl module — a pack that samples the backdrop includes it.
+
+// ── Final-color hook (HDR color management) ──────────────────────────────────
+// The generated entry main() routes its fragColor write through
+// PHOSPHOR_FINALIZE_COLOR(...). On the UBO branch it converts the sRGB color
+// into the linear light of an HDR scene when uOutputInfo.x is set. Otherwise it
+// is identity, which is right for an SDR output and for a Qt Quick host. A
+// buffer pass writes its own main(), and its target keeps the color space of the
+// pictures, so it does not convert.
+#ifndef PHOSPHOR_FINALIZE_COLOR
+#ifdef PHOSPHOR_KWIN
+#define PHOSPHOR_FINALIZE_COLOR(c) (c)
+#else
+vec3 phosphorSrgbToLinear(vec3 srgb) {
+    // The curve continues as a mirror image below zero, as extended sRGB says.
+    vec3 v = abs(srgb);
+    vec3 low = v / 12.92;
+    vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
+    return sign(srgb) * mix(high, low, lessThanEqual(v, vec3(0.04045)));
+}
+vec4 phosphorFinalizeColor(vec4 c) {
+    if (uOutputInfo.x < 0.5) {
+        return c;
+    }
+    // Split the color into covered light (base) and light that the pack adds on
+    // top (add), so a glow above alpha survives without clipping or a 1/a
+    // blowup. The covered light can be as bright as the brightest content that
+    // the pack read.
+    float a = clamp(c.a, 0.0, 1.0);
+    vec3 base = surfaceClampContent(c.rgb, a);
+    vec3 add = max(c.rgb - vec3(a * phosphorContentRange.y), vec3(0.0));
+    vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
+    return vec4(max(uOutputColorMatrix * (baseLin + phosphorSrgbToLinear(add)), vec3(0.0)), a);
+}
+#define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
+#endif
+#endif
 
 #endif // PHOSPHOR_SURFACE_UNIFORMS_GLSL

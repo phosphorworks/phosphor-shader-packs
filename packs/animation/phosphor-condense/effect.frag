@@ -124,7 +124,7 @@ vec4 pTransition(vec2 uv, float t)
         col.a = min(col.a + ember * 0.5, 1.0);
     }
 
-    col.rgb = clamp(col.rgb, 0.0, 1.0);
+    col.rgb = clampLight(col.rgb);
     col.a = clamp(col.a, 0.0, 1.0);
     return col;
 }

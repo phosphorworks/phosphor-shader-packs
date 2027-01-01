@@ -422,7 +422,7 @@ vec4 pSurface(vec2 uv) {
         // satisfies rgb <= a by construction rather than by hoping the terms
         // above stayed in range. hashSin here rather than hash13 is deliberate
         // and surface_noise.glsl says why.
-        pane = vec4(clamp(lit, 0.0, 1.0) * pane.a, pane.a) * mask;
+        pane = vec4(surfaceClampContent(lit, 1.0) * pane.a, pane.a) * mask;
     } else {
         pane = faintTintSlab(tint, tintStrength, mask);
     }

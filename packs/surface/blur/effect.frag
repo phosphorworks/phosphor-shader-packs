@@ -79,7 +79,7 @@ vec4 pSurface(vec2 uv) {
         // Bounded by the alpha rather than by 1.0, which is what premultiplied
         // means: rgb may not exceed a. The grain is an unbounded add, so without
         // this a grained highlight could break that invariant at a low alpha.
-        frost = vec4(clamp(col, 0.0, graded.a), graded.a) * slab.mask;
+        frost = vec4(surfaceClampContent(col, graded.a), graded.a) * slab.mask;
     } else {
         // Nothing bound behind this surface: a faint tint slab.
         frost = faintTintSlab(tint, tintStrength, slab.mask);

@@ -139,8 +139,8 @@ vec4 pTransition(vec2 uv, float t)
     // with no clampFragColor pass (the overlay path has one; this one does
     // not — see animationshaderregistry.cpp transitionMain). Bound the additive
     // emissive glow here so a bright window front doesn't push rgb past
-    // premultiplied range and clip to white / over-expose on the compositor.
-    color = clamp(color, 0.0, 1.0);
+    // the range of the output and clip to white / over-expose on the compositor.
+    color = clampLight(color);
     // Clamp output alpha to the surface coverage `a`: a pixel is never more
     // opaque than the window is at that point, so transparent / shadow regions
     // stay transparent and the effect only ever covers what's visible.

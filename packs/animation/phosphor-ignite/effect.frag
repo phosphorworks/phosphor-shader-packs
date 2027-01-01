@@ -110,7 +110,7 @@ vec4 pTransition(vec2 uv, float t)
 
     // Same bounds as phosphor-bloom: bound the additive emissive here, and
     // never let a pixel be more opaque than the window is at that point.
-    col.rgb = clamp(col.rgb, 0.0, 1.0);
+    col.rgb = clampLight(col.rgb);
     col.a = clamp(col.a + rim * s.a * 0.4, 0.0, s.a);
 
     return col;
