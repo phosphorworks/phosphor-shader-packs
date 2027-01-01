@@ -30,7 +30,8 @@ family under `share/phosphor-works/`.
 - `packs/<family>/<id>/` is one pack: `metadata.json` and its GLSL (most packs have one `effect.frag`). The families
   are `surface`, `animation`, `overlay` and `pointer`.
 - `packs/<family>/shared/` is the family's contract: its uniform block, its vertex stage and the helpers its packs
-  include. `packs/surface/shared/` also has the Kawase and Gaussian blur passes that a surface pack names as
+  include. `packs/animation/shared/covers.glsl` is for a pack that handles the covered parts of a window itself.
+  `packs/surface/shared/` also has the Kawase and Gaussian blur passes that a surface pack names as
   `builtin:` in `bufferShaders`.
 - `curves/<name>.json` is one animation curve.
 - `cmake/PhosphorShaderPacks.cmake` sets `PHOSPHOR_<FAMILY>_PACKS_DIR`, `PHOSPHOR_<FAMILY>_PACKS_DATA_SUBDIR`,

@@ -9,7 +9,7 @@
 //     pipeline mandates UBO-bound uniforms; default-block uniforms aren't
 //     supported. The UBO branch below is std140-aligned with
 //     `PhosphorShaders::BaseUniforms` for its 672-byte base, extended to
-//     1440 bytes by `AnimationUniformExtension`.
+//     1520 bytes by `AnimationUniformExtension`.
 //
 //   • Compositor window-content execution (kwin-effect → KWin::GLShader,
 //     classic OpenGL). KWin's `GLShader::setUniform(loc, val)` API
@@ -54,8 +54,8 @@
 // with `PhosphorShaders::BaseUniforms`. The C++ side enforces that via
 // `static_assert(offsetof(...))` in `<PhosphorShaders/BaseUniforms.h>`
 // for every BASE field declared below (through iLegSeed at 664). The
-// extension tail (iSurfaceScreenPos .. iOutputColorMatrix, bytes
-// 672-1439, 1440 total) is supplied by AnimationUniformExtension and
+// extension tail (iSurfaceScreenPos .. iCoverRects, bytes
+// 672-1519, 1520 total) is supplied by AnimationUniformExtension and
 // pinned by the size static_asserts in
 // `<PhosphorAnimation/AnimationUniformExtension.h>`.
 // If any assert fails after a C++-side change, this header has to move
@@ -341,6 +341,8 @@ uniform vec4 iLayerRectInTexture;
 // oldColor() reads it. A host that does not set it leaves (0, 0, 0, 0), and
 // oldColor() then uses iAnchorRectInTexture.
 uniform vec4 iOldAnchorRectInTexture;
+// iCoverRects and iCoverCount are in covers.glsl, because a host looks at
+// whether a pack reads iCoverCount.
 
 #else
 
@@ -360,8 +362,8 @@ uniform vec4 iOldAnchorRectInTexture;
 // below is a vec4, so std140 rule 3 aligns it to a 16-byte boundary. That
 // bridges the 4 bytes that the C struct's `_pad_after_iLegSeed` owns after
 // `iLegSeed` at 664, and lands the base block at 672 bytes. The
-// iSurfaceScreenPos .. iOutputColorMatrix tail then extends the
-// AnimationUniforms UBO block to 1440 bytes (it is supplied by AnimationUniformExtension,
+// iSurfaceScreenPos .. iCoverRects tail then extends the
+// AnimationUniforms UBO block to 1520 bytes (it is supplied by AnimationUniformExtension,
 // not BaseUniforms, which stays pinned at 672).
 layout(std140, binding = 0) uniform AnimationUniforms {
     mat4 qt_Matrix;              // offset 0   (64 bytes) — Qt scene-graph transform; daemon-only
@@ -460,7 +462,7 @@ layout(std140, binding = 0) uniform AnimationUniforms {
                                  //              (0,0,1,1) identity. Populated by
                                  //              SurfaceAnimator per leg attach + on
                                  //              every geometry change.
-    // ── Transition-class tail (offsets 720..1439) ──────────────────────
+    // ── Transition-class tail (offsets 720..1519) ──────────────────────
     // The scalars the compositor's transition passes push as default-block
     // uniforms (desktop_transition / strip_transition / old_content /
     // the geometry family's from-to rects, the minimize icon rect, the
@@ -470,8 +472,8 @@ layout(std140, binding = 0) uniform AnimationUniforms {
     // pass declares its own default-block uniforms exactly as before. Zero
     // (or identity/1.0 for the surface-layer rect and opacity) when a host
     // does not drive them. C mirror:
-    // PhosphorAnimation::AnimationUniformExtension (bytes 48..703 of the
-    // extension; block total 1440).
+    // PhosphorAnimation::AnimationUniformExtension (bytes 48..847 of the
+    // extension; block total 1520).
     vec4 iSwitchDelta;           // offset 720 — see desktop_transition.glsl
     vec4 iStripMotion;           // offset 736 — see strip_transition.glsl
     vec4 iStripRect;             // offset 752 — see strip_transition.glsl
@@ -519,7 +521,10 @@ layout(std140, binding = 0) uniform AnimationUniforms {
     mat3 iOutputColorMatrix;     // offset 1392 (48 bytes) — from linear light with
                                  //              sRGB primaries to the primaries of
                                  //              a linear target.
-                                 //              Total block size 1440 bytes.
+    int iCoverCount;             // offset 1440 — see covers.glsl; 0 when a host
+                                 //              does not fill it.
+    vec4 iCoverRects[4];         // offset 1456 (64 bytes) — see covers.glsl.
+                                 //              Total block size 1520 bytes.
 };
 
 // On the UBO branch the host binds either the bare window texture or the
