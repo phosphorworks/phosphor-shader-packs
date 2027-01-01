@@ -260,6 +260,6 @@ vec4 pTransition(vec2 uv, float t)
     // blends brighter than opaque over whatever is behind the column. (The
     // old trailing alpha clamp was dead — the ember min() above already
     // bounds it — so the alpha line is gone rather than kept as ritual.)
-    col.rgb = clamp(col.rgb, vec3(0.0), vec3(max(col.a, 0.0)));
+    col.rgb = clampContent(col.rgb, col.a);
     return col;
 }

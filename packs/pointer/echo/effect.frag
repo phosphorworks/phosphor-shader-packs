@@ -200,7 +200,7 @@ vec4 pPointer(vec2 uv) {
                 // uploaded with no mipmaps and GL_LINEAR filtering, so no
                 // derivative-driven level is ever selected. Adding mipmaps to
                 // the upload would make this a real bug.
-                vec4 texel = texture(uCursorSprite, local);
+                vec4 texel = phosphorNoteContent(texture(uCursorSprite, local));
                 // The sprite arrives premultiplied; the straight color is
                 // what the tint mixes against, and a fully transparent texel
                 // has no color to recover.

@@ -239,14 +239,19 @@ vec4 stripBelowColor(vec2 uv) {
 // the quantization of an 8-bit capture, and the bilinear cross-term at a
 // displaced tap along a column edge where the below content varies across
 // the texel (both textures are GL_LINEAR, and the subtraction is a product
-// of two filtered values). A sample that is below zero itself is a color that
-// sRGB cannot hold, and it stays. On an SDR output rgb <= a holds by
-// construction.
+// of two filtered values). On an HDR output the pictures are float, and a value
+// below zero is a color that sRGB cannot hold, so it stays there. On an SDR
+// output rgb <= a holds by construction.
 vec4 getStripColor(vec2 uv) {
     vec2 suv = stripSampleUv(uv);
     vec4 c = texture(uStrip, suv);
-    vec4 below = texture(uBelow, suv);
-    return phosphorNoteContent(vec4(max(c.rgb - below.rgb * (1.0 - c.a), min(c.rgb, vec3(0.0))), c.a));
+    vec3 own = c.rgb - texture(uBelow, suv).rgb * (1.0 - c.a);
+#ifndef PHOSPHOR_KWIN
+    if (iOutputLinearColor != 0 || iOutputPeak > 1.0) {
+        return phosphorNoteContent(vec4(own, c.a));
+    }
+#endif
+    return vec4(max(own, vec3(0.0)), c.a);
 }
 
 // The strip pass final-color hook puts the below-strip content back,

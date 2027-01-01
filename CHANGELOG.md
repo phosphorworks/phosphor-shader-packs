@@ -19,10 +19,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
   shadows). When a host leaves it at (0, 0, 0, 0), `oldColor()` uses `iAnchorRectInTexture` as before. On the
   default-block (KWin) branch it is a new uniform that a host can leave unset.
   ([workspace#162](https://github.com/phosphorworks/workspace/issues/162))
-- On an HDR output, `outputPeak()` of the animation, pointer and surface families gives the brightest white that the
-  output can show, relative to SDR white. It is 1.0 on an SDR output. `clampLight()` (animation) and `premulLight()`
-  (pointer) limit a glow to it. `surfaceClampContent()` (surface) limits a color that came from a picture, and keeps the
-  highlights of the picture. ([workspace#332](https://github.com/phosphorworks/workspace/issues/332))
+- On an HDR output, `outputPeak()` of the animation, pointer and surface families gives the brightest value
+  that a glow can have without a clipped color. It is 1.0 on an SDR output. `clampLight()` (animation) and
+  `premulLight()` (pointer) limit a glow to it. `clampContent()` (animation) and `surfaceClampContent()` (surface) limit a color
+  that came from a picture, and keep the highlights of the picture. ([workspace#332](https://github.com/phosphorworks/workspace/issues/332))
 - The metadata key `usesHighlights` of a surface pack says that the pack draws light above SDR white. Fireflies uses it.
 
 ### Changed
