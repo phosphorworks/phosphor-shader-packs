@@ -461,7 +461,12 @@ vec4 premulAccumulated(vec3 rgb, float alpha) {
         return vec4(0.0);
     }
     float clamped = min(alpha, 1.0);
-    return vec4(clamp(rgb * (clamped / alpha), 0.0, clamped), clamped);
+#ifdef PHOSPHOR_KWIN
+    vec2 range = vec2(0.0, 1.0);
+#else
+    vec2 range = phosphorContentRange; // A cursor can have highlights.
+#endif
+    return vec4(clamp(rgb * (clamped / alpha), vec3(clamped * range.x), vec3(clamped * range.y)), clamped);
 }
 
 // Pointer speed with the per-sample jitter filtered out, in px/s.

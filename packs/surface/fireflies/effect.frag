@@ -113,7 +113,7 @@ vec4 pSurface(vec2 uv) {
     // holds through the loop; clamping alpha alone breaks it at the first spark
     // overlap that pushes the sum past 1, leaving rgb > a. Same fault and same
     // cure as the phosphor-motes sibling. Sparks are light, so on an HDR output an
-    // overlap can be as bright as the output. outputPeak() is 1.0 on an SDR one.
+    // overlap can be brighter than white. outputPeak() is 1.0 on an SDR one.
     alpha = clamp(alpha, 0.0, 1.0);
     glow = min(glow, vec3(alpha * outputPeak()));
 

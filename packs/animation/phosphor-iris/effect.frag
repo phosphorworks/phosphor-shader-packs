@@ -250,6 +250,6 @@ vec4 pTransition(vec2 uv, float t) {
     // rather than a fraction of it being revealed, so there is nothing to
     // raise it toward and raising it at all would push an opacity-ruled
     // window back to opaque.
-    col.rgb = clamp(col.rgb, vec3(0.0), vec3(max(col.a, 0.0)));
+    col.rgb = clampContent(col.rgb, col.a);
     return col;
 }

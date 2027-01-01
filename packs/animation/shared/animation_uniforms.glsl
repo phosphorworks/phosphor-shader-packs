@@ -54,8 +54,8 @@
 // with `PhosphorShaders::BaseUniforms`. The C++ side enforces that via
 // `static_assert(offsetof(...))` in `<PhosphorShaders/BaseUniforms.h>`
 // for every BASE field declared below (through iLegSeed at 664). The
-// extension tail (iSurfaceScreenPos .. iOldAnchorRectInTexture, bytes
-// 672-1391, 1392 total) is supplied by AnimationUniformExtension and
+// extension tail (iSurfaceScreenPos .. iOutputColorMatrix, bytes
+// 672-1439, 1440 total) is supplied by AnimationUniformExtension and
 // pinned by the size static_asserts in
 // `<PhosphorAnimation/AnimationUniformExtension.h>`.
 // If any assert fails after a C++-side change, this header has to move
@@ -360,8 +360,8 @@ uniform vec4 iOldAnchorRectInTexture;
 // below is a vec4, so std140 rule 3 aligns it to a 16-byte boundary. That
 // bridges the 4 bytes that the C struct's `_pad_after_iLegSeed` owns after
 // `iLegSeed` at 664, and lands the base block at 672 bytes. The
-// iSurfaceScreenPos .. iOldAnchorRectInTexture tail then extends the
-// AnimationUniforms UBO block to 1392 bytes (it is supplied by AnimationUniformExtension,
+// iSurfaceScreenPos .. iOutputColorMatrix tail then extends the
+// AnimationUniforms UBO block to 1440 bytes (it is supplied by AnimationUniformExtension,
 // not BaseUniforms, which stays pinned at 672).
 layout(std140, binding = 0) uniform AnimationUniforms {
     mat4 qt_Matrix;              // offset 0   (64 bytes) — Qt scene-graph transform; daemon-only
@@ -578,13 +578,22 @@ float cardIsInTexture(vec2 uv, vec2 t) {
 // two need different math in phosphorFinalizeColor(). So each helper that reads
 // a picture passes its sample through phosphorNoteContent(), which notes the
 // darkest and the brightest channel of the content. SDR content stays at 0..1.
+float phosphorEncodeLight(float v) {
+    return v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+}
 #ifndef PHOSPHOR_KWIN
+// The brightest straight value that counts as content. Highlights are at most at
+// the peak of the output, and a saturated wide color can have a channel of up to
+// two times that. Anything above is light that a program adds with a low alpha.
+float phosphorContentLimit() {
+    return phosphorEncodeLight(2.0 * max(iOutputPeak, 1.0));
+}
 vec2 phosphorContentRange = vec2(0.0, 1.0);
 #endif
 vec4 phosphorNoteContent(vec4 c) {
 #ifndef PHOSPHOR_KWIN
     if ((iOutputLinearColor != 0 || iOutputPeak > 1.0) && c.a > 1.0e-3) {
-        vec3 straight = c.rgb / c.a;
+        vec3 straight = clamp(c.rgb / c.a, -phosphorContentLimit(), phosphorContentLimit());
         phosphorContentRange.x = min(phosphorContentRange.x, min(straight.r, min(straight.g, straight.b)));
         phosphorContentRange.y = max(phosphorContentRange.y, max(straight.r, max(straight.g, straight.b)));
     }
@@ -858,11 +867,24 @@ vec2 resolutionSafe() {
     return max(iResolution, vec2(1.0));
 }
 
-// The brightest white that the output can show, relative to the white of SDR
-// content. It is 1.0 on an SDR output, and also when a host does not set it. A
-// glow can be this bright without a clipped color.
+// The brightest channel that a glow can have on this output without a clipped
+// color, as the sRGB value that a pack works with. The final-color hook adds the
+// part above alpha as light of its own, so this is not the peak in nits. It is
+// 1.0 on an SDR output, and also when a host does not set the peak.
 float outputPeak() {
-    return max(iOutputPeak, 1.0);
+    return 1.0 + phosphorEncodeLight(max(iOutputPeak, 1.0) - 1.0);
+}
+
+// The bound for a premultiplied color that must not be brighter than its
+// coverage. Use it in place of clamp(rgb, 0.0, a), which gives the same result on
+// an SDR output. On an HDR output it keeps the highlights of the content.
+vec3 clampContent(vec3 rgb, float a) {
+    float cover = max(a, 0.0);
+#ifdef PHOSPHOR_KWIN
+    return clamp(rgb, vec3(0.0), vec3(cover));
+#else
+    return clamp(rgb, vec3(cover * phosphorContentRange.x), vec3(cover * phosphorContentRange.y));
+#endif
 }
 
 // The bound for a premultiplied color that has a glow added. Use it in place of
@@ -893,8 +915,8 @@ vec3 clampLight(vec3 rgb) {
 // animation dim and desaturated.
 //
 // On the UBO branch, phosphorFinalizeColor() returns c unchanged while
-// iOutputLinearColor is 0 (daemon RHI, previews and SDR outputs). Otherwise the
-// target is the linear scene of an HDR output, and the function converts
+// iOutputLinearColor is 0 and the peak is 1.0 (daemon RHI, previews and SDR
+// outputs). With iOutputLinearColor, the target is the linear scene of an HDR output, and the function converts
 // premultiplied sRGB into premultiplied linear light with the primaries of the
 // output. The pictures that a pack reads can hold extended sRGB there: values
 // above 1.0 are highlights, and values below 0.0 are colors that sRGB cannot
@@ -910,8 +932,13 @@ vec3 phosphorSrgbToLinear(vec3 srgb) {
     vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
     return sign(srgb) * mix(high, low, lessThanEqual(v, vec3(0.04045)));
 }
+vec3 phosphorLinearToSrgb(vec3 light) {
+    vec3 v = abs(light);
+    return sign(light) * mix(1.055 * pow(v, vec3(1.0 / 2.4)) - 0.055, v * 12.92, lessThanEqual(v, vec3(0.0031308)));
+}
 vec4 phosphorFinalizeColor(vec4 c) {
-    if (iOutputLinearColor == 0) {
+    bool isLinear = iOutputLinearColor != 0;
+    if (!isLinear && iOutputPeak <= 1.0) {
         return c;
     }
     // Split the color into covered light (base) and light that the pack adds on
@@ -921,9 +948,19 @@ vec4 phosphorFinalizeColor(vec4 c) {
     float a = clamp(c.a, 0.0, 1.0);
     vec3 base = clamp(c.rgb, vec3(a * phosphorContentRange.x), vec3(a * phosphorContentRange.y));
     vec3 add = max(c.rgb - vec3(a * phosphorContentRange.y), vec3(0.0));
-    vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
-    vec3 addLin = phosphorSrgbToLinear(add);
-    return vec4(max(iOutputColorMatrix * (baseLin + addLin), vec3(0.0)), a);
+    if (!isLinear && add == vec3(0.0)) {
+        return c;
+    }
+    vec3 light = (a > 1.0e-5 ? phosphorSrgbToLinear(base / a) * a : vec3(0.0)) + phosphorSrgbToLinear(add);
+    if (isLinear) {
+        return vec4(max(iOutputColorMatrix * light, vec3(0.0)), a);
+    }
+    // The target is a picture for another pack, which takes what it reads as
+    // content. So write the sum as content, up to the limit for it, and only the
+    // rest as added light. The next pack then gets the same light from it.
+    vec3 held = min(light, vec3(a * 2.0 * iOutputPeak));
+    vec3 srgb = a > 1.0e-5 ? phosphorLinearToSrgb(held / a) * a : vec3(0.0);
+    return vec4(srgb + phosphorLinearToSrgb(light - held), a);
 }
 #define PHOSPHOR_FINALIZE_COLOR(c) phosphorFinalizeColor(c)
 #endif

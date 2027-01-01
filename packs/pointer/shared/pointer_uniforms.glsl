@@ -221,10 +221,40 @@ layout(binding = 14) uniform sampler2D uTexture3;
 
 #endif // PHOSPHOR_KWIN
 
-// The brightest white that the output can show, relative to the white of SDR
-// content. It is 1.0 on an SDR output, and also when a host does not set it.
+float phosphorEncodeLight(float v) {
+    return v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+}
+// The brightest channel that a glow can have on this output without a clipped
+// color, as the sRGB value that a pack works with. The final-color hook adds the
+// part above alpha as light of its own, so this is not the peak in nits. It is
+// 1.0 on an SDR output, and also when a host does not set the peak.
 float outputPeak() {
-    return max(uOutputInfo.y, 1.0);
+    return 1.0 + phosphorEncodeLight(max(uOutputInfo.y, 1.0) - 1.0);
+}
+
+// ─── Range of the content ────────────────────────────────────────────
+// On an HDR output the cursor sprite holds extended sRGB: a value above 1.0 is a
+// highlight, and a value below 0.0 is a color that sRGB cannot hold. Pass each
+// sample of it through phosphorNoteContent(), or the final-color hook takes a
+// highlight as light that the pack adds, and draws it too dark.
+#ifndef PHOSPHOR_KWIN
+// The brightest straight value that counts as content. Highlights are at most at
+// the peak of the output, and a saturated wide color can have a channel of up to
+// two times that. Anything above is light that a program adds with a low alpha.
+float phosphorContentLimit() {
+    return phosphorEncodeLight(2.0 * max(uOutputInfo.y, 1.0));
+}
+vec2 phosphorContentRange = vec2(0.0, 1.0);
+#endif
+vec4 phosphorNoteContent(vec4 c) {
+#ifndef PHOSPHOR_KWIN
+    if (uOutputInfo.x >= 0.5 && c.a > 1.0e-3) {
+        vec3 straight = clamp(c.rgb / c.a, -phosphorContentLimit(), phosphorContentLimit());
+        phosphorContentRange.x = min(phosphorContentRange.x, min(straight.r, min(straight.g, straight.b)));
+        phosphorContentRange.y = max(phosphorContentRange.y, max(straight.r, max(straight.g, straight.b)));
+    }
+#endif
+    return c;
 }
 
 // ─── Final-color hook (HDR color management) ─────────────────────────
@@ -249,10 +279,10 @@ float outputPeak() {
 #define PHOSPHOR_FINALIZE_COLOR(c) (c)
 #else
 vec3 phosphorSrgbToLinear(vec3 srgb) {
-    vec3 v = max(srgb, vec3(0.0));
+    vec3 v = abs(srgb);
     vec3 low = v / 12.92;
     vec3 high = pow((v + 0.055) / 1.055, vec3(2.4));
-    return mix(high, low, lessThanEqual(v, vec3(0.04045)));
+    return sign(srgb) * mix(high, low, lessThanEqual(v, vec3(0.04045)));
 }
 vec4 phosphorFinalizeColor(vec4 c) {
     if (uOutputInfo.x < 0.5) {
@@ -260,10 +290,11 @@ vec4 phosphorFinalizeColor(vec4 c) {
     }
     // Split the color into covered light (base) and light that the pack adds on
     // top (add), so a glow above alpha and sparks with alpha zero survive
-    // without clipping or a 1/a blowup.
+    // without clipping or a 1/a blowup. The covered light can be as bright as
+    // the brightest content that the pack read.
     float a = clamp(c.a, 0.0, 1.0);
-    vec3 base = clamp(c.rgb, vec3(0.0), vec3(a));
-    vec3 add = max(c.rgb - vec3(a), vec3(0.0));
+    vec3 base = clamp(c.rgb, vec3(a * phosphorContentRange.x), vec3(a * phosphorContentRange.y));
+    vec3 add = max(c.rgb - vec3(a * phosphorContentRange.y), vec3(0.0));
     vec3 baseLin = (a > 1.0e-5) ? (phosphorSrgbToLinear(base / a) * a) : vec3(0.0);
     return vec4(max(uOutputColorMatrix * (baseLin + phosphorSrgbToLinear(add)), vec3(0.0)), a);
 }

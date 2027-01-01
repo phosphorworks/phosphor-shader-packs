@@ -204,7 +204,8 @@ vec3 surfaceVibrancy(vec3 color, float vibrancy, float darkness) {
     // backdrop, or an earlier grade stage pushing past 1) gated the boost on a
     // brightness the saturation term could not see.
     // HSL holds no value above 1, so a highlight is scaled down to white for the
-    // boost and back up after it. `peak` is 1 for every SDR color.
+    // boost and back up after it. `peak` is 1 for every SDR color. A channel below
+    // 0 is a color that sRGB cannot hold, and it gets no boost.
     float peak = max(1.0, max(color.r, max(color.g, color.b)));
     vec3 base = clamp(color / peak, 0.0, 1.0);
     vec3 hsl = surfaceRgb2hsl(base);
@@ -213,7 +214,7 @@ vec3 surfaceVibrancy(vec3 color, float vibrancy, float darkness) {
     float gate = 1.0 - (pow(1.0 - hsl.y * cos(a), 2.0) + pow(1.0 - perceived * sin(a), 2.0));
     float boostBase = hsl.y > 0.0 ? smoothstep(b1 - c * 0.5, b1 + c * 0.5, gate) : 0.0;
     float saturation = clamp(hsl.y + boostBase * vibrancy, 0.0, 1.0);
-    return surfaceHsl2rgb(vec3(hsl.x, saturation, hsl.z)) * peak;
+    return surfaceHsl2rgb(vec3(hsl.x, saturation, hsl.z)) * peak + min(color, vec3(0.0));
 }
 
 // The blur family's shared colour grade on a PREMULTIPLIED backdrop sample:
